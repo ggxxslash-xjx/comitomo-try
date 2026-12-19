@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 109,
+    "date": "2026-12-19",
+    "notes": [
+      "Review selected items when sharing a circle. You can also add requests to a circle already shared."
+    ]
+  },
+  {
     "version": 108,
     "date": "2026-12-19",
     "notes": [
