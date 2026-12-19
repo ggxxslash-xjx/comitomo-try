@@ -692,3 +692,27 @@ html.standalone-app{
 .try-info summary,.try-raw summary{cursor:pointer}
 .try-ocr input{max-width:100%;background:white}
 @media(max-width:640px){.try-panel{padding:12px}.try-panel .actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.try-panel .btn{white-space:normal;line-height:1.4;font-size:.89rem;padding:7px 4px}.try-panel .btn.link{grid-column:1/-1;min-height:30px}.try-panel p{font-size:.875rem}}
+
+.browser-notice{flex:1 0 100%;min-width:0;padding:10px 12px;background:var(--pale);border-radius:10px;overflow-wrap:anywhere}
+.browser-notice.embedded{background:#fff6e7;border:1px solid #f0ce98}
+.browser-notice strong{font-size:.96rem;line-height:1.45}
+.browser-notice p{color:var(--ink);margin:4px 0}
+.browser-notice summary{cursor:pointer;color:var(--blue-dark);font-weight:650;font-size:.87rem;padding:6px 0}
+.browser-notice .actions{margin-top:10px}
+.trial-entry{max-width:100%;flex:1 0 100%;min-width:0}
+.trial-guide{display:flex;gap:5px 12px;align-items:baseline;flex-wrap:wrap;font-size:.875rem;line-height:1.5;margin-bottom:10px}
+.trial-guide b{color:var(--blue-dark);display:inline-flex;align-items:center;gap:6px}
+.trial-guide b::before{content:'↓';font-size:1.15em;line-height:1}
+.try-panel .trial-entry .actions{justify-content:flex-start}
+.try-panel .trial-entry .btn{min-width:0;overflow-wrap:anywhere}
+@keyframes trial-ring{0%,100%{box-shadow:0 0 0 0 transparent}38%{box-shadow:0 0 0 5px #3647d92e}}
+@keyframes trial-point{0%,100%{transform:translateY(-2px)}45%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:no-preference){
+ .trial-start{animation:trial-ring 1.6s ease-in-out 3}
+ .trial-guide b::before{animation:trial-point 1.6s ease-in-out 3}
+ .trial-start:is(:focus-visible,:active){animation:none}
+}
+@media(max-width:640px){.trial-guide{display:block}.trial-guide b{display:flex;margin-bottom:2px}}
+.try-panel .browser-notice .actions{margin-top:10px}
+.try-panel .browser-notice .btn{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.try-panel .browser-notice .btn .icon{display:none}}

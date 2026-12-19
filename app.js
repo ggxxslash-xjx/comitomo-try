@@ -20,7 +20,7 @@ const localDemo=true; const providerAvailable=()=>false;
 const appBase = new URL('./', import.meta.url).pathname;
 const demoTitle = 'Local demo';
 const demoHelp = 'Try circle lists, manual purchases, routes and ZIP backups on this device.';
-const demoApiHelp='この体験版では、公開ポストの本文かお品書き画像を使って追加できます。';
+const demoApiHelp='Trial import help';
 const demoGroupHelp = 'Group sharing and sync require a self-hosted server.';
 const demoOnlineActions = new Set(['batch-open','batch-recover','refresh-menu','retry-menu','media-retry','media-online','monitor','personal-booth','public-cover','create','join','resume-team','sync','support-create','support-report']);
 const sampleGroupLabel = 'Explore a four-member sample group with 36 fictional circles, selected items and purchases. Changes stay on this device.';
@@ -52,25 +52,64 @@ async function clearDemo() {
 function hasPlanningGroup() {
   return Boolean(token || (localDemo && local.demoGroup));
 }
+// Some in-app browsers present a normal Safari/Chrome user agent.
+// Always show the warning. Only the expanded instructions depend on detection.
+function browserNotice(){
+ const ua=navigator.userAgent
+ const embedded=!standalone && (/Twitter(?:Android|iPhone|iPad)?\b|\bX\/(?:iOS|Android|\d)|; wv\)/i.test(ua) ||
+   /iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))
+ return '<aside class="browser-notice'+(embedded?' embedded':'')+'">'+
+   '<strong>'+esc(tr('Open in Safari or Chrome before you start'))+'</strong>'+
+   '<p>'+esc(tr('X in-app browser storage warning'))+'</p>'+
+   '<details'+(embedded?' open':'')+'><summary>'+esc(tr('Opening externally and backing up'))+'</summary>'+
+   '<p>'+esc(tr('How to open the trial externally'))+'</p>'+
+   '<p>'+esc(tr('When to back up local trial data'))+'</p>'+
+   '<div class="actions">'+button(tr('Copy link'),'copy-trial')+button(tr('ZIP backup'),'backup-open',{icon:'clip'})+'</div>'+
+   '</details></aside>'
+}
+async function copyTrialLink(){
+ // Carry over the selected edition and language only, never invite or tracking parameters.
+ const url=new URL(editionPath(EVENT),location.origin).href
+ try{
+   await navigator.clipboard.writeText(url)
+   flash(tr('Paste the link into Safari or Chrome.'))
+ }catch{
+   modal(tr('Copy link'),'<p>'+esc(tr('How to open the trial externally'))+'</p>'+
+     '<input readonly aria-label="'+esc(tr('Copy link'))+'" value="'+esc(url)+'" data-trial-link>')
+   dialog.querySelector('[data-trial-link]').select()
+ }
+}
+function demoOnly(){
+ const onlySample=c=>isDemoCircle(c)&&c.products.every(p=>p.id===c.id+'-item'||p.id===c.id+'-print')
+ if(!local.circles.length||!local.circles.every(onlySample))return false
+ return Object.keys(editions).every(event=>{
+   if(event===EVENT)return true
+   const saved=read(profileEditionKey(event,viewer))
+   return !saved||saved.local?.circles?.every(onlySample)
+ })
+}
 function demoNotice(){
  const sample=hasDemoData(local)
- const side=sample?button('サンプルを消す','demo-clear',{class:'link'}):button('架空の4人で試す','demo-circles',{class:'link'})
- return '<section class="try-panel"><div><strong>コミとも 公開体験版</strong> '+pill('非公式','blue')+
- '<p>'+(sample?'架空のサークルと4人のサンプルを表示中。':'')+'買い物リストはこのブラウザに保存。ほかの端末とは同期しません。</p></div>'+
- '<div class="actions">'+(EVENT==='C109'?button('Xの投稿を貼り付け','try-post',{class:'primary',icon:'x'})+button('お品書きを読み取る','try-local',{icon:'plus'}):'')+side+'</div></section>'
+ const guide=sample&&EVENT==='C109'&&ui.tab==='circles'&&ui.mode==='prep'&&demoOnly()
+ const side=sample?button(tr('Remove trial samples'),'demo-clear',{class:'link'}):button(tr('Load sample group'),'demo-circles',{class:'link'})
+ const help=guide?'<div class="trial-guide" id="first-import"><b>'+esc(tr('Start here'))+'</b><span>'+esc(tr('First import warning'))+'</span></div>':''
+ const add=button(tr('Import from X'),'try-post',{class:'primary'+(guide?' trial-start':''),icon:'x'})
+ return '<section class="try-panel"><div><strong>'+esc(tr('Trial title'))+'</strong> '+pill(tr('Unofficial trial'),'blue')+
+ (sample?'<p>'+esc(tr('Sample group preview'))+'</p>':'')+'</div>'+browserNotice()+
+ '<div class="trial-entry">'+help+'<div class="actions">'+(EVENT==='C109'?(guide?add.replace('<button ','<button aria-describedby="first-import" '):add)+button(tr('Scan a menu'),'try-local',{icon:'plus'}):'')+side+'</div></div></section>'
 }
 function trialPanel(){
- modal('Xの投稿を貼り付け',form('try-paste',
- '<p class="form-note">公開ポストの本文をコピーして貼り付けてください。アカウントやURLからの自動取得は現在停止中です。本文は端末内で読み取ります。</p>'+
- textArea('投稿の本文','post','','required maxlength="12000" rows="6" placeholder="C109 1日目 東1 ア-14a&#10;新刊 500円"')+
- '<p role="status" class="try-progress" hidden></p>','内容を確認する')+button('画像・手入力から追加','try-local'),{trial:true})
+ modal(tr('Import from X'),form('try-paste',cleanupPreview()+
+ '<p class="form-note">'+esc(tr('Paste a public post'))+'</p>'+
+ textArea(tr('Post body'),'post','','required maxlength="12000" rows="6" placeholder="C109 1日目 東1 ア-14a&#10;新刊 500円"')+
+ '<p role="status" class="try-progress" hidden></p>',tr('Check import'))+button(tr('Use image or enter manually'),'try-local'),{trial:true})
 }
 function parsePasted(text){
  const parsed=parseCircleText(text)
  if(!parsed.day&&!parsed.hall&&!parsed.booth&&!parsed.items.length){
    const status=dialog.querySelector('.try-progress')
    status.hidden=false
-   status.textContent='C109の配置・品名・価格を確認できませんでした。本文を修正するか、画像・手入力から追加してください。'
+   status.textContent=tr('No details found')
    return
  }
  tryReview(parsed)
@@ -78,23 +117,23 @@ function parsePasted(text){
 function trialConflict(draft){
  if(!draft.day||!draft.hall||!draft.booth)return ''
  const hit=locateBooth(draft,EVENT)||locateBooth({...draft,hall:''},EVENT)
- if(hit&&!(hit.hall===draft.hall||hit.hall.startsWith(draft.hall)))return '地図上ではこのスペースは'+zoneLabel(hit.hall)+'です。参加日・ホール・スペースを修正してください。'
+ if(hit&&!(hit.hall===draft.hall||hit.hall.startsWith(draft.hall)))return tr('Map conflict',{hall:zoneLabel(hit.hall)})
  return ''
 }
 function tryReview(result={}){
  const box=result.booth||''
  const intro=''
  const rows=(result.items||[]).map(it=>it.name+' '+it.price+'円').join('\n')
- modal('サークルとお品書きの確認',form('try-save',intro+
- '<p class="form-note">参加日・ホール・スペースと品名・価格を必ず確認し、修正してから保存してください。</p>'+
- input('サークル名','name',result.name||'','required maxlength="160" placeholder="サークル名を入力"')+
- '<div class="fields triple">'+select('参加日','day',option(0,'未確認',result.day||0)+DAYS.map((d,i)=>option(i+1,d,result.day)).join(''))+select('ホール','hall',hallOptions(hallName(result.hall)))+input('スペース','booth',box,'maxlength="16" placeholder="ア-14a"')+'</div>'+
- '<p data-venue role="status" hidden></p><section class="try-ocr"><label>お品書き画像を追加<input type="file" name="sheet" accept="image/png,image/jpeg,image/webp"></label>'+
- '<p class="form-note">画像は端末内で読み取ります。初回は日本語の辞書などをダウンロードします。</p>'+
- '<p role="status" class="try-progress" hidden></p><details hidden class="try-raw"><summary>読み取った原文</summary><pre></pre></details></section>'+
- textArea('品名と価格（1行に1点）','items',rows,'rows="5" maxlength="6000" placeholder="新刊セット 1500円&#10;新刊のみ 700円"')+
- '<p class="form-note">保存先はこのブラウザです。購入数は保存後に選べます。価格は元のお品書きと照らし合わせてください。</p>'+
- cleanupPreview(),'この端末に保存'),{result,trial:true})
+ modal(tr('Review circle and menu'),form('try-save',intro+
+ '<p class="form-note">'+esc(tr('Check fields'))+'</p>'+
+ input(tr('Circle name'),'name',result.name||'','required maxlength="160"')+
+ '<div class="fields triple">'+select(tr('Date'),'day',option(0,tr('Unconfirmed'),result.day||0)+DAYS.map((d,i)=>option(i+1,d,result.day)).join(''))+select(tr('Hall'),'hall',hallOptions(hallName(result.hall)))+input(tr('Booth'),'booth',box,'maxlength="16" placeholder="ア-14a"')+'</div>'+
+ '<p data-venue role="status" hidden></p><section class="try-ocr"><label>'+esc(tr('Choose menu image'))+'<input type="file" name="sheet" accept="image/png,image/jpeg,image/webp"></label>'+
+ '<p class="form-note">'+esc(tr('Image processing'))+'</p>'+
+ '<p role="status" class="try-progress" hidden></p><details hidden class="try-raw"><summary>'+esc(tr('Scanned text'))+'</summary><pre></pre></details></section>'+
+ textArea(tr('Menu rows'),'items',rows,'rows="5" maxlength="6000" placeholder="新刊セット 1500円&#10;新刊のみ 700円"')+
+ '<p class="form-note">'+esc(tr('Choose quantities later'))+'</p>'+
+ cleanupPreview(),tr('Save on this device')),{result,trial:true})
  const file=dialog.querySelector('[name=sheet]')
  const warn=dialog.querySelector('[data-venue]')
  const update=()=>{
@@ -119,7 +158,7 @@ async function readSheet(inputFile){
  let worker,timer,failed=0,count=0,conflict=false
  const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error()),75000)})
  try{
-   status.textContent='日本語の読み取りを準備中…'
+   status.textContent=tr('Preparing reader')
    ocrReady ||=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=appBase+'ocr/tesseract.min.js';s.onload=resolve;s.onerror=()=>{ocrReady=null;reject(Error())};document.head.append(s)})
    await Promise.race([ocrReady,deadline])
    if(!active())return
@@ -129,7 +168,7 @@ async function readSheet(inputFile){
    const rawText=[]
    for(const [i,src] of files.entries()){
      if(!active())return
-     status.textContent='画像を読み取っています… '+(i+1)+' / '+files.length
+     status.textContent=tr('Reading image')+' '+(i+1)+' / '+files.length
      let bitmap
      try{
        const file=src
@@ -163,21 +202,21 @@ async function readSheet(inputFile){
      finally{bitmap?.close()}
    }
    panel.hidden=!rawText.length;panel.querySelector('pre').textContent=rawText.join('\n')
-   status.textContent=(count?count+'件の候補を読み取りました。':'画像から価格を特定できませんでした。')+
-     (conflict?'情報に違いがあります。元の情報と照らし合わせてください。':'')+
-     (failed?'読み取れない画像があります。10MB以内の画像を選ぶか手入力してください。':'')
- }catch{status.textContent='読み取れませんでした。画像を選ぶか手入力してください。'}
+   status.textContent=(count?tr('Scan count',{count}):tr('No prices'))+
+     (conflict?tr('Data differs'):'')+
+     (failed?tr('Invalid menu image'):'')
+ }catch{status.textContent=tr('Reader failed')}
  finally{clearTimeout(timer);worker?.terminate();inputFile.disabled=false;busy(node,false);inputFile.value=''}
 }
 async function saveTrial(field,context){
  const result=context.result
  const draft={name:cleanName(field('name')),x:result.handle||'',day:integer(field('day'),0,3),hall:hallName(field('hall')),booth:boothName(field('booth'))}
- if(!draft.name)throw Error('サークル名を入力してください。')
- if(field('booth')&&!draft.booth)throw Error('スペース番号を「ア-14a」のように入力してください。不明なら空欄にできます。')
+ if(!draft.name)throw Error(tr('Enter circle'))
+ if(field('booth')&&!draft.booth)throw Error(tr('Booth example'))
  const clash=trialConflict(draft)
  if(clash)throw Error(clash)
  const items=localItems(field('items'))
- if(items.length>60)throw Error('一度に追加できる品目は60件までです。')
+ if(items.length>60)throw Error(tr('Menu item limit'))
  let imported
  await savePlannerChanges(viewer,{clearSamples:true,editActive:doc=>{
  imported=mergeDiscoveredCircle(doc.local,draft,{account:draft.x,result:{circle:draft,items,source:result.url||''}}).circle
@@ -185,7 +224,7 @@ async function saveTrial(field,context){
  }})
  if(imported.day)ui.day=imported.day
  Object.assign(ui,{mode:'prep',tab:'circles',allCircles:!imported.day,q:'',visibility:'all',stock:'all',priority:'all'})
- dialog.close();render();flash(imported.name+' を保存しました。')
+ dialog.close();render();flash(tr('Trial saved',{name:imported.name}))
 }
 
 
@@ -774,7 +813,7 @@ function galleryArtwork(p,circle,fromSample,large=false) {
 function archiveShowcase(groups) {
   const samples=c108Samples.filter(sample=>sample.day===ui.day);
   const planLink=ui.mode==='prep'?'<a class="btn" href="#purchase-overview">'+tr('View shopping list')+'</a>':'';
-  return ('<section class="card c108-gallery" id="c108-gallery"><div class="card-head"><div><h2>'+tr('C108 circle gallery')+'</h2><p>'+esc(dateLabel())+' · '+tr('Select an item name to add it to your shopping list.')+'</p></div><div class="actions">')+planLink+(EVENT==='C109'?button('Xの投稿を貼り付け','x-discover',{class:'primary',icon:'x'}):'')+'</div></div><div class="c108-grid">'+samples.map(sample=>{
+  return ('<section class="card c108-gallery" id="c108-gallery"><div class="card-head"><div><h2>'+tr('C108 circle gallery')+'</h2><p>'+esc(dateLabel())+' · '+tr('Select an item name to add it to your shopping list.')+'</p></div><div class="actions">')+planLink+(EVENT==='C109'?button(tr('Import from X'),'x-discover',{class:'primary',icon:'x'}):'')+'</div></div><div class="c108-grid">'+samples.map(sample=>{
     const circle=sampleCircle(sample);
     return '<article class="sample-circle"><div class="sample-heading"><a class="sample-cover" href="'+esc(sample.coverSource||sample.source)+'" target="_blank" rel="noopener noreferrer" title="'+tr(sample.coverLabel)+'">'+
     productArtwork({name:sample.name+' · '+tr(sample.coverLabel),art:sample.cover},'',true,false)+
@@ -1008,7 +1047,7 @@ function circleSortHeader() {
   }).join('')+'</div>';
 }
 function editionCircleTools() {
-  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+button(tr('View this event’s images'),'gallery-inventory')+(EVENT==='C109'?button('お品書きを読み取る','try-local',{icon:'plus'}):'')+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+(EVENT==='C109'?button('Xの投稿を貼り付け','x-discover',{class:'primary',icon:'x'}):'')+'</div><p class="artwork-progress" role="status" data-artwork-progress>'+esc(mediaStatus())+'</p>'+'</section>';
+  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+button(tr('View this event’s images'),'gallery-inventory')+(EVENT==='C109'?button(tr('Scan a menu'),'try-local',{icon:'plus'}):'')+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+(EVENT==='C109'?button(tr('Import from X'),'x-discover',{class:'primary',icon:'x'}):'')+'</div><p class="artwork-progress" role="status" data-artwork-progress>'+esc(mediaStatus())+'</p>'+'</section>';
 }
 function circlesView(board) {
   const overview=ui.mode==='prep'?purchaseOverview():'';
@@ -2901,6 +2940,7 @@ async function act(action,target,day=ui.day) {
   if (action==='changelog') return showChangelog();
   if (action==='close') return dialog.close();
   if (!viewer) return;
+  if(action==='copy-trial')return copyTrialLink()
   if(action==='try-local')return tryReview()
   if(action==='try-post'||action==='x-discover')return trialPanel()
   if (localDemo && demoOnlineActions.has(action)) return flash(tr(demoApiHelp));
