@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 118,
+    "date": "2026-12-20",
+    "notes": [
+      "The map area menu now stays closed after you select a hall."
+    ]
+  },
+  {
     "version": 117,
     "date": "2026-12-20",
     "notes": [

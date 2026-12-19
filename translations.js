@@ -1,4 +1,11 @@
 export const translations = {
+  "The map area menu now stays closed after you select a hall.": [
+    "地図の範囲でホールを選んだ後にメニューが再び開く問題を修正しました。",
+    "修复了在「地图范围」中选择场馆后下拉菜单再次弹出的问题。",
+    "修正了在「地圖範圍」中選擇場館後下拉選單再次彈出的問題。",
+    "The map area menu now stays closed after you select a hall.",
+    "지도 범위에서 전시관을 선택한 후 메뉴가 다시 열리는 문제를 수정했습니다."
+  ],
   "The public trial now supports X searches, menu analysis and stock updates with a shared daily limit.": [
     "公開体験版でX検索・お品書き解析・在庫確認が使えるようになりました。1日の利用回数は共通です。",
     "公开体验站现已支持 X 查询、品书分析和库存更新，共用每日限额。",
