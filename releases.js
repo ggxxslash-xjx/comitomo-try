@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 108,
+    "date": "2026-12-19",
+    "notes": [
+      "Reusable group codes now work until revoked. Manage group takes you to the controls."
+    ]
+  },
+  {
     "version": 107,
     "date": "2026-12-19",
     "notes": [
