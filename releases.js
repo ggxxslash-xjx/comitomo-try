@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 116,
+    "date": "2026-12-20",
+    "notes": [
+      "Swipe left on a circle to refresh its details, booth, menu and items from X."
+    ]
+  },
+  {
     "version": 115,
     "date": "2026-12-20",
     "notes": [
