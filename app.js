@@ -18,13 +18,15 @@ import {profileEditionKey,moveLegacyEditions} from './profile-storage.js';
 import {shortageReasons,proportionalPurchase} from './core.js';
 import {SUPPORT_ZONES,zoneLabel,gpsZone,nearbyMembers} from './support.js';
 
-const localDemo=true, providerAvailable=()=>false, providerHeaders=()=>({}), hasUnlockedProviders=()=>false;
+const localDemo=true, providerAvailable=()=>liveEdition(), providerHeaders=()=>({}), hasUnlockedProviders=()=>false;
 const appBase = new URL('./', import.meta.url).pathname;
 const demoTitle = 'Local demo';
 const demoHelp = 'Try circle lists, manual purchases, routes and ZIP backups on this device.';
 const demoApiHelp='Trial import help', providerConfigError=demoApiHelp;
-const providerCopy={savedPost:demoApiHelp,query:demoApiHelp,setup:demoApiHelp,monitor:demoApiHelp};
+const providerCopy={savedPost:'Live privacy',query:'Live privacy',setup:demoApiHelp,monitor:demoApiHelp};
 const demoGroupHelp = 'Group sharing and sync require a self-hosted server.';
+const liveEdition=()=>trialService?.enabled() || false;
+const offlineOnly=()=>localDemo && !liveEdition();
 const demoOnlineActions = new Set(['batch-open','batch-recover','refresh-menu','retry-menu','media-retry','media-online','monitor','personal-booth','public-cover','create','join','resume-team','sync','support-create','support-report']);
 const sampleGroupLabel = 'Explore a four-member sample group with 36 fictional circles, selected items and purchases. Changes stay on this device.';
 function enterDemoGroup() {
@@ -105,7 +107,7 @@ function demoNotice(){
  const add=button(tr('Import from X'),'try-post',{class:'primary'+(guide?' trial-start':''),icon:'x'})
  return '<section class="try-panel"><div>'+'<strong>'+esc(tr('Trial title'))+'</strong> '+pill(tr('Unofficial trial'),'blue')+
  (sample?'<p>'+esc(tr('Sample group preview'))+'</p>':'')+'</div>'+browserNotice()+
- '<div class="trial-entry">'+help+'<div class="actions">'+(EVENT==='C109'?(guide?add.replace('<button ','<button aria-describedby="first-import" '):add)+button(tr('Scan a menu'),'try-local',{icon:'plus'}):'')+side+'</div></div></section>'
+ '<div class="trial-entry">'+help+'<div class="actions">'+(EVENT==='C109'?(guide?add.replace('<button ','<button aria-describedby="first-import" '):add)+button(tr('Scan a menu'),'try-local',{icon:'plus'}):add)+side+'</div></div></section>'
 }
 const photos=example.files.map(({name})=>new URL('./fixture/'+name,import.meta.url).href)
 const demoId='demo-c109-example'
@@ -115,8 +117,10 @@ const exampleAccount='@'+example.handle
 const exampleLabel=c=>c.id===demoId?exampleTag():''
 const editedHandle=(c,value)=>c?.id===demoId&&value===exampleAccount?example.handle:circleAccount(value)
 const settingsLink=()=>''
-const importXButton=()=>EVENT==='C109'?button(tr('Import from X'),'x-discover',{class:'primary',icon:'x'}):''
-const scanButton=()=>EVENT==='C109'?button(tr('Scan a menu'),'try-local',{icon:'plus'}):''
+const importXButton=()=>button(tr('Import from X'),'x-discover',{class:'primary',icon:'x'})
+const scanButton=()=>(EVENT==='C109'?button(tr('Scan a menu'),'try-local',{icon:'plus'}):'')+
+ (local.circles.some(trialService.real)?button(tr(batchTitle),'batch-open',{icon:'search'})+
+ button(tr(trialService.auto()?'Auto off':'Auto on'),'trial-auto')+(editionEnded(EVENT)?'':button(tr('Manage X sync'),'monitor',{icon:'x'})):'')
 function sampleMenuReview(){
  const image=(idx,name,css)=>zoomButton(localImage(photos[idx],name),name,css)
  const items=example.items.map((p,i)=>'<li>'+image(i+2,p.name,'example-thumb')+'<b>'+esc(p.name)+'</b><strong>'+yen(p.price)+'</strong></li>').join('')
@@ -171,9 +175,9 @@ async function saveExample(ctx){
 }
 
 function trialPanel(){
- if(!exampleEnabled())return
+ if(!exampleEnabled())return xDiscoveryForm()
  modal(tr('Import from X'),form('try-paste',cleanupPreview()+
- exampleTag()+'<p class="form-note">'+esc(tr('Example account hint'))+'</p>'+
+ '<p class="form-note">'+esc(liveStatus())+'</p>'+exampleTag()+'<p class="form-note">'+esc(tr('Example account hint'))+'</p>'+
  textArea(tr('Example or post'),'post','','required autocapitalize="none" spellcheck="false" maxlength="12000" rows="3" placeholder="@demo_illustrator"')+
  '<p role="status" class="try-progress" hidden></p>',tr('Check import'))+button(tr('Use image or enter manually'),'try-local'),{trial:true})
  const entry=dialog.querySelector('[name=post]')
@@ -187,9 +191,12 @@ function trialPanel(){
  }
  entry.focus()
 }
-function parsePasted(text){
+async function parsePasted(text,context){
  if(exampleEnabled() && text===exampleAccount)return sampleMenuReview()
- if(/^@\S+$/.test(text))return formError(dialog.querySelector('form'),tr('Other handle'))
+ const link=postUrl(text)
+ const artist=link?handle(text.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w{1,15})\/status\//i)?.[1]):handle(text)
+ if(artist&& !/\s/.test(text)&&(!text.includes('/')||link||/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/\w{1,15}\/?(?:[?#].*)?$/i.test(text)))return trialService.preview(artist,link,context)
+ if(/^@\S+$/.test(text))throw Error(tr('Enter a valid X handle or profile URL.'))
  const parsed=parseCircleText(text)
  if(!parsed.day&&!parsed.hall&&!parsed.booth&&!parsed.items.length){
    const status=dialog.querySelector('.try-progress')
@@ -260,20 +267,24 @@ function reviewArtist(node,match){
  }
 }
 
-async function cloudRequest(blob,matchArtist=false){
+function trialHeaders(){
  const key='comitomo-try:scan-id'
  let id=localStorage.getItem(key)
  if(!/^[0-9a-f]{64}$/.test(id||'')){
    id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
    localStorage.setItem(key,id)
  }
- const headers={Authorization:'Bearer '+id}
+ return {Authorization:'Bearer '+id}
+}
+async function cloudRequest(blob,matchArtist=false){
+ const headers=trialHeaders()
  if(blob)Object.assign(headers,{'Content-Type':'image/jpeg','X-Operation':crypto.randomUUID(),'X-Comitomo':matchArtist?'menu-artist-v1':'menu-v1'})
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),blob?82000:9000)
  try{
    const r=await fetch(cloudEndpoint,{method:blob?'POST':'GET',body:blob?await blob.arrayBuffer():undefined,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:abort.signal,headers})
    const data=await r.json()
    if(!r.ok&&!data.error)throw Error()
+   trackTrialQuota(data)
    return data
  }finally{clearTimeout(timer)}
 }
@@ -286,7 +297,7 @@ function bindScan(node,ctx){
  function report(data){
    if(Number.isInteger(data.remaining))counter.textContent=tr('Cloud remaining',{count:data.remaining})
    blocked=data.remaining===0||['full','limit'].includes(data.error)
-   if(data.error||data.remaining===0)status.textContent=tr(blocked?'Cloud paused':({wait:'Cloud wait',none:'Cloud none',invalid:'Invalid menu image'})[data.error]||'Cloud down')
+   if(data.error||data.remaining===0)status.textContent=tr(data.error==='limit'||data.remaining===0?'Personal paused':blocked?'Cloud paused':({wait:'Cloud wait',none:'Cloud none',invalid:'Invalid menu image'})[data.error]||'Cloud down')
  }
  f.cloudFile.onchange=()=>{sync()}
  f.matchArtist.onchange=()=>{sync()}
@@ -522,6 +533,162 @@ async function saveTrial(field,context){
  dialog.close();render();flash(tr('Trial saved',{name:imported.name}))
 }
 
+// Only the Pages profile has a browser-session service. Group data never goes to it.
+const liveEndpoint=new URL('live',cloudEndpoint).href
+const liveActions=new Set(['batch-open','batch-recover','refresh-menu','retry-menu','media-retry','media-online','monitor','personal-booth'])
+const trialService={
+ enabled:()=>['C108','C109'].includes(EVENT),
+ supports:action=>liveEdition()&&liveActions.has(action),
+ real:c=>!!c&&!isDemoCircle(c)&&c.id!==demoId&&handle(c.x)!==example.handle,
+ auto:()=>localStorage.getItem('comitomo-try:auto:'+EVENT)==='yes',
+ async pace(){
+   const delay=lastLive+4250-Date.now()
+   if(delay>0)await new Promise(resolve=>setTimeout(resolve,delay))
+ },
+ async largePhoto(url,options){
+   const r=await fetch(xPhotoSize(url,'large'),{...options,redirect:'error',signal:AbortSignal.timeout(24000)})
+   if(!r.ok||Number(r.headers.get('Content-Length'))>20000000||!/^image\/(png|jpe?g|webp)$/.test(r.headers.get('Content-Type')))throw Error()
+   const file=await r.blob()
+   if(!file.size||file.size>20000000)throw Error()
+   return file
+ },
+ events(){
+   const known=local.circles.filter(c=>c.liveStock?.account&&c.liveStock.account===handle(c.x)&&c.day===c.liveStock.day)
+   return {...snapshot?.watches,...Object.fromEntries(known.map(c=>[c.id,c.liveStock.events]))}
+ },
+ itemOptions(c){
+   return select(tr('Import method'),'method',option('local',tr('Import one item per line on this device'),'local')+
+     option('ai',tr('Trial analyze'),'local')+(handle(c.x)?option('account',tr('Find @')+c.x+tr("'s recent お品書き"),'local'):''))
+ },
+ async items(c,method,source,description){
+   const account=handle(c.x)||undefined
+   if(method==='account'&&account)return liveRequest('public-catalog/discover',{account})
+   if(!source&&!description)throw Error(tr('Live missing'))
+   return liveRequest('items',{account,source:source||undefined,description})
+ },
+ request:liveRequest,preview:livePreview,watch:localWatch,
+ saved(c,result){
+   if(!this.real(c))return
+   if(result.coverSource)c.personalCoverSource=postUrl(result.coverSource)
+   c.artworkCheckedAt=Date.now()
+   c.mediaNextAt=Date.now()+artworkInterval
+   persist()
+   void cacheDiscoveryArtwork(c,c.products).then(()=>{if(local.circles.includes(c)&&!typing())render()}).catch(()=>flash(tr('Cloud down')))
+ }
+}
+const japanDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10)
+let trialQuota={},lastLive=0
+function trackTrialQuota(data){
+ if(data.error==='full'||data.error==='limit'||Number.isInteger(data.remaining)){
+   trialQuota={day:japanDay(),left:data.error?0:data.remaining,full:data.error==='full'}
+   const status=root.querySelector('[data-artwork-progress]')
+   if(status&&!artworkBatch)status.textContent=liveStatus()
+ }
+}
+function liveStatus(){
+ const left=trialQuota.day===japanDay()?trialQuota.left:undefined
+ if(left===0)return tr(trialQuota.full?'Cloud paused':'Personal paused')
+ return [Number.isInteger(left)&&tr('Cloud remaining',{count:left}),tr('Live quota'),tr('Live privacy')].filter(Boolean).join(' · ')
+}
+function toggleTrialAuto(){
+ const enable=!trialService.auto()
+ localStorage.setItem('comitomo-try:auto:'+EVENT,enable?'yes':'no')
+ render()
+ if(enable)scheduleArtwork()
+}
+const liveRoutes={items:'items','personal/artwork':'artwork','personal/placement':'placement','public-catalog/discover':'discover','public-catalog/find-cover':'cover','watch':'watch','import':'import'}
+async function liveRequest(path,data){
+ const action=liveRoutes[path]
+ if(!Object.hasOwn(liveRoutes,path)||!liveEdition())throw Error(tr('Trial import help'))
+ if(data.account===example.handle||data.circleName===example.name)throw Error(tr('Fictional only'))
+ if(!navigator.onLine)throw Error(tr('Offline'))
+ if(trialQuota.day===japanDay()&&trialQuota.left===0)throw Object.assign(Error(liveStatus()),{code:429})
+ lastLive=Date.now()
+ let response,payload
+ try{
+   response=await fetch(liveEndpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',
+     signal:AbortSignal.timeout(85000),headers:{...trialHeaders(),'Content-Type':'application/json','X-Comitomo':'live-v1','X-Operation':crypto.randomUUID()},
+     body:JSON.stringify({...data,event:EVENT,action})})
+   payload=await response.json()
+ }catch{throw Object.assign(Error(tr('Live unavailable')),{code:503})}
+ trackTrialQuota(payload)
+ if(!response.ok||!payload.result){
+   const key=payload.error==='limit'?'Personal paused':payload.error==='full'?'Cloud paused':payload.error==='wait'?'Cloud wait':'Live unavailable'
+   throw Object.assign(Error(tr(key)),{code:response.status})
+ }
+ const r=payload.result
+ if(r.partial)r.searchError=tr(r.partial==='full'?'Cloud paused':'Live unavailable')
+ if(action==='cover'){
+   if(!r.cover)throw Error(tr('Live missing'))
+   return {...r,source:r.coverSource||r.source}
+ }
+ if(action==='import'||action==='discover'){
+   if(r.circle){
+     if(!r.circle.name)r.circle.name='@'+data.account
+     return r
+   }
+   const place=r.placementConflict?{}:r.placement||r.menuPlacement||{}
+   r.circle={name:r.circleName||'@'+data.account,artist:r.artist,cover:r.cover,...place}
+   r.items||=[]
+   if(!r.placement)delete r.placementSource
+   if(!r.menuArt&&!r.cover&&!place.day&&!r.artist)throw Error(tr('Live missing'))
+ }
+ return r
+}
+async function livePreview(account,source,context){
+ const result=await liveRequest('import',{account,...(source?{source}:{})})
+ if(!dialog.open||currentModal!==context)return
+ const note=result.searchError||trialConflict(result.circle)||(result.placementConflict?tr('X has conflicting booth announcements. Check the posts.'):tr('Live review'))
+ discoveryPreview(account,result,null,note)
+}
+async function localWatch(force){
+ const scope=local
+ if(!scope||watchBusy||backupRestoring||!navigator.onLine)return
+ const active=()=>local===scope&&!backupRestoring&&(force||ui.monitor&&ui.mode==='day'&&document.visibilityState==='visible')
+ if(!active()||!force&&trialQuota.day===japanDay()&&trialQuota.left===0)return
+ const circles=scope.circles.filter(c=>trialService.real(c)&&c.day===ui.day&&handle(c.x))
+ if(!circles.length){if(force)flash(tr('Live empty'));return}
+ watchBusy=true
+ try{
+   let done=false
+   for(const c of circles.sort((a,b)=>(watchNext.get(a.id)||0)-(watchNext.get(b.id)||0))){
+     if(!active())break
+     if(!force&&(watchNext.get(c.id)||0)>Date.now())continue
+     const account=handle(c.x),day=c.day
+     const items=c.products.filter(p=>!p.privateHistory&&postUrl(p.source)).slice(0,50).map(({name,kind})=>({name,kind:kind==='set'?'set':'single'}))
+     const previous=c.liveStock?.account===account&&c.liveStock.day===day?c.liveStock:{}
+     await trialService.pace()
+     if(!active()||!scope.circles.includes(c)||account!==handle(c.x)||day!==ui.day||day!==c.day)break
+     const data=await liveRequest('watch',{account,day,items,initial:force,cursor:previous.cursor})
+     if(!active()||!scope.circles.includes(c)||account!==handle(c.x)||c.day!==day)break
+     watchNext.set(c.id,Date.now()+120000)
+     done=true
+     const events=[...data.events,...(previous.events||[])].sort((a,b)=>b.at-a.at).slice(0,80)
+     c.liveStock={account,day,cursor:data.cursor||previous.cursor,events}
+     // Reuse stock precedence without marking anything shared in the saved planner.
+     const observed=observedStock({...c,shared:true,products:c.products.map(p=>({...p,shared:true}))},events)
+     observed.products.forEach((p,i)=>{
+       if(p.stockAt>(c.products[i].stockAt||0))Object.assign(c.products[i],{stock:p.stock,stockAt:p.stockAt,limit:p.limit,stockSource:p.stockSource})
+     })
+     for(const e of data.events){
+       const key=[c.id,e.source,e.type||e.kind,e.name,e.stock].join(':')
+       if(scope.notices.some(n=>n.id===key))continue
+       const n={...e,id:key,circleId:c.id,title:c.name,item:e.name,day}
+       scope.notices.unshift(n)
+       if(Date.now()-e.at<900000){
+         flash(c.name+' · '+noticeDetails(n))
+         if(globalThis.Notification?.permission==='granted')navigator.serviceWorker?.ready.then(reg=>reg.showNotification(c.name,{body:noticeDetails(n),tag:key,data:{stockDay:day,event:EVENT}})).catch(()=>{})
+       }
+     }
+     scope.notices=scope.notices.slice(0,150)
+     persist()
+     if(!force)break
+   }
+   if(force&&done)flash(tr('X booth and stock check complete.'))
+ }catch(e){flash(e.message)}
+ finally{watchBusy=false;if(local===scope&&!typing())render()}
+}
+
 
 const standalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
 if (standalone) {
@@ -569,7 +736,7 @@ let conflict=false,pendingSave=null,networkDown=false,queuedRevision=null;
 const needsSync = () => writePending || !!pendingSave;
 function memberRevision(state) { return state?.members.find(member=>member.id===state.myId)?.rev ?? null; }
 let watchNext = new Map();
-const watchEvents = () => snapshot?.watches || {};
+const watchEvents = () => liveEdition()?trialService.events():snapshot?.watches || {};
 const teamTasks = () => snapshot?.tasks || [];
 const me = () => snapshot?.myId || memberId || 'self';
 const activeMembers = () => snapshot?.members || [];
@@ -604,7 +771,7 @@ function productArtwork(p,localId='',allowRemote=false,linked=true,large=false) 
   if (!remote) return '';
   const {width=1000,height=1000}=art;
   const url=artworkUrl(art.url);
-  const src=large && !localDemo ? xPhotoSize(url) || url : url;
+  const src=large && !offlineOnly() ? xPhotoSize(url) || url : url;
   let img=localImage(src,p.name);
   const crop=artworkCrop(art);
   if (crop) {
@@ -665,7 +832,7 @@ const symbols = {
 };
 const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+(symbols[name] || '')+'</svg>';
 const dayAttribute = day => day ? ' data-day="'+day+'"' : '';
-const button = (label,action,opts={}) => '<button type="button" '+(localDemo && demoOnlineActions.has(action)?'disabled ':'')+'class="btn '+(opts.class || '')+'" data-action="'+action+'"'+(opts.id?' data-id="'+esc(opts.id)+'"':'')+dayAttribute(opts.day)+'>'+ (opts.icon?icon(opts.icon):'') +esc(label)+'</button>';
+const button = (label,action,opts={}) => '<button type="button" '+(localDemo && demoOnlineActions.has(action) && !trialService?.supports(action)?'disabled ':'')+'class="btn '+(opts.class || '')+'" data-action="'+action+'"'+(opts.id?' data-id="'+esc(opts.id)+'"':'')+dayAttribute(opts.day)+'>'+ (opts.icon?icon(opts.icon):'') +esc(label)+'</button>';
 const mini = (label,action,target,day) => '<button type="button" class="mini-btn" data-action="'+action+'" data-id="'+esc(target)+'"'+dayAttribute(day)+'>'+esc(label)+'</button>';
 const pill = (label,color,mark) => '<span class="pill '+color+'">'+(mark?icon(mark):'')+esc(label)+'</span>';
 const option = (value, label, selected) => '<option value="'+esc(value)+'" '+(String(value)===String(selected)?'selected':'')+'>'+esc(label)+'</option>';
@@ -765,6 +932,7 @@ function sanitizeForTeam() {
   return {name:local.name,circles,claims:filter(local.claims),checks:Object.fromEntries(Object.entries(local.checks).filter(([key])=>valid.has(key.split(':').slice(0,2).join(':')))),starts:local.starts,tickets:activeEntryTickets(local.tickets),activeDays:local.activeDays,completed,shortfalls};
 }
 async function request(path, data, {using=token,method=data===undefined?'GET':'POST'}={}) {
+  if (liveEdition()) return trialService.request(path,data);
   if (localDemo) throw Error(tr(demoApiHelp));
   const profile=viewer?.id;
   const res = await fetch('/api/'+path,{method,redirect:'error',headers:{...providerHeaders(path,data),...(using?{Authorization:'Bearer '+using}:{}),...(data!==undefined?{'Content-Type':'application/json'}:{})},...(data===undefined?{}:{body:JSON.stringify(data)}),cache:'no-store',signal:AbortSignal.timeout(path==='capabilities'?6500:path==='team' || path==='member'?10000:85000)});
@@ -1099,7 +1267,7 @@ function updateList(limit,linkToRoute=false) {
 }
 function sides(board) {
   const names = board.people.filter(p=>p.activeDays.includes(ui.day));
-  return ('<aside class="stack"><section class="card side"><div class="side-head"><div><h2>'+tr('Booth and stock updates')+'</h2><p>'+tr('X posts and manual stock updates')+'</p></div>')+pill(localDemo?tr('Manual updates only'):ui.monitor && providerAvailable('x') && providerAvailable('ai') && token?tr('Monitoring'):tr('Waiting to sync'),ui.monitor && providerAvailable('x') && providerAvailable('ai') && token?'green':'gray')+'</div>'+updateList(2)+'<div class="rule"></div>'+button(tr('Manage X sync'),'monitor',{class:'wide',icon:'x'})+('</section><section class="card side"><div class="side-head"><div><h2>'+tr('Members attending this day')+'</h2><p>')+esc(snapshot?.team?.name || tr('On this device'))+'</p></div>'+pill(names.length+(' '+tr('members')),'blue')+'</div>'+names.map((p,i)=>'<div class="member-line">'+avatar(p.name,i)+'<div class="grow"><strong>'+esc(p.name)+'</strong><p>'+esc([p.starts[ui.day]?zoneLabel(p.starts[ui.day]):tr('No starting hall set'),p.tickets?.[ui.day]?ticketLabel(p.tickets[ui.day]):''].filter(Boolean).join(' · '))+'</p></div>'+(p.id===me()?pill(tr('You'),'gray'):'')+'</div>').join('')+'<div class="rule"></div>'+button(tr('Manage group'),'manage-group',{class:'wide',icon:'team'})+'</section></aside>';
+  return ('<aside class="stack"><section class="card side"><div class="side-head"><div><h2>'+tr('Booth and stock updates')+'</h2><p>'+tr('X posts and manual stock updates')+'</p></div>')+pill(offlineOnly()?tr('Manual updates only'):ui.monitor && providerAvailable('x') && providerAvailable('ai') && (token || liveEdition())?tr('Monitoring'):tr('Waiting to sync'),ui.monitor && providerAvailable('x') && providerAvailable('ai') && (token || liveEdition())?'green':'gray')+'</div>'+updateList(2)+'<div class="rule"></div>'+button(tr('Manage X sync'),'monitor',{class:'wide',icon:'x'})+('</section><section class="card side"><div class="side-head"><div><h2>'+tr('Members attending this day')+'</h2><p>')+esc(snapshot?.team?.name || tr('On this device'))+'</p></div>'+pill(names.length+(' '+tr('members')),'blue')+'</div>'+names.map((p,i)=>'<div class="member-line">'+avatar(p.name,i)+'<div class="grow"><strong>'+esc(p.name)+'</strong><p>'+esc([p.starts[ui.day]?zoneLabel(p.starts[ui.day]):tr('No starting hall set'),p.tickets?.[ui.day]?ticketLabel(p.tickets[ui.day]):''].filter(Boolean).join(' · '))+'</p></div>'+(p.id===me()?pill(tr('You'),'gray'):'')+'</div>').join('')+'<div class="rule"></div>'+button(tr('Manage group'),'manage-group',{class:'wide',icon:'team'})+'</section></aside>';
 }
 const archiveSample = circle => EVENT==='C108' && c108Samples.find(sample=>sameCircle(circle,sample));
 const circleArtist=circle=>circle?.artist || ((EVENT==='C108' || inheritedEdition(circle)==='C108') && c108Samples.find(sample=>sameCircleIdentity(sample,circle))?.artist) || '';
@@ -2153,12 +2321,12 @@ function pendingCrops(circle) {
   return circle.products.some(p=>!p.privateHistory && artworkCrop(p.art) && !localArtwork('product',p.id));
 }
 function mediaStatus() {
-  if (localDemo) return tr('Cover and menu images can be added from your device.');
+  if (offlineOnly()) return tr('Cover and menu images can be added from your device.');
   if (artworkBatch?.retryMenu && !artworkBatch.rows.length) return tr('Checking the saved X post and requesting item analysis…');
   if (artworkBatch) return tr('Checked {done}/{total} circles',{done:artworkBatch.rows.length,total:artworkBatch.total});
   if (local.mediaRetryAt>Date.now() && artworkConnectionPause()) return tr(artworkConnectionNotice);
   if (local.mediaRetryAt>Date.now() && hasCreditPause(local)) return tr('X previously reported insufficient credits. Retry using the bulk cover and menu search.');
-  return tr(autoMediaNote);
+  return liveStatus();
 }
 function scheduleArtwork() {
   clearTimeout(artworkTimer);
@@ -2180,7 +2348,7 @@ function tidyCircleNames(circle) {
   return changed;
 }
 async function automaticArtwork(force=false) {
-  if (localDemo) return;
+  if (offlineOnly() || liveEdition() && !force && (!trialService.auto() || document.visibilityState!=='visible')) return;
   const scope=local, profile=viewer?.id;
   if (force && profile && !backupRestoring) {
     let changed=false,shared=false;
@@ -2198,6 +2366,7 @@ async function automaticArtwork(force=false) {
   const resumeSince=artworkConnectionPause()?local.mediaInterruptedSince:0;
   const checkLatest=force || !!(resumeSince && !paused && local.mediaInterruptedLatest);
   const candidates=local.circles.filter(c=>{
+    if (liveEdition() && !trialService.real(c)) return false;
     const download=(pendingPhoto(c) || pendingCrops(c)) && (force || !(c.mediaDownloadRetryAt>Date.now()));
     if (resumeSince && c.artworkCheckedAt>=resumeSince && !download) return false;
     const lookup=(mediaWork(c) || checkLatest) && (checkLatest || pendingPenLookup(c) || !(c.mediaNextAt>Date.now())) &&
@@ -2284,6 +2453,7 @@ function batchStatus(run) {
 }
 async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnly=false,background=false,checkLatest=false,retryMenu=false,refreshCircle=false}) {
   if (artworkBatch) return;
+  if (liveEdition() && !recoverOnly && candidates.some(c=>!trialService.real(c))) return flash(tr('Fictional only'));
   const run={retryMenu,startedAt:(artworkConnectionPause() && local.mediaInterruptedSince) || Date.now(),checkLatest,total:candidates.length,rows:[],current:'',stopped:false,cost:0};
   artworkBatch=run;
   const scope=local, profile=viewer.id;
@@ -2304,11 +2474,15 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
       let result;
       for (let attempt=0;attempt<2;attempt++) {
         try {
+          if (liveEdition()) {
+            await trialService.pace();
+            if (!current() || !active() || background && !checkLatest && !trialService.auto()) return;
+          }
           result=await request(path,query,{using:''});
           break;
         } catch (error) {
           if (!['TypeError','AbortError','TimeoutError','SyntaxError'].includes(error.name)) throw error;
-          if (refreshCircle || retryMenu || query.artistName || attempt || !navigator.onLine || error.name==='TimeoutError') {
+          if (liveEdition() || refreshCircle || retryMenu || query.artistName || attempt || !navigator.onLine || error.name==='TimeoutError') {
             throw artworkConnectionError();
           }
           await new Promise(resolve=>setTimeout(resolve,1200));
@@ -2468,7 +2642,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
           }
           run.stopped=true;
         } else if ([401,402,403,429].includes(error.code) || error.code>=500) {
-          if (background) pauseArtwork(error.message,error.data?.retryAt);
+          if (background) { pauseArtwork(error.message,error.data?.retryAt); if (liveEdition()) flash(error.message); }
           run.stopped=true;
         } else if (background && error.code && navigator.onLine) {
           circle.mediaNextAt=Date.now()+artworkInterval;
@@ -2573,7 +2747,7 @@ function recropProducts(circle) {
   return circle.products.filter(p=>!p.privateHistory && xPhotoSize(p.art?.url) && artworkCrop(p.art));
 }
 function recropOptions(circle) {
-  if (localDemo) return '';
+  if (offlineOnly()) return '';
   const products=recropProducts(circle);
   if (!products.length && !xPhotoSize(circle.menuArt?.url)) return '';
   return '<details class="recrop-options"><summary>'+tr('Refresh from the original X image')+'</summary>'+
@@ -2581,7 +2755,7 @@ function recropOptions(circle) {
       products.map(p=>check(esc(p.name),'recrop-'+esc(p.id),true)).join(''),tr('Update images on this device'))+'</details>';
 }
 async function refreshSheet(circle,fields,context) {
-  if (localDemo || !circle || context.sheet!==circle.menuArt?.url) return;
+  if (offlineOnly() || !circle || context.sheet!==circle.menuArt?.url) return;
   // A post may have several pages. Always use each item's own source and box.
   const products=recropProducts(circle).filter(p=>fields.has('recrop-'+p.id)).map(p=>({p,art:p.art,src:localArtwork('product',p.id)}));
   const pages=menuPages(circle).map(page=>({...page,src:localArtwork(page.type,circle.id)}));
@@ -2647,9 +2821,9 @@ function circleMediaForm(circle,onlinePreview=false) {
     (matchMessages[circle.artworkMatch]?'<p class="form-note">'+tr(matchMessages[circle.artworkMatch])+'</p>':'')+
     (circle.artworkCheckedAt?'<p class="form-note">'+esc(tr('Last checked')+' · '+new Date(circle.artworkCheckedAt).toLocaleString(languageTag))+'</p>':'')+
     (sample?button(tr('Find this edition’s menu'),'known-menu',{id:circle.id}):'')+
-    (viewer.paid!==false?'<div class="actions">'+button(tr('Find on X'),'x-discover',{id:circle.id,icon:'x',class:'primary'})+button(tr('Check again for menus'),'refresh-menu',{id:circle.id})+'</div>':'')+
+    (viewer.paid!==false && (!liveEdition() || trialService.real(circle))?'<div class="actions">'+button(tr('Find on X'),'x-discover',{id:circle.id,icon:'x',class:'primary'})+button(tr('Check again for menus'),'refresh-menu',{id:circle.id})+'</div>':'')+
     (circle.analysisPending?'<p class="form-note" role="status">'+esc(analysisStatus(circle))+'</p>':'')+
-    (!localDemo && viewer.paid!==false && handle(circle.x) && postUrl(circle.menuSource) && needsCrops(circle)?
+    (!offlineOnly() && viewer.paid!==false && handle(circle.x) && postUrl(circle.menuSource) && needsCrops(circle)?
       button(tr('Retry item analysis'),'retry-menu',{id:circle.id})+
       '<p class="form-note">'+esc(tr(providerCopy.savedPost))+'</p>':'')+
     (pending?button(tr('Retry image downloads'),'media-retry',{id:circle.id}):'')+
@@ -2659,9 +2833,9 @@ function circleMediaForm(circle,onlinePreview=false) {
 }
 const demoXHint='Paste an X handle, profile URL or post link to save the circle on this device. In the public demo, enter the day and booth yourself.';
 function xDiscoveryForm(circle,account='') {
-  const search=!localDemo && viewer.paid!==false;
+  const search=!offlineOnly() && viewer.paid!==false;
   if (!search && circle) return flash(tr('Live X and AI access is not enabled for this beta account.'));
-  const hint=tr(localDemo?demoXHint:search?'Find a public X account’s merchandise menu for the selected event. The imported circle and items are saved on this device.':'Live X and AI access is not enabled for this beta account.');
+  const hint=tr(offlineOnly()?demoXHint:search?'Find a public X account’s merchandise menu for the selected event. The imported circle and items are saved on this device.':'Live X and AI access is not enabled for this beta account.');
   modal(tr(circle?'Find the menu on X':'Add from X'),form('x-discover',
     '<p class="form-note">'+esc(EVENT+' · '+hint)+'</p>'+
     (circle && search?select(tr('Look for'),'asset',option('menu',tr(fullMenuLabel),'menu')+option('cover',tr('Circle cover'),'menu')):'')+
@@ -2674,7 +2848,7 @@ function discoveryPreview(account,result,circle,placementMessage='') {
   const source=postUrl(result.source || result.pendingSource);
   const needsLocation=!circle || placementPending(circle);
   const day=profile.day || circle?.day || 0;
-  const note=localDemo?'':result.items.length?tr('Check the items, event day, and booth. After saving, pick items and set quantities in prep mode.'):result.accountOnly?tr(autoMediaNote):tr('No items were found. Save the account to search again later or paste a link to the original post.');
+  const note=offlineOnly()?'':result.items.length?tr('Check the items, event day, and booth. After saving, pick items and set quantities in prep mode.'):result.accountOnly?tr(autoMediaNote):tr('No items were found. Save the account to search again later or paste a link to the original post.');
   modal(tr('Review X import'),form('x-discover-confirm',
     (placementMessage?'<p class="form-note placement-result" role="status">'+esc(placementMessage)+(result.placementSource?' · <a href="'+esc(result.placementSource)+'" target="_blank" rel="noopener noreferrer">'+tr(postUrl(result.placementSource)?'Original X post':'View X profile')+'</a>':'')+'</p>':'')+(note?'<p class="form-note">'+esc(note)+'</p>':'')+cleanupPreview()+
     (result.menuArt?'<div class="menu-pages">'+menuGallery({menuArt:result.menuArt,products:result.items},true)+'</div>':'')+
@@ -2726,7 +2900,7 @@ function mergeDiscoveredCircle(planner,draft,{cid,account,result}) {
   return {circle,existing};
 }
 async function readPublicPhoto(url) {
-  if (localDemo) throw Error(tr(demoApiHelp));
+  if (offlineOnly()) throw Error(tr(demoApiHelp));
   const options={credentials:'same-origin',referrerPolicy:'no-referrer'};
   try {
     const direct=await fetch(xPhotoSize(url) || url,{...options,signal:AbortSignal.timeout(24000)});
@@ -2737,6 +2911,7 @@ async function readPublicPhoto(url) {
   } catch { /* Some browsers cannot read cross-origin image pixels. */ }
   if (/^https:\/\/pbs\.twimg\.com\/media\/[\w-]+(?:\.(?:jpg|jpeg|png|webp))?$/.test(url)) {
     try {
+      if (liveEdition()) return await trialService.largePhoto(url,options);
       const fallback=await fetch('/api/personal/photo',{...options,method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({url}),cache:'no-store',signal:AbortSignal.timeout(24000)});
       if (fallback.ok) return await fallback.blob();
@@ -3056,9 +3231,9 @@ function circleForm(c) {
   const locked = !!c && c.products.some(p=>p.bought || local.claims[me()+':'+p.id]?.qty);
   const board=stateBoard(c?.day || ui.day);
   const group=board.groups.find(g=>g.shared && g.variants.some(v=>v.circle.id===c?.id));
-  const products = c ? ('<div class="product-list"><h3 class="subheading">'+tr('Items and my requests')+'</h3>')+(c.products.length?planProducts(c,c.products,group,{edit:true}):('<p class="panel-text">'+tr('No items imported yet.')+'</p>'))+'<div class="actions">'+button(tr('Add item'),'product',{id:'new',icon:'plus'})+button(tr(localDemo?'Paste an item list':'Import from X or add an item'),'x-import',{icon:'x'})+'</div></div>':'';
+  const products = c ? ('<div class="product-list"><h3 class="subheading">'+tr('Items and my requests')+'</h3>')+(c.products.length?planProducts(c,c.products,group,{edit:true}):('<p class="panel-text">'+tr('No items imported yet.')+'</p>'))+'<div class="actions">'+button(tr('Add item'),'product',{id:'new',icon:'plus'})+button(tr(localDemo && !(liveEdition() && trialService.real(c))?'Paste an item list':'Import from X or add an item'),'x-import',{icon:'x'})+'</div></div>':'';
   const detailsActions=c?'<div class="actions">'+button(tr(mediaLabel),'circle-media',{id:c.id})+outings.circleButton(c.id,c.day)+
-    (providerAvailable('x') && viewer.paid!==false && !c.shared && needsPersonalPlacement(c)?button(tr('Look up this booth'),'personal-booth',{id:c.id,icon:'x'}):'')+'</div>'+boothLookupNote(c):'';
+    (providerAvailable('x') && viewer.paid!==false && !c.shared && (!liveEdition() || trialService.real(c)) && needsPersonalPlacement(c)?button(tr('Look up this booth'),'personal-booth',{id:c.id,icon:'x'}):'')+'</div>'+boothLookupNote(c):'';
   modal(c?.name || tr('Add circle'),form('circle',
     detailsActions+'<div class="artwork-editor">'+cover(c,true)+'<div class="grow">'+officialCatalogLink(c)+(c?.shared && token && viewer.paid!==false?button(tr('Import a public X cover'),'public-cover',{icon:'x'}):'')+(placementSource(c?.boothSource,c?.x)?'<a class="artwork-source" href="'+esc(placementSource(c.boothSource,c.x))+'" target="_blank" rel="noopener noreferrer">'+tr(postUrl(c.boothSource)?'View the X booth announcement':'View X profile')+' ↗</a>':'')+(c?.coverSource?'<a class="artwork-source" href="'+esc(c.coverSource)+'" target="_blank" rel="noopener noreferrer">'+tr('Original post ↗')+'</a>':'')+imageFile(tr('Circle cover · On this device'),'cover')+(localArtwork('circle',c?.id)?check(tr('Remove cover'),'remove-cover'):'')+'</div></div>'+
     '<div class="fields circle-names">'+input(tr('Circle name'),'name',c?.name,'required maxlength="160"')+
@@ -3173,13 +3348,14 @@ function importForm() {
     textArea(tr('Or paste your favorites'),'text','','placeholder="2日目 東2 ア-14a Example Circle" maxlength="300000"'), tr('Preview import')));
 }
 function xForm(c) {
-  const online = c.shared && !!token && can.sync && viewer.paid!==false;
-  modal(tr(localDemo?'Paste an item list':'Import from X or add an item'),form('x-import',
+  const trial=liveEdition() && trialService.real(c);
+  const online = trial || c.shared && !!token && can.sync && viewer.paid!==false;
+  modal(tr(localDemo && !trial?'Paste an item list':'Import from X or add an item'),form('x-import',
     '<p class="form-note">'+(online?tr('Analyze the post, images, or selected items. Review the result before adding.'):tr('For an on-device import, enter one item per line. You can include prices in yen.'))+'</p>'+
-    (localDemo?'':input(tr('X post URL'),'source','','placeholder="https://x.com/…/status/…" maxlength="240"'))+
+    (localDemo && !trial?'':input(tr('X post URL'),'source','','placeholder="https://x.com/…/status/…" maxlength="240"'))+
     textArea(tr('Post text or item description'),'description','','placeholder="新刊セット 3,500円" maxlength="5000"')+
-    (online?select(tr('Import method'),'method',option('ai',tr('Reuse a public result or analyze the menu'),'ai')+(c.x&&providerAvailable('x')&&EVENT!=='C108'?option('account',tr('Find @')+c.x+(' '+tr('\'s recent お品書き'))): '')+option('local',tr('Import one item per line on this device'))):'')+
-    '<p class="form-note">'+(!c.shared?tr('The name, link, and description of a private circle stay on this device.'):!token?tr('Join a group and share the circle to use X and AI imports.'):viewer.paid===false?tr('Live X and AI access is not enabled for this beta account.'):!providerAvailable('ai')?tr(providerCopy.setup):!providerAvailable('x')?tr('Reading a post and its images from a link requires the X API. You can also paste the text.'):'')+'</p>', tr('Preview items'))+
+    (trial?trialService.itemOptions(c):online?select(tr('Import method'),'method',option('ai',tr('Reuse a public result or analyze the menu'),'ai')+(c.x&&providerAvailable('x')&&EVENT!=='C108'?option('account',tr('Find @')+c.x+(' '+tr('\'s recent お品書き'))): '')+option('local',tr('Import one item per line on this device'))):'')+
+    '<p class="form-note">'+(trial?tr('Trial items'):!c.shared?tr('The name, link, and description of a private circle stay on this device.'):!token?tr('Join a group and share the circle to use X and AI imports.'):viewer.paid===false?tr('Live X and AI access is not enabled for this beta account.'):!providerAvailable('ai')?tr(providerCopy.setup):!providerAvailable('x')?tr('Reading a post and its images from a link requires the X API. You can also paste the text.'):'')+'</p>', tr('Preview items'))+
     '<div class="dialog-actions">'+button(tr('Back to circle'),'circle-open',{id:c.id})+'</div>',{cid:c.id});
 }
 function monitorForm() {
@@ -3187,7 +3363,7 @@ function monitorForm() {
     modal(tr('X sync and notifications'),('<p class="panel-text">'+tr('This event has ended. Paste an original X post in a shared circle to import its お品書き and item images.')+'</p>'));
     return;
   }
-  modal(tr('X sync and notifications'),('<p class="panel-text">'+tr('Event mode checks shared circles with X accounts periodically. Limits, low stock, sellouts and restocks update the shopping list and route.')+'</p>')+
+  modal(tr('X sync and notifications'),('<p class="panel-text">'+tr(liveEdition()?'Trial watch':'Event mode checks shared circles with X accounts periodically. Limits, low stock, sellouts and restocks update the shopping list and route.')+'</p>')+
     (viewer.paid===false?'<p>'+esc(tr('Live X and AI access is not enabled for this beta account.'))+'</p>':'<div class="payment"><span>X API</span>'+pill(providerAvailable('x')?tr('Connected'):tr('Not configured'),providerAvailable('x')?'green':'gray')+'</div><div class="payment"><span>'+tr('Menu analysis')+'</span>'+pill(providerAvailable('ai')?tr('Connected'):tr('Not configured'),providerAvailable('ai')?'green':'gray')+'</div>') +
     ('<div class="payment"><span>'+tr('Monitoring on this device')+'</span>')+pill(ui.monitor?tr('On'):tr('Off'),ui.monitor?'green':'gray')+'</div>'+
     ('<p class="form-note">'+tr('In-app alerts are always available. Device alerts require browser permission. On iOS they depend on Home Screen installation and browser support.')+'</p>')+
@@ -3378,6 +3554,7 @@ async function resumeTeam() {
 let watchIndex=0;
 async function runWatch(force=false) {
   if (editionEnded(EVENT)) return;
+  if (liveEdition()) return trialService.watch(force);
   if (!force && local.xCreditRetryAt>Date.now()) return;
   if (backupRestoring || watchBusy || !token || !providerAvailable('x') || !providerAvailable('ai') || !navigator.onLine) return;
   if (!force && (!ui.monitor || ui.mode!=='day' || document.visibilityState!=='visible')) return;
@@ -3431,8 +3608,13 @@ async function act(action,target,day=ui.day) {
   if (!viewer) return;
   if(action==='copy-trial')return copyTrialLink();
   if(action==='try-local')return tryReview();
+  if(action==='trial-auto')return toggleTrialAuto();
+  if(action==='x-discover' && target && liveEdition()){
+    const c=local.circles.find(c=>c.id===target);
+    return trialService.real(c)?xDiscoveryForm(c):flash(tr('Fictional only'));
+  }
   if(action==='try-post'||action==='x-discover')return trialPanel();
-  if (localDemo && demoOnlineActions.has(action)) return flash(tr(demoApiHelp));
+  if (localDemo && demoOnlineActions.has(action) && !trialService?.supports(action)) return flash(tr(demoApiHelp));
   if (action==='demo-circles' && localDemo) {
     if (local.demoGroup) return;
     enterDemoGroup();
@@ -3616,7 +3798,7 @@ async function act(action,target,day=ui.day) {
   else if (action==='batch-recover') await runArtworkBatch(currentModal.scope.filter(pendingPhoto),{recoverOnly:true});
   else if (action==='batch-open') await automaticArtwork(true);
   else if (action==='circle-refresh') {
-    if (localDemo || viewer.paid===false) return flash(tr('Live X updates are unavailable here.'));
+    if (offlineOnly() || viewer.paid===false) return flash(tr('Live X updates are unavailable here.'));
     if (!navigator.onLine) return flash(tr('Offline'));
     if (artworkBatch) return flash(mediaStatus());
     const circle=local.circles.find(c=>c.id===target);
@@ -3709,10 +3891,10 @@ async function act(action,target,day=ui.day) {
     if (result && maxRecorded(result.line)>0) transferForm(result.line,result.p,result.c,result.board);
   } else if (action==='monitor') monitorForm();
   else if (action==='toggle-monitor') {
-    if (!ui.monitor && (!providerAvailable('x') || !providerAvailable('ai') || !token)) { flash(tr(!token?'Join a group first.':viewer.paid===false?'Live X and AI access is not enabled for this beta account.':providerCopy.monitor)); return; }
+    if (!liveEdition() && !ui.monitor && (!providerAvailable('x') || !providerAvailable('ai') || !token)) { flash(tr(!token?'Join a group first.':viewer.paid===false?'Live X and AI access is not enabled for this beta account.':providerCopy.monitor)); return; }
     ui.monitor=!ui.monitor; persist(); render(); monitorForm(); runWatch();
   } else if (action==='poll-now') {
-    if (!token || !providerAvailable('ai') || !providerAvailable('x')) { flash(tr(!token?'Join a group first.':viewer.paid===false?'Live X and AI access is not enabled for this beta account.':providerCopy.monitor)); return; }
+    if (!liveEdition() && (!token || !providerAvailable('ai') || !providerAvailable('x'))) { flash(tr(!token?'Join a group first.':viewer.paid===false?'Live X and AI access is not enabled for this beta account.':providerCopy.monitor)); return; }
     flash(tr('Checking X…')); await runWatch(true);
   } else if (action==='allow-notification') {
     if (!('Notification' in window) || !navigator.serviceWorker) { flash(tr('Device notifications are unavailable in this browser.')); return; }
@@ -4057,7 +4239,7 @@ dialog.addEventListener('submit',async event=>{
     if(type==='try-save' && formNode.elements.sheet.disabled)return;
     if(type==='example-save')return await saveExample(context);
     if(type==='try-save')return await saveTrial(field,context);
-    if(type==='try-paste')return parsePasted(field('post'));
+    if(type==='try-paste')return await parsePasted(field('post'),context);
     else if (type==='backup-file') {
       const backup=await importBackup(fields.get('archive'));
       if (currentModal===context && viewer) previewBackup(backup);
@@ -4273,7 +4455,8 @@ dialog.addEventListener('submit',async event=>{
       if (!account) throw Error(tr('Enter a valid X handle or profile URL.'));
       if (field('source') && !source) throw Error(tr('Enter a valid X post URL.'));
       const circle=local.circles.find(c=>c.id===context.cid);
-      const lookup=!localDemo && viewer.paid!==false;
+      const lookup=!offlineOnly() && viewer.paid!==false;
+      if (liveEdition() && !circle) return await trialService.preview(account,source,context);
       if (lookup && circle && !navigator.onLine) throw Error(tr('Connect to search X, or save the account first.'));
       if (lookup && field('asset')==='cover' && circle) {
         const result=await requestPublic('public-catalog/find-cover',{account,event:EVENT,...(source?{source}:{})},{using:''});
@@ -4286,7 +4469,7 @@ dialog.addEventListener('submit',async event=>{
         const result=known?{circle:known,source:known.source,menuArt:{url:known.products[0].art.url},items:known.products,cached:true}:
           {circle:{name:'@'+account},items:[],accountOnly:true,pendingSource:source};
         let message;
-        if (localDemo) message=tr('Date unconfirmed');
+        if (offlineOnly()) message=tr('Date unconfirmed');
         else if (!lookup) message=tr('Live X and AI access is not enabled for this beta account.');
         else if (!navigator.onLine) message=tr('Offline');
         else {
@@ -4327,7 +4510,7 @@ dialog.addEventListener('submit',async event=>{
       if (circle.day) ui.day=circle.day;
       ui.tab='circles'; ui.mode='prep'; ui.allCircles=!circle.day; ui.q=''; ui.visibility='all'; ui.stock='all'; ui.priority='all';
       dialog.close();
-      if (clearSamples) { render(); scheduleArtwork(); }
+      if (clearSamples) { render(); if (liveEdition()) trialService.saved(circle,result); scheduleArtwork(); }
       else if (!modify(false)) return;
 
       const pending=!circle.day;
@@ -4343,6 +4526,7 @@ dialog.addEventListener('submit',async event=>{
       const method=field('method')||'local';
       let result;
       if (method==='local') result={items:localItems(description),source};
+      else if (liveEdition() && trialService.real(c)) result=await trialService.items(c,method,source,description);
       else {
         if (!c.shared || !token) throw Error(tr('Online analysis is available for shared circles only.'));
         if (needsSync()) await sync();
@@ -4352,7 +4536,7 @@ dialog.addEventListener('submit',async event=>{
       if (!result.items.length) throw Error(tr('No items found. Try a more specific description and prices.'));
       modal(tr('Confirm items to add'),form('x-confirm',('<p class="form-note">'+tr('Review the item names and prices and select what to add. Each selected item defaults to one.')+'</p>')+
         analysisNote(result)+
-        result.items.map((p,i)=>'<label class="transfer"><input type="checkbox" name="item'+i+'" checked>'+productArtwork(p,'',true,false)+'<span class="grow"><strong>'+esc(p.name)+'</strong><p>'+esc([p.kind==='set'?tr('Set'):tr('Single'),p.price==null?tr('Price to confirm'):yen(p.price),p.stock==='sold'?tr('sold out'):''].filter(Boolean).join(' · '))+'</p></span></label>').join(''),tr('Add selected items')),{cid:c.id,items:result.items,source:result.source,shared:method!=='local'});
+        result.items.map((p,i)=>'<label class="transfer"><input type="checkbox" name="item'+i+'" checked>'+productArtwork(p,'',true,false)+'<span class="grow"><strong>'+esc(p.name)+'</strong><p>'+esc([p.kind==='set'?tr('Set'):tr('Single'),p.price==null?tr('Price to confirm'):yen(p.price),p.stock==='sold'?tr('sold out'):''].filter(Boolean).join(' · '))+'</p></span></label>').join(''),tr('Add selected items')),{cid:c.id,items:result.items,source:result.source,shared:!liveEdition() && method!=='local',savePhotos:liveEdition() && method!=='local'});
     } else if (type==='x-confirm') {
       const c=local.circles.find(c=>c.id===context.cid);
       const selected=context.items.filter((_,i)=>fields.has('item'+i));
@@ -4363,7 +4547,9 @@ dialog.addEventListener('submit',async event=>{
         const p=c.products.find(p=>!p.privateHistory && productKey(p)===productKey(item));
         if (!p.qty) p.qty=1;
       }
-      modify(context.shared && c.shared); circleForm(c); flash((tr('Added')+' ')+selected.length+(' '+tr('items.')));
+      modify(context.shared && c.shared); if (context.savePhotos) await cacheDiscoveryArtwork(c,c.products);
+      if (currentModal!==context) return;
+      circleForm(c); flash((tr('Added')+' ')+selected.length+(' '+tr('items.')));
     } else if (type==='purchase-batch') {
       const {circle,product}=findTask(context.key,context.day) || {};
       if (!product || product.buyer!==me()) throw Error(tr('The buyer for this item has changed.'));
@@ -4566,7 +4752,7 @@ function loadCapabilities() {
   if (localDemo) {
     can = {x:false, ai:false, sync:false, emailLogin:false};
     viewerLoading = false;
-    openViewer({id:'pages-try:'+appBase,paid:false});
+    openViewer({id:'pages-try:'+appBase,paid:liveEdition()});
     if(!returningFromUpdate && !openedTrialLink && EVENT==='C109'){
       openedTrialLink=true;
       if(params.get('import')==='post')trialPanel();

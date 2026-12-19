@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 117,
+    "date": "2026-12-20",
+    "notes": [
+      "The public trial now supports X searches, menu analysis and stock updates with a shared daily limit."
+    ]
+  },
+  {
     "version": 116,
     "date": "2026-12-20",
     "notes": [
