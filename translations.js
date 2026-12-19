@@ -1,4 +1,11 @@
 export const translations = {
+  "X imports now recognize quoted circle names after booth numbers.": [
+    "Xの告知でスペース番号の直後にある「サークル名」も読み取れるようになりました。",
+    "从 X 导入时，也能识别摊位号后用日文引号标出的社团名。",
+    "從 X 匯入時，也能識別攤位號後用日文引號標出的社團名。",
+    "X imports now recognize quoted circle names after booth numbers.",
+    "X에서 가져올 때 부스 번호 뒤에 따옴표로 표시된 서클 이름도 인식합니다."
+  ],
   "Set your starting hall next to each day’s ticket instead of on the map.": [
     "出発地の設定を地図から各日の入場券の横に移しました。",
     "「我的起点」已从地图移至每天的入场票旁。",

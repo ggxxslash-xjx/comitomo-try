@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 115,
+    "date": "2026-12-20",
+    "notes": [
+      "X imports now recognize quoted circle names after booth numbers."
+    ]
+  },
+  {
     "version": 114,
     "date": "2026-12-20",
     "notes": [
