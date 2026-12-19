@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 107,
+    "date": "2026-12-19",
+    "notes": [
+      "Updates are checked on launch, on return and every 30 minutes. The app reloads when idle."
+    ]
+  },
+  {
     "version": 106,
     "date": "2026-12-19",
     "notes": [

@@ -1,6 +1,12 @@
 const basePath = new URL(self.registration.scope).pathname;
 const prefix = basePath === '/' ? 'comike-shell-v' : 'comitomo:' + basePath + ':shell-v';
-const releaseHash = 'afd55527e37700fc5c75fc6f01acfa23179dc08210dab33228b3bbd087adbd38';
+const releaseHash = '710ee4e671f0da7818f8392e06b0494a0c79d4e6bcad07eebe50be5aadd3f95c';
+const releaseVersion = 107;
+self.addEventListener('message',event=>{
+  if (event.data?.type==='comitomo-version') {
+    event.source?.postMessage({type:'comitomo-version',version:releaseVersion});
+  }
+});
 const cacheName = prefix + (releaseHash || 'dev');
 const artworkCache = 'comike-c108-art';
 const shell = ['/', '/style.css', '/app.js', '/screen-fit.js', '/releases.js', '/outings.js', '/demo-group.js', "/parse.js","/fixture/menu.png","/fixture/moon.png","/fixture/set.png","/fixture/train.png","/fixture/sky.png","/fixture/winter.png", '/day-plans.js', '/day-export.js', '/locale.js', '/translations.js', '/core.js', '/deployment.js', '/support.js', '/events.js', '/c108-samples.js', '/c108-data.js', '/c108-east.svg', '/c108-east7.svg', '/c108-west.svg', '/c108-south.svg', '/venue.js', '/venue-ids.js', '/venue-view.js', '/artwork.js', '/backup.js', '/zip.js', '/profile-storage.js', '/c109-data.js', '/c109-east.svg', '/c109-east7.svg', '/c109-west.svg', '/c109-south.svg', '/hinata-64.png', '/hinata-180.png', '/hinata-192.png', '/hinata-512.png', '/app.webmanifest', '/demo-covers.webp', '/demo-prints.webp', '/demo-postcards.webp'].map(path => basePath + path.slice(1));

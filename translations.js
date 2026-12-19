@@ -1,4 +1,11 @@
 export const translations = {
+  "Updates are checked on launch, on return and every 30 minutes. The app reloads when idle.": [
+    "起動時・画面に戻った時と30分ごとに更新を確認し、操作が落ち着いたら自動で再読み込みします。",
+    "启动、返回前台及每隔 30 分钟自动检查更新，空闲时自动刷新。",
+    "啟動、回到前景及每隔 30 分鐘自動檢查更新，閒置時自動重新載入。",
+    "Updates are checked on launch, on return and every 30 minutes. The app reloads when idle.",
+    "시작할 때, 앱으로 돌아올 때, 30분마다 업데이트를 확인하고 대기 중에 새로고침합니다."
+  ],
   "One release across editions, with separate settings for each site.": [
     "各サイトの設定を保ったまま、アプリのバージョンを統一しました。",
     "各站统一使用同一版本，保留各自的功能与设置。",

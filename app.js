@@ -17,7 +17,7 @@ import {profileEditionKey,moveLegacyEditions} from './profile-storage.js';
 import {shortageReasons,proportionalPurchase} from './core.js';
 import {SUPPORT_ZONES,zoneLabel,gpsZone,nearbyMembers} from './support.js';
 
-const localDemo=true, providerAvailable=()=>false, providerHeaders=()=>({});
+const localDemo=true, providerAvailable=()=>false, providerHeaders=()=>({}), hasUnlockedProviders=()=>false;
 const appBase = new URL('./', import.meta.url).pathname;
 const demoTitle = 'Local demo';
 const demoHelp = 'Try circle lists, manual purchases, routes and ZIP backups on this device.';
@@ -54,6 +54,7 @@ async function clearDemo() {
 function hasPlanningGroup() {
   return Boolean(token || (localDemo && local.demoGroup));
 }
+let openedTrialLink=false;
 const example={"name":"月夜書房","artist":"月野しおり","handle":"demo_illustrator","day":2,"hall":"東1","booth":"ア-14a","event":"C109","cover":"moon.png","items":[{"name":"新刊セット","price":1400,"image":"set.png","description":"新刊・既刊と冬の絵はがきの3点セット。"},{"name":"夜汽車の窓","price":500,"image":"train.png","description":"月明かりの鉄道を描いた画集。A5・24頁"},{"name":"茜空の旅","price":800,"image":"sky.png","description":"気球で巡る夕暮れの街。A5・36頁"},{"name":"冬の絵はがき","price":200,"image":"winter.png","description":"雪の森を走る赤い電車。宛名面は無地。"}],"files":[{"name":"menu.png","size":1195841,"sha":"64de63530e3f654a285897b430b155f46488ede340b4a35035e9c688f9d70636"},{"name":"moon.png","size":520181,"sha":"5414a8d0f976dcd691b87e2c9c99e746ff60fda227950d49a74ad2c1955fc7a5"},{"name":"set.png","size":310854,"sha":"bc10a9f28cf4dfcc85ac391465b687d4b8d730688e39792be4122875a13d982a"},{"name":"train.png","size":527954,"sha":"06fd63f789b589adf0518dc182298f4ae90bb48ca45717e5148190292d03b472"},{"name":"sky.png","size":534062,"sha":"1c42bf6199cd7c48f6462ee7fc60a166c0a1a2354d0af9bc684ba6048f7d9417"},{"name":"winter.png","size":521257,"sha":"18e6752124df63a7d4b3be045d75d8ffb6beda964802c32859bc7fb81d868fdd"}]};
 const cloudEndpoint="https://comitomo-try-api.jingxixuxjx.workers.dev/trial/menu";
 // Some in-app browsers present a normal Safari/Chrome user agent.
@@ -694,6 +695,7 @@ function flash(message) {
   toast.hidden = false;
   timer = setTimeout(()=>toast.hidden=true,5200);
 }
+let saveFailed=false;
 function persist() {
   if (!viewer) return true;
   saved={local,token,memberId,pending:writePending,pendingSave,queuedRevision,conflict,monitor:ui.monitor,day:ui.day,allCircles:ui.allCircles,sortColumn:ui.sortColumn,sortDesc:ui.sortDesc};
@@ -705,9 +707,11 @@ function persist() {
       localStorage.setItem(localKey,data);
     }
   } catch {
+    saveFailed=true;
     flash(tr('Device storage is unavailable. Recent changes may be lost if you reload.'));
     return false;
   }
+  saveFailed=false;
   try {
     if (!snapshot || !token) localStorage.removeItem(snapshotKey);
     else {
@@ -3111,7 +3115,10 @@ function teamInviteModal(code) {
     '<div class="dialog-actions">'+button(tr('Copy join code'),'copy',{id:'copy-code'})+
     button(tr('Copy link'),'copy',{class:'primary',id:'copy-link'})+'</div></div>');
 }
+const workingForms=new Set();
+let pendingActions=0;
 function busy(form, enabled) {
+  if (enabled) workingForms.add(form); else workingForms.delete(form);
   for (const control of form.elements) if (control.tagName==='BUTTON') control.disabled=enabled;
 }
 function formError(form,message) {
@@ -3547,8 +3554,97 @@ document.addEventListener('click',event=>{
   if (!btn) return;
   if (btn.dataset.action==='cover-preview') { showCoverPreview(btn); return; }
   if (btn.dataset.action==='plan-step') { planChange(btn,qty=>qty+Number(btn.dataset.delta)); return; }
-  act(btn.dataset.action,btn.dataset.id,btn.dataset.day?Number(btn.dataset.day):undefined).catch(error=>flash(error.message));
+  pendingActions++;
+  act(btn.dataset.action,btn.dataset.id,btn.dataset.day?Number(btn.dataset.day):undefined)
+    .catch(error=>flash(error.message)).finally(()=>{ pendingActions--; });
 });
+// The worker can change while a purchase or a scan is in progress. Keep using
+// this document until the new controller confirms its version and we are idle.
+const updateInterval=30*60*1000;
+const updateIdle=5000;
+let updateTimer, readyVersion=0, lastActivity=Date.now(), reloading=false;
+const resumeView=history.state?.comitomoUpdate;
+const returningFromUpdate=resumeView?.event===EVENT;
+if (resumeView) {
+  const {comitomoUpdate,...rest}=history.state;
+  history.replaceState(rest,'');
+}
+function updateBlocked() {
+  return checkingVersion || dialog.open || coverPreview.open || typing() || ui.q ||
+    document.activeElement?.isContentEditable || workingForms.size || pendingActions ||
+    viewerRequest || viewerLoading || emailForCode || root.querySelector('input[name=email]')?.value ||
+    saveFailed || needsSync() || conflict || syncPromise || teamMutationBusy ||
+    backupExporting || backupRestoring || artworkBatch || boothSearchBusy || watchBusy ||
+    hasUnlockedProviders();
+}
+function applyWhenIdle() {
+  clearTimeout(updateTimer);
+  if (reloading || readyVersion<=releases[0].version || document.visibilityState!=='visible' || !navigator.onLine) return;
+  const idleIn=lastActivity+updateIdle-Date.now();
+  if (idleIn>0 || updateBlocked()) {
+    updateTimer=setTimeout(applyWhenIdle,Math.max(1000,idleIn));
+    return;
+  }
+  // Save only navigation state. Do not persist drafts, search terms or credentials.
+  const {tab,mode,day,allCircles}=ui;
+  try {
+    history.replaceState({...history.state,comitomoUpdate:{event:EVENT,tab,mode,day,allCircles,scroll:scrollY}},'');
+  } catch { return; }
+  reloading=true;
+  location.reload();
+}
+function startUpdates(sw) {
+  const markActivity=()=>{lastActivity=Date.now();};
+  for (const event of ['pointerdown','pointerup','keydown','input','scroll','focusout','close']) {
+    document.addEventListener(event,markActivity,{capture:true,passive:true});
+  }
+  const askVersion=()=>{
+    try { sw.controller?.postMessage({type:'comitomo-version'}); } catch { /* Controller being replaced. */ }
+  };
+  sw.addEventListener('message',event=>{
+    const {type,version}=event.data || {};
+    if (event.source!==sw.controller || type!=='comitomo-version' || !Number.isSafeInteger(version)) return;
+    if (readyVersion!==version) {
+      readyVersion=version;
+      markActivity();
+    }
+    applyWhenIdle();
+  });
+  sw.addEventListener('controllerchange',()=>{
+    readyVersion=0;
+    clearTimeout(updateTimer);
+    askVersion();
+  });
+  let probe, lastProbe=0;
+  async function check() {
+    if (document.visibilityState!=='visible' || !navigator.onLine) return;
+    askVersion();
+    if (probe || checkingVersion || Date.now()-lastProbe<1500) return;
+    lastProbe=Date.now();
+    try {
+      probe=sw.getRegistration(appBase);
+      const registration=await probe;
+      if (registration?.scope!==new URL(appBase,location.href).href || registration.updateViaCache!=='none') {
+        await sw.register('./sw.js',{updateViaCache:'none'});
+      } else if (!registration.installing && !registration.waiting) {
+        await registration.update();
+      }
+      askVersion();
+    } catch { /* Offline or incomplete rollout: keep the current shell. */ }
+    finally { probe=null; }
+  }
+  const resume=()=>{
+    if (document.visibilityState!=='visible') return;
+    markActivity();
+    void check();
+  };
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',event=>{ if (event.persisted) resume(); });
+  window.addEventListener('online',resume);
+  setInterval(check,updateInterval);
+  void check();
+}
+
 let checkingVersion=false;
 async function checkInstalledVersion() {
   const registration=await navigator.serviceWorker.getRegistration(appBase);
@@ -4084,6 +4180,7 @@ function offlineViewer() {
     return active && session?.rev===active.revision && session.viewer?.id===active.account?session.viewer:null;
   } catch { return null; }
 }
+let restoredView=false;
 function openViewer(profile) {
   if (viewer?.id===profile.id) { viewer=profile; return; }
   if (previousViewer) {
@@ -4121,6 +4218,14 @@ function openViewer(profile) {
   if (repairArtworkMatches(local) || seedDemo) persist();
   const stoppedSharing=!hasPlanningGroup() && stopSharingCircles();
   if (inherited.changed || stoppedSharing) modify(inherited.shared,false);
+  if (returningFromUpdate && !restoredView) {
+    restoredView=true;
+    if (['circles','team','ledger','route'].includes(resumeView.tab)) ui.tab=resumeView.tab;
+    if (['prep','day'].includes(resumeView.mode)) ui.mode=resumeView.mode;
+    if (eventDays.includes(resumeView.day)) ui.day=resumeView.day;
+    ui.allCircles=!!resumeView.allCircles;
+    requestAnimationFrame(()=>window.scrollTo(0,resumeView.scroll || 0));
+  }
   render();
   // Older versions skipped some crops. Recover them from the matching saved sheet
   // before scheduling any network work, including when launched offline.
@@ -4144,8 +4249,11 @@ function loadCapabilities() {
     can = {x:false, ai:false, sync:false, emailLogin:false};
     viewerLoading = false;
     openViewer({id:'pages-try:'+appBase,paid:false});
-    if(EVENT==='C109'&&params.get('import')==='post')trialPanel();
-    if(EVENT==='C109'&&params.get('import')==='menu')tryReview();
+    if(!returningFromUpdate && !openedTrialLink && EVENT==='C109'){
+      openedTrialLink=true;
+      if(params.get('import')==='post')trialPanel();
+      if(params.get('import')==='menu')tryReview();
+    }
     return Promise.resolve();
   }
   if (signedOutHere || viewerRequest) return viewerRequest;
@@ -4202,7 +4310,7 @@ function loadCapabilities() {
 render();
 void loadCapabilities();
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+  startUpdates(navigator.serviceWorker);
   navigator.serviceWorker.addEventListener('message',event=>{
     const {type,event:edition,day}=event.data || {};
     const action={cash:'support-day','cash-support':'support-day',task:'task-day',stock:'stock-day',meeting:'outing-meeting-day'}[type];
