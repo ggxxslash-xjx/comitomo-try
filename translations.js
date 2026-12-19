@@ -1,4 +1,11 @@
 export const translations = {
+  "Routes now use the white cross-aisles between booths to avoid detours.": [
+    "島の間の白い横通路も使い、遠回りを減らしました。",
+    "路线可穿过摊位间的白色横向通道，减少绕行。",
+    "路線可穿過攤位間的白色橫向通道，減少繞行。",
+    "Routes now use the white cross-aisles between booths to avoid detours.",
+    "부스 사이의 흰색 가로 통로를 이용해 우회 경로를 줄였습니다."
+  ],
   "Fixed route gaps in narrow aisles in East Halls 1 to 3.": [
     "東1〜3ホールの狭い通路で途切れていたルートを修正しました。",
     "修复了东1至3馆部分狭窄通道的路线中断问题。",

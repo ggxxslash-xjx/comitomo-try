@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 113,
+    "date": "2026-12-20",
+    "notes": [
+      "Routes now use the white cross-aisles between booths to avoid detours."
+    ]
+  },
+  {
     "version": 112,
     "date": "2026-12-20",
     "notes": [
