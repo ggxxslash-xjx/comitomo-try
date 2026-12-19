@@ -1,5 +1,13 @@
 export const releases = [
   {
+    "version": 110,
+    "date": "2026-12-19",
+    "notes": [
+      "The app now asks before closing a circle with unsaved changes.",
+      "Group assignments now show the buyer separately from each member’s pending and purchased quantities."
+    ]
+  },
+  {
     "version": 109,
     "date": "2026-12-19",
     "notes": [
