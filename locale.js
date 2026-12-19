@@ -70,7 +70,7 @@ export function localizedError(message) {
   if (quota) return t(quota[1]) + ' (' + quota[2] + ')';
 
   const upstream = message.match(/^(.+?) (\d{3})(.+)$/);
-  if (upstream && ['外部サービス returned', 'X API returned'].some(prefix => matchesTranslation(upstream[1], prefix))) {
+  if (upstream && ['OpenAI returned', 'X API returned'].some(prefix => matchesTranslation(upstream[1], prefix))) {
     return t(upstream[1]) + ' ' + upstream[2] + t(upstream[3]);
   }
   return t(message);

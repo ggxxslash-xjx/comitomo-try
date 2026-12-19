@@ -1,0 +1,36 @@
+{
+  "name": "月夜書房",
+  "artist": "月野しおり",
+  "handle": "demo_illustrator",
+  "day": 2,
+  "hall": "東1",
+  "booth": "ア-14a",
+  "event": "C109",
+  "cover": "moon.png",
+  "items": [
+    {
+      "name": "新刊セット",
+      "price": 1400,
+      "image": "set.png",
+      "description": "新刊・既刊と冬の絵はがきの3点セット。"
+    },
+    {
+      "name": "夜汽車の窓",
+      "price": 500,
+      "image": "train.png",
+      "description": "月明かりの鉄道を描いた画集。A5・24頁"
+    },
+    {
+      "name": "茜空の旅",
+      "price": 800,
+      "image": "sky.png",
+      "description": "気球で巡る夕暮れの街。A5・36頁"
+    },
+    {
+      "name": "冬の絵はがき",
+      "price": 200,
+      "image": "winter.png",
+      "description": "雪の森を走る赤い電車。宛名面は無地。"
+    }
+  ]
+}
