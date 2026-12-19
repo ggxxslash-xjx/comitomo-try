@@ -1,4 +1,11 @@
 export const translations = {
+  "Fixed route gaps in narrow aisles in East Halls 1 to 3.": [
+    "東1〜3ホールの狭い通路で途切れていたルートを修正しました。",
+    "修复了东1至3馆部分狭窄通道的路线中断问题。",
+    "修正了東1至3館部分狹窄通道的路線中斷問題。",
+    "Fixed route gaps in narrow aisles in East Halls 1 to 3.",
+    "동1~3홀의 좁은 통로에서 경로가 끊기는 문제를 수정했습니다."
+  ],
   "The offline day sheet shows a buyer only after they claim the item.": [
     "オフライン用しおりには、商品の購入を引き受けた人だけを表示します。",
     "离线一页纸只在代买人确认领取商品后显示姓名。",
