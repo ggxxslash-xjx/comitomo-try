@@ -1,4 +1,11 @@
 export const translations = {
+  "The offline day sheet shows a buyer only after they claim the item.": [
+    "オフライン用しおりには、商品の購入を引き受けた人だけを表示します。",
+    "离线一页纸只在代买人确认领取商品后显示姓名。",
+    "離線一頁行程只在代購人確認領取商品後顯示姓名。",
+    "The offline day sheet shows a buyer only after they claim the item.",
+    "오프라인 일정표에는 구매를 맡은 사람의 이름만 표시됩니다."
+  ],
   "Group total": [
     "グループ合計",
     "全团合计",

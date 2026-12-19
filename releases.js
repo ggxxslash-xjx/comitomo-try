@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 111,
+    "date": "2026-12-19",
+    "notes": [
+      "The offline day sheet shows a buyer only after they claim the item."
+    ]
+  },
+  {
     "version": 110,
     "date": "2026-12-19",
     "notes": [
