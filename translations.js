@@ -1,4 +1,25 @@
 export const translations = {
+  "Tap the map icon at a stop to highlight its number on the hall map, then jump back to the list.": [
+    "各立ち寄り先の地図アイコンでホール内の番号を強調表示し、元の一覧に戻れます。",
+    "点击站点旁的地图图标可在对应场馆高亮站点编号，再一键返回清单。",
+    "點選站點旁的地圖圖示可在對應展館醒目顯示站點編號，再一鍵返回清單。",
+    "Tap the map icon at a stop to highlight its number on the hall map, then jump back to the list.",
+    "경유지의 지도 아이콘을 누르면 전시관 지도에서 해당 번호가 강조되고 목록으로 바로 돌아갈 수 있습니다."
+  ],
+  "Show stop {number} on map": [
+    "地図で{number}番目の立ち寄り先を表示",
+    "在地图上查看第 {number} 站",
+    "在地圖上查看第 {number} 站",
+    "Show stop {number} on map",
+    "지도에서 {number}번째 경유지 보기"
+  ],
+  "Back to stop {number}": [
+    "一覧の{number}番に戻る",
+    "返回第 {number} 站",
+    "返回第 {number} 站",
+    "Back to stop {number}",
+    "{number}번째 경유지로 돌아가기"
+  ],
   "The map area menu now stays closed after you select a hall.": [
     "地図の範囲でホールを選んだ後にメニューが再び開く問題を修正しました。",
     "修复了在「地图范围」中选择场馆后下拉菜单再次弹出的问题。",

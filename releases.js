@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 119,
+    "date": "2026-12-20",
+    "notes": [
+      "Tap the map icon at a stop to highlight its number on the hall map, then jump back to the list."
+    ]
+  },
+  {
     "version": 118,
     "date": "2026-12-20",
     "notes": [
