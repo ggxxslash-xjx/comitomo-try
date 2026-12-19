@@ -716,3 +716,12 @@ html.standalone-app{
 .try-panel .browser-notice .actions{margin-top:10px}
 .try-panel .browser-notice .btn{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.try-panel .browser-notice .btn .icon{display:none}}
+
+.cloud summary{cursor:pointer;color:var(--blue-dark);font-weight:700}
+.cloud p,.cloud label{margin:8px 0}
+.cloud .check{display:flex;align-items:center;gap:8px}
+.cloud .check input{flex:none}
+.cloud [data-scan-status]{font-weight:600;color:var(--blue-dark)}
+.crop-list{max-height:210px;overflow:auto}
+.crop-list div{display:flex;gap:10px;align-items:center;padding:5px 0;overflow-wrap:anywhere}
+.crop-list img{width:50px;height:56px;object-fit:contain;border-radius:6px;background:white}

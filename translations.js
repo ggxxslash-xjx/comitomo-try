@@ -1,5 +1,25 @@
 // Internationalized copy in language-menu order: Japanese, Simplified Chinese, Traditional Chinese, English and Korean.
 export const translations = {
+  "Match creator":["読み取り後に X で作家を検索し、空欄を補う", "识别后自动在 X 搜索画师，补全空白信息", "辨識後自動在 X 搜尋繪師，補齊空白資訊", "Find the artist on X after scanning and fill empty fields", "인식 후 X에서 작가를 검색해 빈칸 채우기"],
+  "Match privacy":["画像から読み取った公開アカウント名、ペンネーム、サークル名のいずれか1つを X に送ります。画像や購入情報は送りません。", "只向 X 发送从图片读出的公开账号、笔名或社团名中的一项，不发送图片或购买信息。", "只向 X 傳送從圖片讀取的公開帳號、筆名或社團名其中一項，不傳送圖片或購買資訊。", "Only one public handle, pen name or circle name read from the image is sent to X. No image or purchase details are sent to X.", "이미지에서 읽은 공개 계정명, 필명, 서클명 중 하나만 X에 전송합니다. 이미지와 구매 정보는 전송하지 않습니다."],
+  "Artist found":["X の公開プロフィールを照合しました。保存前にご確認ください。", "已匹配 X 公开资料，保存前请核对。", "已比對 X 公開資料，儲存前請核對。", "Matched a public X profile. Review before saving.", "X 공개 프로필과 대조했습니다. 저장 전에 확인하세요."],
+  "Choose artist":["作家を特定できませんでした。X で確認し、一致する場合のみ選択してください。", "无法唯一确认画师，请查看 X 主页，仅在确认一致后选择。", "無法唯一確認繪師，請查看 X 首頁，僅在確認相符後選取。", "Check these X profiles and choose only if you can confirm the artist.", "작가를 특정할 수 없습니다. X 프로필을 확인하고 일치할 때만 선택하세요."],
+  "Artist missing":["作家の X アカウントを確認できませんでした。手入力できます。", "未能确认画师的 X 账号，可手动填写。", "未能確認繪師的 X 帳號，可手動填寫。", "Could not confirm the artist’s X account. You can enter it manually.", "작가의 X 계정을 확인할 수 없습니다. 직접 입력할 수 있습니다."],
+  "Artist unavailable":["X での照合は現在利用できません。読み取り結果はそのまま保存できます。", "暂时无法查询 X，仍可保存识别结果。", "暫時無法查詢 X，仍可儲存辨識結果。", "X lookup is unavailable. You can still save the scan.", "지금은 X 조회가 불가능합니다. 인식 결과는 저장할 수 있습니다."],
+  "Use profile":["空欄に反映", "填入空白项", "填入空白欄位", "Fill empty fields", "빈칸 채우기"],
+
+  "Cloud scan":["クラウドで読み取る（任意）", "云端识别（可选）", "雲端辨識（選用）", "Cloud scan (optional)", "클라우드 인식 (선택)"],
+  "Cloud send":["画像を送信して読み取る", "确认上传并识别", "確認上傳並辨識", "Upload and scan", "업로드 후 인식"],
+  "Cloud image":["送信するお品書き（1枚）", "选择要上传的品书（1 张）", "選擇要上傳的品書（1 張）", "Choose one menu to upload", "전송할 품목표 한 장 선택"],
+  "Cloud policy":["このブラウザのランダムなIDで1日10回まで。日本時間0時にリセット。失敗時も回数に含む場合があります。", "按浏览器随机 ID 每天最多 10 次，日本时间零点重置。失败也可能计次。", "依瀏覽器隨機 ID 每天最多 10 次，日本時間零點重設。失敗也可能計次。", "Up to 10 scans a day per random browser ID. Resets at midnight in Japan. Failed scans may count.", "브라우저의 무작위 ID 기준 하루 10회까지이며 일본 시간 자정에 초기화됩니다. 실패해도 횟수가 차감될 수 있습니다."],
+  "Cloud remaining":["本日あと{count}回", "今天还可识别 {count} 次", "今天還能辨識 {count} 次", "{count} left today", "오늘 {count}회 남음"],
+  "Cloud paused":["本日のクラウド受付は終了しました。端末での読み取りや手入力は引き続き使えます。", "今日云端识别已暂停，仍可在本机识别或手动录入。", "今日雲端辨識已暫停，仍可在本機辨識或手動輸入。", "Cloud scans are paused for today. Scan locally or enter items manually.", "오늘 클라우드 인식이 마감되었습니다. 기기 인식이나 직접 입력은 가능합니다."],
+  "Cloud wait":["処理中です。少し待ってからお試しください。", "正在处理，请稍后再试。", "正在處理，請稍後再試。", "Busy. Please try again shortly.", "처리 중입니다. 잠시 후 다시 시도하세요."],
+  "Cloud down":["クラウドを利用できません。端末で読み取るか手入力してください。", "云端识别暂不可用，请在本机识别或手动录入。", "雲端辨識暫時無法使用，請在本機辨識或手動輸入。", "Cloud scan unavailable. Scan locally or enter items manually.", "클라우드 인식을 사용할 수 없습니다. 기기에서 인식하거나 직접 입력하세요."],
+  "Cloud none":["この画像から商品を確認できませんでした。手入力してください。", "未从图片中确认商品，请手动录入。", "未從圖片中確認商品，請手動輸入。", "No items could be confirmed. Enter them manually.", "상품을 확인할 수 없습니다. 직접 입력하세요."],
+  "Cloud review":["商品名・価格と切り抜きを確認し、下の欄で修正してから保存してください。", "请核对商品名、价格及切图，在下方修改后保存。", "請核對商品名稱、價格及裁圖，在下方修改後儲存。", "Review names, prices and crops. Edit the rows below before saving.", "상품명, 가격, 잘라낸 이미지를 확인하고 아래에서 수정 후 저장하세요."],
+  "Local scan":["端末で読み取る（送信なし）", "本机识别（不上传）", "本機辨識（不上傳）", "Scan locally (no upload)", "기기에서 인식 (전송 없음)"],
+
   "Trial title":["コミとも 公開体験版", "コミとも 公开体验版", "コミとも 公開體驗版", "ComiTomo trial", "코미토모 체험판"],
   "Unofficial trial":["非公式", "非官方", "非官方", "Unofficial", "비공식"],
   "Sample group preview":["架空のサークルと4人グループの体験データです。", "正在展示虚构社团和四人拼团示例。", "正在顯示虛構社團與四人團購範例。", "Try fictional circles and a sample group of four.", "가상 서클과 4인 공동 구매 예시입니다."],

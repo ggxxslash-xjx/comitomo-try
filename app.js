@@ -120,6 +120,173 @@ function trialConflict(draft){
  if(hit&&!(hit.hall===draft.hall||hit.hall.startsWith(draft.hall)))return tr('Map conflict',{hall:zoneLabel(hit.hall)})
  return ''
 }
+const cloudEndpoint='https://comitomo-try-api.jingxixuxjx.workers.dev/trial/menu'
+function scanPanel(){
+ const label=key=>esc(tr(key))
+ return '<details class="try-ocr cloud"><summary>'+label('Cloud scan')+'</summary>'+
+ '<p>'+label('Cloud policy')+' <strong data-remaining></strong></p>'+
+ '<label>'+label('Cloud image')+'<input name="cloudFile" type="file" accept="image/png,image/jpeg,image/webp"></label>'+
+ check(label('Match creator'),'matchArtist',true)+'<p class="form-note">'+label('Match privacy')+'</p>'+
+ '<button class="btn primary" type="button" data-scan disabled>'+label('Cloud send')+'</button>'+
+ '<p role="status" data-scan-status></p><div data-artist-result></div><div class="crop-list"></div></details>'
+}
+function reviewArtist(node,match){
+ const f=node.elements,section=node.querySelector('[data-artist-result]')
+ section.replaceChildren()
+ if(!match)return
+ const label=document.createElement('p')
+ section.append(label)
+ label.textContent=tr(({none:'Artist missing',matched:'Artist found',review:'Choose artist'})[match.state]||'Artist unavailable')
+ function apply(candidate,manual){
+   const fields={x:'@'+candidate.handle,artist:candidate.artist,name:candidate.name,day:candidate.day,hall:hallName(candidate.hall),booth:candidate.booth}
+   const differs=Object.entries(fields).some(([k,v])=>{
+     const a=f[k].value.trim()
+     if(!a||a==='0'||!v)return false
+     if(k==='x')return circleAccount(a)!==candidate.handle
+     if(k==='booth')return boothName(a)!==boothName(v)
+     if(k==='hall')return !a.startsWith(v)&&!v.startsWith(a)
+     return norm(a).toLowerCase()!==norm(String(v)).toLowerCase()
+   })
+   if(differs){
+     label.textContent=tr('Data differs')
+     return false
+   }
+   for(const [k,v] of Object.entries(fields))if(v&&(!f[k].value.trim()||f[k].value==='0'))f[k].value=v
+   f.x.dispatchEvent(new Event('input',{bubbles:true}))
+   if(manual)label.textContent=tr('Artist found')
+   return true
+ }
+ for(const c of match.candidates){
+   if(!/^[a-z0-9_]{1,15}$/i.test(c.handle))continue
+   const row=document.createElement('div'),link=document.createElement('a')
+   row.className='actions'
+   link.target='_blank';link.rel='noopener noreferrer'
+   link.href='https://x.com/'+c.handle
+   link.textContent=[c.artist,'@'+c.handle,c.hall,c.booth,'↗'].filter(Boolean).join(' ')
+   row.append(link)
+   if(match.state!=='matched'||!apply(c,false)){
+     const btn=document.createElement('button')
+     btn.type='button';btn.className='btn small';btn.textContent=tr('Use profile')
+     btn.onclick=()=>{if(apply(c,true))section.replaceChildren(label,row)}
+     row.append(btn)
+   }
+   section.append(row)
+ }
+}
+
+async function cloudRequest(blob,matchArtist=false){
+ const key='comitomo-try:scan-id'
+ let id=localStorage.getItem(key)
+ if(!/^[0-9a-f]{64}$/.test(id||'')){
+   id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
+   localStorage.setItem(key,id)
+ }
+ const headers={Authorization:'Bearer '+id}
+ if(blob)Object.assign(headers,{'Content-Type':'image/jpeg','X-Operation':crypto.randomUUID(),'X-Comitomo':matchArtist?'menu-artist-v1':'menu-v1'})
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),blob?82000:9000)
+ try{
+   const r=await fetch(cloudEndpoint,{method:blob?'POST':'GET',body:blob?await blob.arrayBuffer():undefined,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:abort.signal,headers})
+   const data=await r.json()
+   if(!r.ok&&!data.error)throw Error()
+   return data
+ }finally{clearTimeout(timer)}
+}
+function bindScan(node,ctx){
+ const f=node.elements,panel=node.querySelector('.cloud'),send=panel.querySelector('[data-scan]')
+ const status=panel.querySelector('[data-scan-status]'),counter=panel.querySelector('[data-remaining]')
+ const active=()=>dialog.open&&node.isConnected&&currentModal===ctx
+ let running=false,blocked=false,checking=false
+ function sync(){send.disabled=running||blocked||checking||!f.cloudFile.files.length}
+ function report(data){
+   if(Number.isInteger(data.remaining))counter.textContent=tr('Cloud remaining',{count:data.remaining})
+   blocked=data.remaining===0||['full','limit'].includes(data.error)
+   if(data.error||data.remaining===0)status.textContent=tr(blocked?'Cloud paused':({wait:'Cloud wait',none:'Cloud none',invalid:'Invalid menu image'})[data.error]||'Cloud down')
+ }
+ f.cloudFile.onchange=()=>{sync()}
+ f.matchArtist.onchange=()=>{sync()}
+ panel.ontoggle=async()=>{
+   if(!panel.open||running||checking)return
+   checking=true;sync()
+   try{const data=await cloudRequest();if(active())report(data)}
+   catch{status.textContent=tr('Cloud down')}
+   finally{checking=false;sync()}
+ }
+ send.onclick=async()=>{
+   const file=f.cloudFile.files[0]
+   if(!file||running||blocked||checking||!active()||f.sheet.disabled)return
+   if(file.size>10485760||!/^image\/(png|jpeg|webp)$/.test(file.type)){status.textContent=tr('Invalid menu image');return}
+   running=true;busy(node,true);f.sheet.disabled=f.cloudFile.disabled=f.matchArtist.disabled=true
+   status.textContent=tr('Reading image')
+   let src,posted=false
+   try{
+     src=await openArtwork(file)
+     const upload=await src.crop(null,1536,0.86)
+     if(upload.size>1600*1024)throw Error()
+     if(!active())return
+     posted=true
+     const data=await cloudRequest(upload,f.matchArtist.checked)
+     if(!active())return
+     report(data)
+     if(data.error)return
+     const r=data.result, sheet=await src.crop(null,4096,0.95)
+     const crops=[]
+     for(const it of r.items){
+       if(!active())return
+       const parsed=localItems(it.name+(it.price==null?'':' '+it.price+'円'))[0]
+       const crop=it.box.length===4?await src.product(it.box):null
+       crops.push({it,parsed,crop})
+     }
+     if(!active())return
+     let conflict=false
+     for(const [k,v] of Object.entries({name:r.name,artist:r.artist,day:r.day,hall:hallName(r.hall),booth:r.booth})){
+       if(!v)continue
+       if(!f[k].value||f[k].value==='0')f[k].value=v
+       else if(f[k].value!==String(v))conflict=true
+     }
+     reviewArtist(node,r.match)
+     const list=new Set(f.items.value.split('\n').filter(Boolean)),previous=localItems(f.items.value)
+     const target=panel.querySelector('.crop-list')
+     const accepted=[]
+     for(const {it,parsed,crop} of crops){
+       const line=it.name+(it.price==null?'':' '+it.price+'円')
+       const row=document.createElement('div')
+       if(crop){
+         const thumb=new Image()
+         thumb.onload=thumb.onerror=()=>URL.revokeObjectURL(thumb.src)
+         thumb.src=URL.createObjectURL(crop);thumb.alt='';row.append(thumb)
+       }
+       row.append(document.createTextNode(line));target.append(row)
+       if(!parsed||previous.some(p=>p.name===parsed.name&&p.price!==parsed.price)){conflict=true;continue}
+       list.add(line)
+       if(crop&&crops.filter(x=>x.parsed?.name===parsed.name&&x.parsed.price===parsed.price).length===1)accepted.push({...parsed,crop})
+     }
+     ;(ctx.sheets??=[]).push({sheet,accepted})
+     f.items.value=[...list].join('\n')
+     f.booth.dispatchEvent(new Event('input',{bubbles:true}))
+     f.cloudFile.value=''
+     status.textContent=tr('Scan count',{count:r.items.length})+' '+tr('Cloud review')+(conflict?' '+tr('Data differs'):'')
+   }catch{status.textContent=tr(posted?'Cloud down':'Invalid menu image')}
+   finally{
+     src?.close();running=false;busy(node,false)
+     f.sheet.disabled=f.cloudFile.disabled=f.matchArtist.disabled=sync()
+   }
+ }
+}
+function keepScans(ctx,circle,items,files){
+ if(!ctx.sheets?.length||circle.shared)return
+ for(const {sheet,accepted} of ctx.sheets){
+   const type=['menu',...Array.from({length:7},(_,i)=>'menu_local'+(i+2))].find(t=>!localArtwork(t,circle.id)&&!files.has(t+':'+circle.id))
+   if(type&&!circle.menuArt?.url){files.set(type+':'+circle.id,sheet);circle.localMenuCount=type==='menu'?1:Number(type.slice(10))}
+   for(const it of accepted){
+     const same=p=>p.name===it.name&&p.price===it.price
+     const matches=circle.products.filter(p=>!p.privateHistory&&!p.shared&&same(p))
+     if(matches.length!==1||items.filter(same).length!==1)continue
+     const id=matches[0].id
+     if(!localArtwork('product',id)&&!files.has('product:'+id))files.set('product:'+id,it.crop)
+   }
+ }
+}
+
 function tryReview(result={}){
  const box=result.booth||''
  const intro=''
@@ -127,10 +294,14 @@ function tryReview(result={}){
  modal(tr('Review circle and menu'),form('try-save',intro+
  '<p class="form-note">'+esc(tr('Check fields'))+'</p>'+
  input(tr('Circle name'),'name',result.name||'','required maxlength="160"')+
+ '<div class="fields">'+input(tr('Lead creator (pen name)'),'artist',result.artist||'','maxlength="160"')+
+ '<div class="circle-account"><div><label for="trial-x">'+esc(tr("Circle's X account"))+'</label><a hidden target="_blank" rel="noopener noreferrer">'+esc(tr('Open X'))+'</a></div>'+
+ '<input id="trial-x" name="x" placeholder="@handle" value="'+esc(result.handle?'@'+result.handle:'')+'" maxlength="110" autocapitalize="none" spellcheck="false"></div></div>'+
  '<div class="fields triple">'+select(tr('Date'),'day',option(0,tr('Unconfirmed'),result.day||0)+DAYS.map((d,i)=>option(i+1,d,result.day)).join(''))+select(tr('Hall'),'hall',hallOptions(hallName(result.hall)))+input(tr('Booth'),'booth',box,'maxlength="16" placeholder="ア-14a"')+'</div>'+
- '<p data-venue role="status" hidden></p><section class="try-ocr"><label>'+esc(tr('Choose menu image'))+'<input type="file" name="sheet" accept="image/png,image/jpeg,image/webp"></label>'+
+ '<p data-venue role="status" hidden></p><section class="try-ocr"><label>'+esc(tr('Local scan'))+'<input type="file" name="sheet" accept="image/png,image/jpeg,image/webp"></label>'+
  '<p class="form-note">'+esc(tr('Image processing'))+'</p>'+
  '<p role="status" class="try-progress" hidden></p><details hidden class="try-raw"><summary>'+esc(tr('Scanned text'))+'</summary><pre></pre></details></section>'+
+ scanPanel()+
  textArea(tr('Menu rows'),'items',rows,'rows="5" maxlength="6000" placeholder="新刊セット 1500円&#10;新刊のみ 700円"')+
  '<p class="form-note">'+esc(tr('Choose quantities later'))+'</p>'+
  cleanupPreview(),tr('Save on this device')),{result,trial:true})
@@ -138,12 +309,17 @@ function tryReview(result={}){
  const warn=dialog.querySelector('[data-venue]')
  const update=()=>{
    const f=file.form.elements
+   const x=circleAccount(f.x.value),link=file.form.querySelector('.circle-account a')
+   link.hidden=!x
+   if(x)link.href='https://x.com/'+x
+   else link.removeAttribute('href')
    warn.textContent=trialConflict({day:Number(f.day.value),hall:f.hall.value,booth:boothName(f.booth.value)})
    warn.hidden=!warn.textContent
  }
  file.form.oninput=update
  update()
  file.onchange=()=>readSheet(file)
+ bindScan(file.form,currentModal)
 
 
 }
@@ -210,7 +386,9 @@ async function readSheet(inputFile){
 }
 async function saveTrial(field,context){
  const result=context.result
- const draft={name:cleanName(field('name')),x:result.handle||'',day:integer(field('day'),0,3),hall:hallName(field('hall')),booth:boothName(field('booth'))}
+ const x=circleAccount(field('x'))
+ if(field('x')&&!x)throw Error(tr('Enter a valid X handle or profile URL.'))
+ const draft={name:cleanName(field('name')),artist:cleanName(field('artist')),x,day:integer(field('day'),0,3),hall:hallName(field('hall')),booth:boothName(field('booth'))}
  if(!draft.name)throw Error(tr('Enter circle'))
  if(field('booth')&&!draft.booth)throw Error(tr('Booth example'))
  const clash=trialConflict(draft)
@@ -218,8 +396,10 @@ async function saveTrial(field,context){
  const items=localItems(field('items'))
  if(items.length>60)throw Error(tr('Menu item limit'))
  let imported
- await savePlannerChanges(viewer,{clearSamples:true,editActive:doc=>{
+ const files=new Map()
+ await savePlannerChanges(viewer,{files,clearSamples:true,editActive:doc=>{
  imported=mergeDiscoveredCircle(doc.local,draft,{account:draft.x,result:{circle:draft,items,source:result.url||''}}).circle
+ keepScans(context,imported,items,files)
  doc.day=imported.day||ui.day;doc.allCircles=!imported.day
  }})
  if(imported.day)ui.day=imported.day
@@ -3553,7 +3733,7 @@ dialog.addEventListener('submit',async event=>{
       await saveArtworkBatch(files);
       if (coverFile) { delete circle.bookCover; delete circle.placementImage; }
       if (menuFile) {
-        delete circle.menuSource; delete circle.menuArt;
+        delete circle.menuSource; delete circle.menuArt; delete circle.localMenuCount;
         delete circle.analysisPending; delete circle.analysisIssue; delete circle.analysisRetryAt;
       }
       if (currentModal===context) finish(tr('Saved on this device.'));
