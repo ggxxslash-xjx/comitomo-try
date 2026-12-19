@@ -1,4 +1,11 @@
 export const translations = {
+  "Set your starting hall next to each day’s ticket instead of on the map.": [
+    "出発地の設定を地図から各日の入場券の横に移しました。",
+    "「我的起点」已从地图移至每天的入场票旁。",
+    "「我的起點」已從地圖移至每天的入場票旁。",
+    "Set your starting hall next to each day’s ticket instead of on the map.",
+    "출발 위치 설정을 지도에서 날짜별 입장권 옆으로 옮겼습니다."
+  ],
   "Routes now use the white cross-aisles between booths to avoid detours.": [
     "島の間の白い横通路も使い、遠回りを減らしました。",
     "路线可穿过摊位间的白色横向通道，减少绕行。",
@@ -1910,19 +1917,19 @@ export const translations = {
     "Circles and priorities carry over. Check X or the official Web Catalog for this edition’s date and booth before planning purchases.",
     "지난 회차의 서클과 우선순위를 이어받았습니다. X나 공식 Web Catalog에서 이번 회차의 참가일과 부스를 확인한 뒤 구매를 계획하세요."
   ],
-  "Attendance and entry tickets": [
-    "参加日と入場券",
-    "出席与入场票",
-    "出席與入場票",
-    "Attendance and entry tickets",
-    "참가일과 입장권"
+  "Attendance, tickets and starting halls": [
+    "参加日・入場券・出発地",
+    "出席、入场票与起点",
+    "出席、入場票與起點",
+    "Attendance, tickets and starting halls",
+    "참가일, 입장권 및 출발 위치"
   ],
-  "Tickets are saved per edition and date. Must-buy suggestions consider entry order, starting hall, and current workload.": [
-    "券種は開催回と日付ごとに保存されます。必ず買う商品は、券種・出発地点・担当数を考慮して、早く入場できるメンバーに優先して提案します。",
-    "票种按届次和日期保存。拼团会结合票种、起点和任务量，优先向较早入场的成员建议必买任务。",
-    "票種按屆次和日期儲存。團購會考量票種、起點和任務量，優先向較早入場的成員建議必買任務。",
-    "Tickets are saved per edition and date. Must-buy suggestions consider entry order, starting hall, and current workload.",
-    "입장권은 회차와 날짜별로 저장합니다. 꼭 사야 하는 상품은 입장 순서, 출발 위치와 담당 건수를 고려해 추천합니다."
+  "Choose a ticket and starting hall for each day. The starting hall helps plan routes and suggest buyers.": [
+    "日ごとに券種と出発地を設定できます。出発地はルート作成と買い出し担当の推薦に使います。",
+    "每天可分别设置票种和起点。起点用于规划路线和推荐代买人。",
+    "每天可分別設定票種和起點。起點用於規劃路線和推薦代買人。",
+    "Choose a ticket and starting hall for each day. The starting hall helps plan routes and suggest buyers.",
+    "날짜별로 입장권과 출발 위치를 설정하세요. 출발 위치는 경로 계획과 구매 담당자 추천에 사용됩니다."
   ],
   "Official entry information": [
     "公式の入場案内を見る",
@@ -1987,12 +1994,12 @@ export const translations = {
     "Confirm this edition’s date and booth before sharing the circle.",
     "이번 회차의 참가일과 부스를 확인한 뒤 서클을 공유하세요."
   ],
-  "Attendance and tickets saved.": [
-    "参加日と券種を保存しました。",
-    "已保存出席安排和票种。",
-    "已儲存出席安排和票種。",
-    "Attendance and tickets saved.",
-    "참가일과 입장권을 저장했습니다."
+  "Attendance, tickets and starting halls saved.": [
+    "参加日・入場券・出発地を保存しました。",
+    "已保存出席安排、票种和起点。",
+    "已儲存出席安排、票種和起點。",
+    "Attendance, tickets and starting halls saved.",
+    "참가일, 입장권 및 출발 위치를 저장했습니다."
   ],
   "Priority task for you": [
     "優先して引き受ける候補",

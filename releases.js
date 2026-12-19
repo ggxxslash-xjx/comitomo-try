@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 114,
+    "date": "2026-12-20",
+    "notes": [
+      "Set your starting hall next to each day’s ticket instead of on the map."
+    ]
+  },
+  {
     "version": 113,
     "date": "2026-12-20",
     "notes": [
