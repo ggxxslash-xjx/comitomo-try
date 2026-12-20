@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 126,
+    "date": "2026-12-20",
+    "notes": [
+      "Preview daily tickets and starts in ZIP backups and keep a read-only copy of your group purchases."
+    ]
+  },
+  {
     "version": 125,
     "date": "2026-12-20",
     "notes": [
