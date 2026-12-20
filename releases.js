@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 124,
+    "date": "2026-12-20",
+    "notes": [
+      "Explore more hall connections, floor changes and exits by destination."
+    ]
+  },
+  {
     "version": 123,
     "date": "2026-12-20",
     "notes": [
