@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 120,
+    "date": "2026-12-20",
+    "notes": [
+      "Booth notes and map buttons now sit beside the circle name to keep the route list compact."
+    ]
+  },
+  {
     "version": 119,
     "date": "2026-12-20",
     "notes": [

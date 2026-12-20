@@ -1,4 +1,11 @@
 export const translations = {
+  "Booth notes and map buttons now sit beside the circle name to keep the route list compact.": [
+    "立ち寄り先の一覧で、訪問メモと地図のボタンを小さくしてサークル名の横に移しました。",
+    "到摊事项和地图按钮已缩小并移至社团名右侧，站点清单更紧凑。",
+    "到攤事項與地圖按鈕已縮小並移至社團名稱右側，站點清單更精簡。",
+    "Booth notes and map buttons now sit beside the circle name to keep the route list compact.",
+    "동선 목록에서 방문 메모와 지도 버튼을 줄여 서클 이름 옆으로 옮겼습니다."
+  ],
   "Tap the map icon at a stop to highlight its number on the hall map, then jump back to the list.": [
     "各立ち寄り先の地図アイコンでホール内の番号を強調表示し、元の一覧に戻れます。",
     "点击站点旁的地图图标可在对应场馆高亮站点编号，再一键返回清单。",
