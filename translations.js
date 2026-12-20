@@ -1,4 +1,32 @@
 export const translations = {
+  "Import multiple event days from one X account and check account mismatches before updating menus.": [
+    "同じXアカウントの複数日の配置を取り込めます。お品書きの更新時にアカウントの取り違えを確認できます。",
+    "支持从同一 X 账号导入多天的摊位，更新品书时可核对疑似关联错误的账号。",
+    "支援從同一 X 帳號匯入多天的攤位，更新品書時可核對疑似關聯錯誤的帳號。",
+    "Import multiple event days from one X account and check account mismatches before updating menus.",
+    "같은 X 계정의 여러 참가일을 가져오고 메뉴 갱신 시 계정 불일치를 확인할 수 있습니다."
+  ],
+  "Also add this day": [
+    "この日も追加",
+    "同时添加这一天",
+    "同時新增這一天",
+    "Also add this day",
+    "이 날짜도 추가"
+  ],
+  "Use account and import": [
+    "このアカウントで取り込む",
+    "采用此账号并导入",
+    "採用此帳號並匯入",
+    "Use account and import",
+    "이 계정으로 가져오기"
+  ],
+  "The saved X account may belong to another circle. Check the suggested account before importing.": [
+    "保存したXアカウントが別のサークルの可能性があります。候補を確認してから取り込んでください。",
+    "已保存的 X 账号可能属于其他社团。请核对候选账号后再导入。",
+    "已儲存的 X 帳號可能屬於其他社團。請核對候選帳號後再匯入。",
+    "The saved X account may belong to another circle. Check the suggested account before importing.",
+    "저장된 X 계정이 다른 서클의 것일 수 있습니다. 후보를 확인한 후 가져오세요."
+  ],
   "Booth notes and map buttons now sit beside the circle name to keep the route list compact.": [
     "立ち寄り先の一覧で、訪問メモと地図のボタンを小さくしてサークル名の横に移しました。",
     "到摊事项和地图按钮已缩小并移至社团名右侧，站点清单更紧凑。",

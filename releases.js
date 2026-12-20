@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 121,
+    "date": "2026-12-20",
+    "notes": [
+      "Import multiple event days from one X account and check account mismatches before updating menus."
+    ]
+  },
+  {
     "version": 120,
     "date": "2026-12-20",
     "notes": [
