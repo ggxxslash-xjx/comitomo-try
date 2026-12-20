@@ -1,7 +1,7 @@
 const basePath = new URL(self.registration.scope).pathname;
 const prefix = basePath === '/' ? 'comike-shell-v' : 'comitomo:' + basePath + ':shell-v';
-const releaseHash = 'd294ec5b897f801b1884692c6d1496cc41dfdb4275a296480737bc12e9242d68';
-const releaseVersion = 124;
+const releaseHash = '77fcbdd8c1cab807041e21bcf2d9ca884b895a76ef59b6e789557b1c6020ea3c';
+const releaseVersion = 125;
 self.addEventListener('message',event=>{
   if (event.data?.type==='comitomo-version') {
     event.source?.postMessage({type:'comitomo-version',version:releaseVersion});

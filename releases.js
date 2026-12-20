@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 125,
+    "date": "2026-12-20",
+    "notes": [
+      "Search stops and items without changing the route or stop numbers."
+    ]
+  },
+  {
     "version": 124,
     "date": "2026-12-20",
     "notes": [
