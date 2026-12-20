@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 122,
+    "date": "2026-12-20",
+    "notes": [
+      "Hall guidance, aisle restrictions, temporary stop order, draft protection and offline claims."
+    ]
+  },
+  {
     "version": 121,
     "date": "2026-12-20",
     "notes": [
