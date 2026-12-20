@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 123,
+    "date": "2026-12-20",
+    "notes": [
+      "Explore hall transfers in 3D or switch floors and tap a landmark to plan a route."
+    ]
+  },
+  {
     "version": 122,
     "date": "2026-12-20",
     "notes": [
