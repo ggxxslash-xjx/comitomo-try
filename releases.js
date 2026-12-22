@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 130,
+    "date": "2026-12-23",
+    "notes": [
+      "Show item prices and remaining totals for each stop on the daily route."
+    ]
+  },
+  {
     "version": 129,
     "date": "2026-12-23",
     "notes": []

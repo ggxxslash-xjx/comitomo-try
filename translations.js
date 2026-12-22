@@ -1,4 +1,25 @@
 export const translations = {
+  "To buy total": [
+    "購入予定額",
+    "待买合计",
+    "待買合計",
+    "Remaining total",
+    "구매 예정액"
+  ],
+  "{count} unpriced": [
+    "価格未定 {count}点",
+    "{count} 件待定",
+    "{count} 件待定",
+    "{count} unpriced",
+    "가격 미정 {count}개"
+  ],
+  "Show item prices and remaining totals for each stop on the daily route.": [
+    "当日の巡回リストに商品ごとの価格とサークルごとの購入予定額を表示します。",
+    "当日路线显示每件商品的价格和各社团待买合计。",
+    "當日路線顯示每件商品的價格和各社團待買合計。",
+    "Show item prices and remaining totals for each stop on the daily route.",
+    "당일 동선에 상품별 가격과 서클별 남은 구매 예정액을 표시합니다."
+  ],
   "Scan API": [
     "読み取り API",
     "识别接口",
