@@ -108,7 +108,7 @@ function demoNotice(){
  const add=button(tr('Import from X'),'try-post',{class:'primary'+(guide?' trial-start':''),icon:'x'})
  return '<section class="try-panel"><div>'+'<strong>'+esc(tr('Trial title'))+'</strong> '+pill(tr('Unofficial trial'),'blue')+
  (sample?'<p>'+esc(tr('Sample group preview'))+'</p>':'')+'</div>'+browserNotice()+
- '<div class="trial-entry">'+help+'<div class="actions">'+(EVENT==='C109'?(guide?add.replace('<button ','<button aria-describedby="first-import" '):add)+button(tr('Scan a menu'),'try-local',{icon:'plus'}):add)+side+'</div></div></section>'
+ '<div class="trial-entry">'+help+'<div class="actions">'+(EVENT==='C109'?(guide?add.replace('<button ','<button aria-describedby="first-import" '):add)+button(tr('Import from menu'),'try-local',{icon:'plus'}):add)+side+'</div></div></section>'
 }
 const photos=example.files.map(({name})=>new URL('./fixture/'+name,import.meta.url).href)
 const demoId='demo-c109-example'
@@ -119,7 +119,8 @@ const exampleLabel=c=>c.id===demoId?exampleTag():''
 const editedHandle=(c,value)=>c?.id===demoId&&value===exampleAccount?example.handle:circleAccount(value)
 const settingsLink=()=>''
 const importXButton=()=>button(tr('Import from X'),'x-discover',{class:'primary',icon:'x'})
-const scanButton=()=>(EVENT==='C109'?button(tr('Scan a menu'),'try-local',{icon:'plus'}):'')+
+const menuImportButton=()=>EVENT==='C109'?button(tr('Import from menu'),'try-local',{icon:'upload'}):''
+const scanButton=()=>
  (local.circles.some(trialService.real)?button(tr(batchTitle),'batch-open',{icon:'search'})+
  (editionEnded(EVENT)?'':button(tr('Manage X sync'),'monitor',{icon:'x'})):'')
 function sampleMenuReview(){
@@ -208,13 +209,6 @@ async function parsePasted(text,context){
  if(parsed.day && parsed.booth && parsed.hall)parsed.name=announcedCircleName(text,{...parsed,hall:hallName(parsed.hall)})
  tryReview(parsed)
 }
-function trialConflict(draft){
- if(!draft.day||!draft.hall||!draft.booth)return ''
- const hit=locateBooth(draft,EVENT)||locateBooth({...draft,hall:''},EVENT)
- if(hit&&!(hit.hall===draft.hall||hit.hall.startsWith(draft.hall)))return tr('Map conflict',{hall:zoneLabel(hit.hall)})
- return ''
-}
-
 function scanPanel(){
  const label=key=>esc(tr(key))
  return '<details class="try-ocr cloud"><summary>'+label('Cloud scan')+'</summary>'+
@@ -300,8 +294,7 @@ function bindScan(node,ctx){
    blocked=data.remaining===0||['full','limit'].includes(data.error)
    if(data.error||data.remaining===0)status.textContent=tr(data.error==='limit'||data.remaining===0?'Personal paused':blocked?'Cloud paused':({wait:'Cloud wait',none:'Cloud none',invalid:'Invalid menu image'})[data.error]||'Cloud down')
  }
- f.cloudFile.onchange=()=>{sync()}
- f.matchArtist.onchange=()=>{sync()}
+ f.cloudFile.onchange=sync
  panel.ontoggle=async()=>{
    if(!panel.open||running||checking)return
    checking=true;sync()
@@ -372,27 +365,11 @@ function bindScan(node,ctx){
    finally{
      src?.close();running=false;busy(node,false)
      if(f.exampleSheet)f.exampleSheet.disabled=false
-     f.sheet.disabled=f.cloudFile.disabled=f.matchArtist.disabled=sync()
+     f.sheet.disabled=f.cloudFile.disabled=f.matchArtist.disabled=false;sync()
    }
  }
 }
-function keepScans(ctx,circle,items,files){
- if(!ctx.sheets?.length||circle.shared)return
- for(const {sheet,accepted} of ctx.sheets){
-   const type=['menu',...Array.from({length:7},(_,i)=>'menu_local'+(i+2))].find(t=>!localArtwork(t,circle.id)&&!files.has(t+':'+circle.id))
-   if(type&&!circle.menuArt?.url){files.set(type+':'+circle.id,sheet);circle.localMenuCount=type==='menu'?1:Number(type.slice(10))}
-   for(const it of accepted){
-     const same=p=>p.name===it.name&&p.price===it.price
-     const matches=circle.products.filter(p=>!p.privateHistory&&!p.shared&&same(p))
-     if(matches.length!==1||items.filter(same).length!==1)continue
-     const id=matches[0].id
-     if(!localArtwork('product',id)&&!files.has('product:'+id))files.set('product:'+id,it.crop)
-   }
- }
-}
-
 function tryReview(result={}){
- const box=result.booth||''
  const intro=exampleEnabled()&&!result.items?'<section class="example-file">'+exampleTag()+
    '<div class="example-source"><img alt="" src="'+esc(photos[0])+'"><div><b>'+esc(tr('Fictional booth'))+'</b>'+
    '<button type="button" class="btn primary" data-example-load>'+esc(tr('Load menu example'))+'</button>'+
@@ -400,12 +377,7 @@ function tryReview(result={}){
    '<label>'+esc(tr('Example menu'))+'<input name="exampleSheet" type="file" accept="image/png"></label><small role="status"></small></section>':''
  const rows=(result.items||[]).map(it=>it.name+' '+it.price+'円').join('\n')
  modal(tr('Review circle and menu'),form('try-save',intro+
- '<p class="form-note">'+esc(tr('Check fields'))+'</p>'+
- input(tr('Circle name'),'name',result.name||'','required maxlength="160"')+
- '<div class="fields">'+input(tr('Lead creator (pen name)'),'artist',result.artist||'','maxlength="160"')+
- '<div class="circle-account"><div><label for="trial-x">'+esc(tr("Circle's X account"))+'</label><a hidden target="_blank" rel="noopener noreferrer">'+esc(tr('Open X'))+'</a></div>'+
- '<input id="trial-x" name="x" placeholder="@handle" value="'+esc(result.handle?'@'+result.handle:'')+'" maxlength="110" autocapitalize="none" spellcheck="false"></div></div>'+
- '<div class="fields triple">'+select(tr('Date'),'day',option(0,tr('Unconfirmed'),result.day||0)+DAYS.map((d,i)=>option(i+1,d,result.day)).join(''))+select(tr('Hall'),'hall',hallOptions(hallName(result.hall)))+input(tr('Booth'),'booth',box,'maxlength="16" placeholder="ア-14a"')+'</div>'+
+ menuIdentityFields(result)+
  '<p data-venue role="status" hidden></p><section class="try-ocr"><label>'+esc(tr('Local scan'))+'<input type="file" name="sheet" accept="image/png,image/jpeg,image/webp"></label>'+
  '<p class="form-note">'+esc(tr('Image processing'))+'</p>'+
  '<p role="status" class="try-progress" hidden></p><details hidden class="try-raw"><summary>'+esc(tr('Scanned text'))+'</summary><pre></pre></details></section>'+
@@ -511,28 +483,6 @@ async function readSheet(inputFile){
  }catch{status.textContent=tr('Reader failed')}
  finally{clearTimeout(timer);worker?.terminate();inputFile.disabled=false;busy(node,false);inputFile.value=''}
 }
-async function saveTrial(field,context){
- const result=context.result
- const x=circleAccount(field('x'))
- if(field('x')&&!x)throw Error(tr('Enter a valid X handle or profile URL.'))
- const draft={name:cleanName(field('name')),artist:cleanName(field('artist')),x,day:integer(field('day'),0,3),hall:hallName(field('hall')),booth:boothName(field('booth'))}
- if(!draft.name)throw Error(tr('Enter circle'))
- if(field('booth')&&!draft.booth)throw Error(tr('Booth example'))
- const clash=trialConflict(draft)
- if(clash)throw Error(clash)
- const items=localItems(field('items'))
- if(items.length>60)throw Error(tr('Menu item limit'))
- let imported
- const files=new Map()
- await savePlannerChanges(viewer,{files,clearSamples:true,editActive:doc=>{
- imported=mergeDiscoveredCircle(doc.local,draft,{account:draft.x,result:{circle:draft,items,source:result.url||''}}).circle
- keepScans(context,imported,items,files)
- doc.day=imported.day||ui.day;doc.allCircles=!imported.day
- }})
- if(imported.day)ui.day=imported.day
- Object.assign(ui,{mode:'prep',tab:'circles',allCircles:!imported.day,q:'',visibility:'all',stock:'all',priority:'all'})
- dialog.close();render();flash(tr('Trial saved',{name:imported.name}))
-}
 
 // Only the Pages profile has a browser-session service. Group data never goes to it.
 const liveEndpoint=new URL('live',cloudEndpoint).href
@@ -569,7 +519,6 @@ const trialService={
  request:liveRequest,preview:livePreview,watch:localWatch,
  saved(c,result){
    if(!this.real(c))return
-   if(result.coverSource)c.personalCoverSource=postUrl(result.coverSource)
    c.artworkCheckedAt=Date.now()
    c.mediaNextAt=Date.now()+artworkInterval
    persist()
@@ -622,7 +571,7 @@ async function liveRequest(path,data){
      return r
    }
    const place=r.placementConflict?{}:r.placement||r.menuPlacement||{}
-   r.circle={name:r.circleName||'@'+data.account,artist:r.artist,cover:r.cover,...place}
+   r.circle={name:r.circleName||'@'+data.account,artist:r.artist,cover:canUseCover(place,r)?r.cover:undefined,...place}
    r.items||=[]
    if(!r.placement)delete r.placementSource
    if(!r.menuArt&&!r.cover&&!place.day&&!r.artist)throw Error(tr('Live missing'))
@@ -1276,7 +1225,7 @@ function galleryArtwork(p,circle,fromSample,large=false) {
 function archiveShowcase(groups) {
   const samples=c108Samples.filter(sample=>sample.day===ui.day);
   const planLink=ui.mode==='prep'?'<a class="btn" href="#purchase-overview">'+tr('View shopping list')+'</a>':'';
-  return ('<section class="card c108-gallery" id="c108-gallery"><div class="card-head"><div><h2>'+tr('C108 circle gallery')+'</h2><p>'+esc(dateLabel())+' · '+tr('Select an item name to add it to your shopping list.')+'</p></div><div class="actions">')+planLink+importXButton()+'</div></div><div class="c108-grid">'+samples.map(sample=>{
+  return ('<section class="card c108-gallery" id="c108-gallery"><div class="card-head"><div><h2>'+tr('C108 circle gallery')+'</h2><p>'+esc(dateLabel())+' · '+tr('Select an item name to add it to your shopping list.')+'</p></div><div class="actions">')+planLink+importButtons()+'</div></div><div class="c108-grid">'+samples.map(sample=>{
     const circle=sampleCircle(sample);
     return '<article class="sample-circle"><div class="sample-heading"><a class="sample-cover" href="'+esc(sample.coverSource||sample.source)+'" target="_blank" rel="noopener noreferrer" title="'+tr(sample.coverLabel)+'">'+
     productArtwork({name:sample.name+' · '+tr(sample.coverLabel),art:sample.cover},'',true,false)+
@@ -1458,8 +1407,11 @@ function circleSortHeader() {
     return '<button type="button" data-action="circle-sort" data-id="'+key+'" aria-label="'+esc(action)+'" aria-pressed="'+selected+'">'+esc(tr(label))+'<span aria-hidden="true">'+(selected?(ui.sortDesc?'↓':'↑'):'↕')+'</span></button>';
   }).join('')+'</div>';
 }
+function importButtons() {
+  return '<div class="circle-imports">'+importXButton()+menuImportButton()+'</div>';
+}
 function editionCircleTools() {
-  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+button(tr('View this event’s images'),'gallery-inventory')+scanButton()+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+importXButton()+'</div><p class="artwork-progress" role="status" data-artwork-progress>'+esc(mediaStatus())+'</p>'+'</section>';
+  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+button(tr('View this event’s images'),'gallery-inventory')+scanButton()+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+importButtons()+'</div><p class="artwork-progress" role="status" data-artwork-progress>'+esc(mediaStatus())+'</p>'+'</section>';
 }
 function circlesView(board) {
   const overview=ui.mode==='prep'?purchaseOverview():'';
@@ -2003,7 +1955,7 @@ function editionBar() {
 
 function showChangelog() {
   const dates=new Intl.DateTimeFormat(languageTag,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-  const entries=releases.map(({version,date,notes})=>
+  const entries=releases.filter(r=>r.notes.length).map(({version,date,notes})=>
     '<li><h3>v'+version+'</h3><time datetime="'+date+'">'+esc(dates.format(new Date(date+'T00:00:00Z')))+'</time>'+
     '<ul>'+notes.map(note=>'<li>'+esc(tr(note))+'</li>').join('')+'</ul></li>');
   const fit=standalone?'<details class="screen-fit"><summary>'+tr('Screen fit')+'</summary><label>'+tr('Display area')+
@@ -2070,6 +2022,69 @@ function render() {
   }
 }
 let currentModal = {};
+function trialConflict(draft){
+ if(!draft.day||!draft.hall||!draft.booth)return ''
+ const hit=locateBooth(draft,EVENT)||locateBooth({...draft,hall:''},EVENT)
+ if(hit&&!(hit.hall===draft.hall||hit.hall.startsWith(draft.hall)))return tr('Map conflict at {hall}',{hall:zoneLabel(hit.hall)})
+ return ''
+}
+
+function keepScans(ctx,circle,items,files){
+ if(!ctx.sheets?.length||circle.shared)return
+ for(const {sheet,accepted} of ctx.sheets){
+   const type=['menu',...Array.from({length:7},(_,i)=>'menu_local'+(i+2))].find(t=>!localArtwork(t,circle.id)&&!files.has(t+':'+circle.id))
+   if(type&&!circle.menuArt?.url){files.set(type+':'+circle.id,sheet);circle.localMenuCount=type==='menu'?1:Number(type.slice(10))}
+   for(const it of accepted){
+     const same=p=>p.name===it.name&&p.price===it.price
+     const matches=circle.products.filter(p=>!p.privateHistory&&!p.shared&&same(p))
+     if(!it.crop||matches.length!==1||items.filter(same).length!==1)continue
+     const id=matches[0].id
+     if(!localArtwork('product',id)&&!files.has('product:'+id))files.set('product:'+id,it.crop)
+   }
+ }
+}
+
+async function saveTrial(field,context){
+ const result=context.result
+ const x=circleAccount(field('x'))
+ if(field('x')&&!x)throw Error(tr('Enter a valid X handle or profile URL.'))
+ const draft={name:cleanName(field('name')),artist:cleanName(field('artist')),x,day:integer(field('day'),0,3),hall:hallName(field('hall')),booth:boothName(field('booth'))}
+ if(!draft.name)throw Error(tr('Enter circle'))
+ if(field('booth')&&!draft.booth)throw Error(tr('Booth example'))
+ const clash=trialConflict(draft)
+ if(clash)throw Error(clash)
+ const items=localItems(field('items'))
+ // Preserve metadata only for an unambiguous, unchanged item.
+ for(const it of items){
+   const matches=context.sheets?.flatMap(s=>s.accepted).filter(p=>p.name===it.name&&p.price===it.price)
+   if(matches?.length===1&&matches[0].kind){
+     it.kind=matches[0].kind
+     if(matches[0].adult)it.adult=true
+   }
+ }
+ if(items.length>60)throw Error(tr('Menu item limit'))
+ let imported
+ const files=new Map()
+ await savePlannerChanges(viewer,{files,clearSamples:true,editActive:doc=>{
+ imported=mergeDiscoveredCircle(doc.local,draft,{account:draft.x,result:{circle:draft,items,source:result.url||''}}).circle
+ keepScans(context,imported,items,files)
+ doc.day=imported.day||ui.day;doc.allCircles=!imported.day
+ }})
+ if(imported.day)ui.day=imported.day
+ Object.assign(ui,{mode:'prep',tab:'circles',allCircles:!imported.day,q:'',visibility:'all',stock:'all',priority:'all'})
+ dialog.close();render();flash(tr('Saved {name}.',{name:imported.name}))
+}
+
+function menuIdentityFields(result){
+ const box=result.booth||''
+ return '<p class="form-note">'+esc(tr('Check fields'))+'</p>'+
+ input(tr('Circle name'),'name',result.name||'','required maxlength="160"')+
+ '<div class="fields">'+input(tr('Lead creator (pen name)'),'artist',result.artist||'','maxlength="160"')+
+ '<div class="circle-account"><div><label for="trial-x">'+esc(tr("Circle's X account"))+'</label><a hidden target="_blank" rel="noopener noreferrer">'+esc(tr('Open X'))+'</a></div>'+
+ '<input id="trial-x" name="x" placeholder="@handle" value="'+esc(result.handle?'@'+result.handle:'')+'" maxlength="110" autocapitalize="none" spellcheck="false"></div></div>'+
+ '<div class="fields triple">'+select(tr('Date'),'day',option(0,tr('Unconfirmed'),result.day||0)+DAYS.map((d,i)=>option(i+1,d,result.day)).join(''))+select(tr('Hall'),'hall',hallOptions(hallName(result.hall)))+input(tr('Booth'),'booth',box,'maxlength="16" placeholder="ア-14a"')+'</div>'
+}
+
 function modal(title,body,context={}) {
   currentModal=context;
   dialog.innerHTML='<header class="dialog-head"><h2>'+esc(title)+('</h2><button type="button" class="icon-btn" data-action="close" aria-label="'+tr('Close')+'">')+icon('close')+'</button></header><div class="dialog-body">'+body+'</div>';
@@ -2686,6 +2701,9 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
               query.incremental=true;
               if (prior?.event===EVENT && prior.account===account && (!need.cover || prior.cover) &&
                   (!need.menu || prior.menu) && (!profileNeeded || prior.profile) && (!refreshCircle || prior.swipe)) query.after=prior.through;
+              // Only a deliberate swipe may reopen the older window for an unfilled v127 cover.
+              if (refreshCircle && need.cover && !prior?.allocations) delete query.after;
+              checkpoint.allocations=need.cover && (!query.after || !!prior?.allocations);
             }
             const fallback=!account && !retryMenu && lookupArtist;
             const onlyArtist=fallback && !refresh && pendingPenLookup(circle) && circle.mediaNextAt>Date.now();
@@ -2730,11 +2748,8 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
             else {
               const conflict=differentPlacement(circle,result);
               const allowMenu=!conflict && need.menu && (!circle.day || !result.menuDay || result.menuDay===circle.day);
-              if (!conflict && need.cover && result.cover && !result.bookCover && !result.placementImage && !circle.personalCover) {
-                circle.personalCover=result.cover;
-                circle.personalCoverSource=postUrl(result.coverSource);
-                delete circle.placementImage;
-                delete circle.bookCover;
+              if (!conflict && need.cover && result.cover && !circle.personalCover && canUseCover(circle,result)) {
+                rememberCover(circle,result,result.cover);
               }
               if (!conflict && result.linkedMenuPost) { circle.linkedMenuPost=postUrl(result.linkedMenuPost); note=tr('External menu linked in the original post'); }
               if (!conflict && result.catalogLink && !circle.catalog) circle.catalog=catalogPage(result.catalogLink);
@@ -2989,6 +3004,31 @@ function menuGallery(circle,online=false) {
     return '<figure><figcaption>'+number+'</figcaption>'+(image || '<small>'+tr('Download pending')+'</small>')+'</figure>';
   }).join('');
 }
+function canUseCover(circle,result) {
+  const place=result.coverPlacement;
+  return !result.placementConflict && !result.bookCover && (!result.placementImage || (place?.day && place.hall && place.booth && compatiblePlacement(circle,place)));
+}
+function rememberCover(circle,result,cover) {
+  if (!cover) return;
+  circle.personalCover=cover;
+  circle.personalCoverSource=postUrl(result.coverSource || result.source);
+  circle.placementImage=!!result.placementImage;
+  delete circle.bookCover;
+  if (result.coverChoices?.length>1) circle.personalCoverChoices=result.coverChoices.slice(0,4);
+  else delete circle.personalCoverChoices;
+}
+function coverSelection(circle,account,result) {
+  const choices=(result.coverChoices || [result.cover]).slice(0,4).filter(art=>xPhotoSize(art?.url));
+  if (!choices.length) throw Error(tr('Could not save the image on this device.'));
+  const selected=Math.max(0,choices.findIndex(art=>art.url===result.cover?.url));
+  const previews=choices.map((art,i)=>{
+    const image=productArtwork({name:circle.name,art},'',true,false,true);
+    return choices.length===1?image:'<label class="check"><input type="radio" name="photo" value="'+i+'"'+
+      (i===selected?' checked':'')+'>'+image+' '+(i+1)+' / '+choices.length+'</label>';
+  }).join('');
+  modal(tr(result.placementImage?'Booth announcement image':'Circle cover'),form('x-cover-confirm',
+    '<div class="actions">'+previews+'</div><a class="artwork-source" href="'+esc(postUrl(result.source))+'" target="_blank" rel="noopener noreferrer">'+tr('Original X post')+' ↗</a>',tr('Save on this device')),{cid:circle.id,account,result,choices});
+}
 function circleMediaForm(circle,onlinePreview=false) {
   const sample=knownArtwork(circle);
   const preview='<div class="menu-pages">'+menuGallery(circle,onlinePreview)+'</div>';
@@ -3008,6 +3048,7 @@ function circleMediaForm(circle,onlinePreview=false) {
     (!offlineOnly() && viewer.paid!==false && handle(circle.x) && postUrl(circle.menuSource) && needsCrops(circle)?
       button(tr('Retry item analysis'),'retry-menu',{id:circle.id})+
       '<p class="form-note">'+esc(tr(providerCopy.savedPost))+'</p>':'')+
+    (circle.personalCoverChoices?.length>1 && postUrl(circle.personalCoverSource)?button(tr('Choose cover image'),'choose-cover',{id:circle.id}):'')+
     (pending?button(tr('Retry image downloads'),'media-retry',{id:circle.id}):'')+
     (pendingPhoto(circle) && !onlinePreview?button(tr('View identified images online'),'media-online',{id:circle.id}):'')+onlineImages+sources+
     recropOptions(circle)+form('circle-media','<div class="artwork-editor">'+cover(circle,true)+'<div class="grow">'+imageFile(tr('Circle cover · On this device'),'cover')+officialCatalogLink(circle)+'</div></div>'+
@@ -3091,7 +3132,9 @@ function mergeDiscoveredCircle(planner,draft,{cid,account,result}) {
   if (result.pendingSource) { circle.pendingArtworkPost=result.pendingSource; delete circle.mediaNextAt; }
   if (result.circle.artist && (!circle.artist || circle.artist==='@'+account)) circle.artist=xDisplayName(result.circle.artist,EVENT).artist;
   tidyCircleNames(circle);
-  if (result.circle.cover) circle.personalCover=result.circle.cover;
+  if (result.circle.cover && !circle.personalCover && !localArtwork('circle',circle.id) && canUseCover(circle,result)) {
+    rememberCover(circle,{...result,coverSource:result.circle.coverSource || result.coverSource},result.circle.cover);
+  }
   if (!circle.shared && result.placementSource && circle.day===result.placement.day &&
       (!result.placement.booth || (circle.booth===result.placement.booth && circle.hall===result.placement.hall))) circle.boothSource=result.placementSource;
   return {circle,existing};
@@ -3396,7 +3439,7 @@ function reviewRequests(circle,only) {
 // Search and paste forms have no save action: never turn a close into a lookup.
 const previewDrafts=new Set(['x-import','try-paste','public-cover','catalog']);
 const draftTypes=new Set(['circle','product','circle-media','product-conflict','x-confirm','x-cover-confirm',
-  'x-discover-confirm','catalog-confirm','gallery-memo','try-save','outing-edit',...previewDrafts]);
+  'x-discover-confirm','catalog-confirm','gallery-memo','try-save','menu-review','outing-edit',...previewDrafts]);
 const initialDrafts=new WeakMap();
 function formDraft(node) {
   const fields=new FormData(node);
@@ -4018,6 +4061,10 @@ async function act(action,target,day=ui.day) {
     const sample=circle && knownArtwork(circle);
     if (sample) discoveryPreview(sample.x,{circle:sample,source:sample.source,items:sample.products,menuArt:{url:sample.products[0].art.url},cached:true},circle);
   }
+  else if (action==='choose-cover') {
+    const c=local.circles.find(c=>c.id===target);
+    if (c) coverSelection(c,c.x,{cover:c.personalCover,coverChoices:c.personalCoverChoices,source:c.personalCoverSource,placementImage:c.placementImage});
+  }
   else if (action==='media-online') {
     const circle=local.circles.find(c=>c.id===target);
     if (circle) circleMediaForm(circle,true);
@@ -4330,7 +4377,7 @@ document.addEventListener('click',event=>{
       .catch(error=>flash(error.message)).finally(()=>{ pendingActions--; });
   };
   if (dialog.contains(btn) && ['circle-open','x-discover','product','plan-edit','x-import','circle-media','outing-circle',
-      'map-circle','personal-booth','public-cover','refresh-menu','retry-menu','media-retry','media-online','known-menu'].includes(btn.dataset.action)) {
+      'map-circle','personal-booth','public-cover','refresh-menu','retry-menu','media-retry','media-online','choose-cover','known-menu'].includes(btn.dataset.action)) {
     return requestDialogClose(run);
   }
   run();
@@ -4607,7 +4654,7 @@ dialog.addEventListener('submit',async event=>{
       if (shared && (!day || c.inheritedFrom && !(hall && booth))) throw Error(tr('Confirm this edition’s date and booth before sharing the circle.'));
       const image=await prepareArtwork(fields.get('cover'));
       await saveArtwork('circle',c.id,image ?? (fields.has('remove-cover')?null:undefined));
-      if (image) { delete c.bookCover; delete c.placementImage; }
+      if (image) { delete c.bookCover; delete c.placementImage; delete c.personalCoverChoices; delete c.personalCoverSource; }
       if (previous?.shared && (!shared || c.day!==day || c.hall!==hall || c.booth!==booth)) {
         for (const entry of local.completed || []) if (entry.circleId===c.id) delete entry.teamId;
       }
@@ -4734,7 +4781,7 @@ dialog.addEventListener('submit',async event=>{
         for (const type of savedMenuTypes(circle.id)) files.set(type+':'+circle.id,null);
       }
       await saveArtworkBatch(files);
-      if (coverFile) { delete circle.bookCover; delete circle.placementImage; }
+      if (coverFile) { delete circle.bookCover; delete circle.placementImage; delete circle.personalCoverChoices; delete circle.personalCoverSource; }
       if (menuFile) {
         delete circle.menuSource; delete circle.menuArt; delete circle.localMenuCount;
         delete circle.analysisPending; delete circle.analysisIssue; delete circle.analysisRetryAt;
@@ -4743,14 +4790,12 @@ dialog.addEventListener('submit',async event=>{
     } else if (type==='x-cover-confirm') {
       const circle=local.circles.find(c=>c.id===context.cid);
       if (!circle) return;
-      const blob=await prepareArtwork(await readPublicPhoto(artworkUrl(context.result.cover.url)),context.result.cover.box);
+      const selected=context.choices[Number(field('photo'))];
+      const blob=await prepareArtwork(await readPublicPhoto(artworkUrl(selected.url)),selected.box);
       if (currentModal!==context || !local.circles.includes(circle)) return;
       await saveArtwork('circle',circle.id,blob);
       if (currentModal!==context) return;
-      circle.personalCover=context.result.cover;
-      circle.personalCoverSource=postUrl(context.result.source);
-      delete circle.bookCover;
-      circle.placementImage=!!context.result.placementImage;
+      rememberCover(circle,context.result,selected);
       if (!circle.shared) circle.x ||= context.account;
       finish(tr('Saved on this device.'));
     } else if (type==='x-discover') {
@@ -4768,8 +4813,7 @@ dialog.addEventListener('submit',async event=>{
       if (lookup && circle && !navigator.onLine) throw Error(tr('Connect to search X, or save the account first.'));
       if (lookup && field('asset')==='cover' && circle) {
         const result=await requestPublic('public-catalog/find-cover',{account,event:EVENT,...(source?{source}:{})},{using:''});
-        if (currentModal===context) modal(tr(result.placementImage?'Booth announcement image':'Circle cover'),form('x-cover-confirm',
-          productArtwork({name:circle.name,art:result.cover},'',true,false,true)+'<a class="artwork-source" href="'+esc(postUrl(result.source))+'" target="_blank" rel="noopener noreferrer">'+tr('Original X post')+' ↗</a>',tr('Save on this device')),{cid:circle.id,account,result});
+        if (currentModal===context) coverSelection(circle,account,result);
         return;
       }
       const known=EVENT==='C108' && c108Samples.find(s=>s.x===account && (!source || postUrl(s.source)===source));

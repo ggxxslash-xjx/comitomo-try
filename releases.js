@@ -1,5 +1,18 @@
 export const releases = [
   {
+    "version": 129,
+    "date": "2026-12-23",
+    "notes": []
+  },
+  {
+    "version": 128,
+    "date": "2026-12-22",
+    "notes": [
+      "Import a circle and items from a menu image next to the X import button.",
+      "Find circle covers in booth announcements and choose among photos from the same post."
+    ]
+  },
+  {
     "version": 127,
     "date": "2026-12-22",
     "notes": [

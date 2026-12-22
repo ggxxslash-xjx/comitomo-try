@@ -1,4 +1,151 @@
 export const translations = {
+  "Scan API": [
+    "読み取り API",
+    "识别接口",
+    "辨識介面",
+    "Scan API",
+    "인식 API"
+  ],
+  "Import a circle and items from a menu image next to the X import button.": [
+    "Xからの取り込みの隣で、お品書き画像からサークルと頒布物を登録できます。",
+    "在 X 导入按钮旁，可从品书图片导入社团和商品。",
+    "在 X 匯入按鈕旁，可從品書圖片匯入社團和商品。",
+    "Import a circle and items from a menu image next to the X import button.",
+    "X 가져오기 버튼 옆에서 품목표 이미지로 서클과 상품을 등록할 수 있습니다."
+  ],
+  "Enter locally without uploading": [
+    "送信せずに手入力",
+    "仅本机手填",
+    "僅本機手填",
+    "Enter locally without uploading",
+    "업로드 없이 직접 입력"
+  ],
+  "This sheet is for another event.": [
+    "別のイベントのお品書きです。",
+    "这张品书属于其他活动。",
+    "這張品書屬於其他活動。",
+    "This sheet is for another event.",
+    "다른 행사 품목표입니다."
+  ],
+  "Scan unavailable": [
+    "現在読み取れません。時間をおくか、端末で入力してください。",
+    "暂时无法识别，请稍后重试或在本机手填。",
+    "暫時無法辨識，請稍後重試或在本機手動填寫。",
+    "Scanning is unavailable. Try again later or enter the details on this device.",
+    "지금은 인식할 수 없습니다. 나중에 다시 시도하거나 기기에 직접 입력하세요."
+  ],
+  "Cloud send": [
+    "画像を送信して読み取る",
+    "上传并识别",
+    "上傳並辨識",
+    "Upload and scan",
+    "업로드 후 인식"
+  ],
+  "Reading image": [
+    "画像を読み取っています…",
+    "正在识别图片…",
+    "正在辨識圖片…",
+    "Reading image…",
+    "이미지 인식 중…"
+  ],
+  "Invalid menu image": [
+    "読み取れない画像があります。10MB以内の画像を選ぶか手入力してください。",
+    "图片无法识别，请选择不超过 10 MB 的图片或手动输入。",
+    "無法辨識圖片，請選擇不超過 10 MB 的圖片或手動輸入。",
+    "Choose an image up to 10 MB or enter details manually.",
+    "이미지를 읽지 못했습니다. 10MB 이하의 이미지를 선택하거나 직접 입력하세요."
+  ],
+  "Map conflict at {hall}": [
+    "地図上ではこのスペースは{hall}です。参加日・ホール・スペースを修正してください。",
+    "地图显示该摊位在{hall}。请核对并修正日期、展馆和摊位。",
+    "地圖顯示此攤位在{hall}。請核對並修正日期、展館和攤位。",
+    "The map places this booth in {hall}. Check the date, hall and booth.",
+    "지도상 이 부스는 {hall}에 있습니다. 날짜, 전시관, 부스를 확인해 주세요."
+  ],
+  "Saved {name}.": [
+    "{name} を保存しました。",
+    "已保存「{name}」。",
+    "已儲存「{name}」。",
+    "Saved {name}.",
+    "{name} 저장 완료"
+  ],
+  "Booth example": [
+    "スペース番号を「ア-14a」のように入力してください。不明なら空欄にできます。",
+    "请按「ア-14a」格式输入摊位号，不确定可留空。",
+    "請以「ア-14a」格式輸入攤位編號，不確定可留空。",
+    "Enter a booth such as ア-14a, or leave blank if unknown.",
+    "부스 번호는 ア-14a 형식으로 입력하세요. 모르면 비워 두세요."
+  ],
+  "Menu item limit": [
+    "一度に追加できる品目は60件までです。",
+    "一次最多添加 60 件商品。",
+    "一次最多新增 60 項商品。",
+    "Add up to 60 items at a time.",
+    "한 번에 최대 60개까지 추가할 수 있습니다."
+  ],
+  "Enter circle": [
+    "サークル名を入力してください。",
+    "请输入社团名称。",
+    "請輸入社團名稱。",
+    "Enter a circle name.",
+    "서클 이름을 입력하세요."
+  ],
+  "Review circle and menu": [
+    "サークルとお品書きの確認",
+    "核对社团和品书",
+    "核對社團和品書",
+    "Review circle and menu",
+    "서클과 품목표 확인"
+  ],
+  "Check fields": [
+    "参加日・ホール・スペースと品名・価格を必ず確認し、修正してから保存してください。",
+    "保存前请核对参展日、展馆、摊位、商品名和价格。",
+    "儲存前請核對參展日、展館、攤位、商品名稱與價格。",
+    "Check the date, hall, booth, item names and prices before saving.",
+    "저장 전에 날짜, 전시관, 부스, 상품명과 가격을 확인하세요."
+  ],
+  "Choose quantities later": [
+    "保存先はこのブラウザです。購入数は保存後に選べます。価格は元のお品書きと照らし合わせてください。",
+    "数据保存在当前浏览器里，保存后可以选择购买数量。请对照品书核实价格。",
+    "資料儲存在目前的瀏覽器中，儲存後可選擇購買數量。請對照品書確認價格。",
+    "Saved in this browser. Choose quantities after saving. Check prices against the menu.",
+    "이 브라우저에 저장됩니다. 저장 후 수량을 선택할 수 있습니다. 원본 가격을 확인하세요."
+  ],
+  "Menu rows": [
+    "品名と価格（1行に1点）",
+    "商品名及价格（每行一件）",
+    "商品名稱與價格（每行一項）",
+    "Items and prices, one per line",
+    "상품명과 가격 (한 줄에 하나씩)"
+  ],
+  "Import from menu": [
+    "お品書きから取り込む",
+    "从品书导入",
+    "從品書匯入",
+    "Import from menu",
+    "품목표에서 가져오기"
+  ],
+  "Sheet manual mode": [
+    "自動読み取りは無効です。画像を送信せずに、この端末で内容を入力できます。",
+    "自动识别未启用。可以对照品书手动填写，图片不会上传。",
+    "自動辨識未啟用。可以對照品書手動填寫，圖片不會上傳。",
+    "Scanning is disabled. Enter details from your menu without uploading it.",
+    "자동 인식이 꺼져 있습니다. 이미지를 업로드하지 않고 직접 입력할 수 있습니다."
+  ],
+  "Choose cover image": [
+    "カットを選ぶ",
+    "选择封面图",
+    "選擇封面圖",
+    "Choose cover image",
+    "표지 선택"
+  ],
+  "Find circle covers in booth announcements and choose among photos from the same post.": [
+    "配置のお知らせからサークルカットを探し、同じ投稿の複数の画像から選べます。",
+    "可从摊位当选公告补全社团封面，同一条帖子有多张图时可自行选择。",
+    "可從攤位當選公告補全社團封面，同一則貼文有多張圖時可自行選擇。",
+    "Find circle covers in booth announcements and choose among photos from the same post.",
+    "부스 배치 공지에서 서클 표지를 찾고 같은 게시물의 여러 사진 중에서 고를 수 있습니다."
+  ],
   "No new announcements.": [
     "新しい告知はありません。",
     "没有新公告。",
@@ -1630,6 +1777,13 @@ export const translations = {
     "Retry item analysis",
     "품목 다시 분석"
   ],
+  "Uses the saved public post and may count toward your quota. Keep this window open.": [
+    "保存した公開投稿を使います。利用枠を消費する場合があります。完了まで画面を開いたままにしてください。",
+    "使用已保存的公开帖子，可能消耗查询额度。请保持此窗口打开。",
+    "使用已儲存的公開貼文，可能消耗查詢額度。請保持此視窗開啟。",
+    "Uses the saved public post and may count toward your quota. Keep this window open.",
+    "저장한 공개 게시물을 사용하며 한도가 차감될 수 있습니다. 창을 열어 두세요."
+  ],
   "Identified {count} items": [
     "頒布物を{count}件認識しました",
     "已识别 {count} 件商品",
@@ -1938,6 +2092,13 @@ export const translations = {
     "Download your favorites CSV from Web Catalog with a Gold account. Follow the Japanese menu below for your event, then choose the downloaded file here to preview it. You can also paste a table or enter one circle per line. The browser reads the file locally.",
     "Gold 회원으로 Web Catalog에서 해당 행사를 선택하고 아래 순서로 즐겨찾기 CSV를 다운로드하세요. 여기서 파일을 선택해 미리 보거나 표 또는 한 줄에 한 서클씩 붙여넣을 수 있습니다. 파일은 이 브라우저에서 읽습니다."
   ],
+  "Choose your project, select Create new secret key and paste the key into the scan field. Billing and model access are required.": [
+    "プロジェクトで Create new secret key を選び、読み取り用の欄に貼り付けてください。利用には課金設定とモデルへのアクセスが必要です。",
+    "选择项目，点击 Create new secret key，复制到识别密钥栏。请确保项目已启用计费并有模型权限。",
+    "選擇專案，按 Create new secret key，複製到辨識金鑰欄。請確認已啟用計費與模型權限。",
+    "Choose your project, select Create new secret key and paste the key into the scan field. Billing and model access are required.",
+    "프로젝트에서 Create new secret key를 선택하고 인식 키 입력란에 붙여 넣으세요. 결제 설정과 모델 접근 권한이 필요합니다."
+  ],
   "Configured on the server": [
     "サーバーで設定済み",
     "服务端已配置",
@@ -1958,6 +2119,13 @@ export const translations = {
     "瀏覽器無法儲存，請取消加密儲存後重試。",
     "Browser storage is unavailable. Use keys for this page only.",
     "브라우저 저장소를 사용할 수 없습니다. 이 페이지에서만 사용하세요."
+  ],
+  "See the README to configure server-only keys.": [
+    "サーバー側の設定は README をご覧ください。",
+    "仅在服务端保存密钥的配置方法见 README。",
+    "僅在伺服器保存金鑰的設定方式見 README。",
+    "See the README to configure server-only keys.",
+    "서버 전용 키 설정은 README를 참조하세요."
   ],
   "Configured": [
     "設定済み",
@@ -2014,6 +2182,13 @@ export const translations = {
     "加密儲存在此瀏覽器",
     "Remember on this browser with encryption",
     "이 브라우저에 암호화해 저장"
+  ],
+  "By default keys last until this page is reloaded or closed. Remembering saves an encrypted copy only in this browser. Your local server uses keys in memory to contact X and scan service.": [
+    "通常は再読み込みや終了でキーが消えます。保存を選ぶと、このブラウザーだけに暗号化して保存します。ローカルサーバーは要求ごとにメモリ内でキーを使いXや読み取りサービスに接続します。",
+    "默认仅本页使用，刷新或关闭后失效。选择记住时，加密副本仅保存在此浏览器。本机服务在请求期间使用内存中的密钥，分别调用 X 和 识别服务。",
+    "預設僅本頁使用，重新整理或關閉後失效。選擇記住時，加密副本僅儲存在此瀏覽器。本機服務在請求期間使用記憶體中的金鑰呼叫 X 和 辨識服務。",
+    "By default keys last until this page is reloaded or closed. Remembering saves an encrypted copy only in this browser. Your local server uses keys in memory to contact X and scan service.",
+    "새로고침하거나 닫으면 키가 사라져요. 기억하기를 선택하면 이 브라우저에만 암호화해 저장해요. 로컬 서버는 요청 중 메모리에서 키를 사용해 X와 인식 서비스에 연결해요."
   ],
   "Clearing site data removes saved keys and local lists. Clearing cached files alone usually keeps them. ZIP backups exclude keys. An extension or compromised page can read unlocked keys.": [
     "サイトデータを消去するとキーとリストは消えます。キャッシュだけの消去では通常残ります。ZIPにキーは含まれません。拡張機能や改ざんされたページが解除中のキーを読み取る場合があります。",
@@ -2077,6 +2252,13 @@ export const translations = {
     "可在此裝置試用社團清單、手動登記購買、會場路線和 ZIP 備份。",
     "Try circle lists, manual purchases, routes and ZIP backups on this device.",
     "이 기기에서 서클 목록, 수동 구매 기록, 동선, ZIP 백업을 체험할 수 있어요."
+  ],
+  "X search, menu scans, item crops and stock updates require API access on a self-hosted server.": [
+    "X検索、品書きの読み取り、在庫情報の更新には、ご自身のサーバーでAPIを設定してください。",
+    "X 查询、品书识别、切图和库存更新需要在自建服务端配置接口。",
+    "X 查詢、品書辨識、切圖及庫存更新需要在自建伺服器設定介面。",
+    "X search, menu scans, item crops and stock updates require API access on a self-hosted server.",
+    "X 검색, 품목표 인식, 이미지 자르기, 재고 업데이트는 자체 서버에서 API를 설정해야 합니다."
   ],
   "Group sharing and sync require a self-hosted server.": [
     "グループでの共有と同期には自分で運用するサーバーが必要です。",
@@ -2399,6 +2581,13 @@ export const translations = {
     "X 上次回報額度不足。可使用封面與品書的一鍵補全重試。",
     "X previously reported insufficient credits. Retry using the bulk cover and menu search.",
     "이전 조회에서 X 잔액이 부족했어요. 표지와 품목표 일괄 검색으로 다시 시도할 수 있어요."
+  ],
+  "After signing in from the Home Screen, close the sign-in window to return to your list.": [
+    "ホーム画面からログインした後は、ログイン画面を閉じてリストに戻れます。",
+    "从主屏幕登录后，可以关闭登录窗口回到清单。",
+    "從主畫面登入後，可關閉登入視窗回到清單。",
+    "After signing in from the Home Screen, close the sign-in window to return to your list.",
+    "홈 화면에서 로그인한 후 로그인 창을 닫고 목록으로 돌아가세요."
   ],
   "Still signed out? Continue in this window": [
     "ログインできない場合はこの画面で続ける",
@@ -2903,6 +3092,13 @@ export const translations = {
     "只有已分享給團友的繼承社團會自動查詢攤位。",
     "Automatic booth lookups run only for carried-over circles already shared with the group.",
     "이어받은 서클 중 그룹에 공유한 서클만 부스를 자동 조회합니다."
+  ],
+  "Search X by event and public account or post. Relevant public content may be analyzed online. Private lists stay on this device.": [
+    "このイベントと公開アカウントまたは投稿を使い、Xで検索します。必要な公開情報をオンラインで読み取ります。個人のリストは端末に残ります。",
+    "按本届活动和公开账号或帖子查询 X，按需在线识别公开内容。私人清单保存在本机。",
+    "以本屆活動和公開帳號或貼文查詢 X，按需在線上辨識公開內容。私人清單保存在本機。",
+    "Search X by event and public account or post. Relevant public content may be analyzed online. Private lists stay on this device.",
+    "행사와 공개 계정 또는 게시물로 X를 검색합니다. 필요한 공개 정보만 온라인에서 읽고 개인 목록은 기기에 보관합니다."
   ],
   "Cover & menu": [
     "カット・お品書き",
@@ -6369,6 +6565,13 @@ export const translations = {
     "Join a group and share the circle to use X and AI imports.",
     "그룹에 가입하고 공유를 설정하면 X 및 AI API를 사용할 수 있습니다."
   ],
+  "Ask the administrator to set up the scan service API for online analysis.": [
+    "オンライン分析には管理者による読み取りサービス APIの設定が必要です。",
+    "在线分析需要管理员配置 识别服务 API。",
+    "在線分析需要管理員設定 辨識服務 API。",
+    "Ask the administrator to set up the scan service API for online analysis.",
+    "온라인 분석에는 관리자의 인식 서비스 API 설정이 필요합니다."
+  ],
   "Reading a post and its images from a link requires the X API. You can also paste the text.": [
     "URLから投稿と画像を取得するにはX APIが必要です。本文を貼り付けることもできます。",
     "仅凭 X 链接读取正文和图片需要 X API。你也可以粘贴正文。",
@@ -6627,6 +6830,13 @@ export const translations = {
     "已取消支援請求。",
     "Help request canceled.",
     "지원 요청을 취소했습니다."
+  ],
+  "Join a group and configure the X and scan service APIs first.": [
+    "グループへの参加と、X・読み取りサービス APIの設定が必要です。",
+    "先加入拼团并配置 X 与 识别服务 API。",
+    "先加入團購並設定 X 與 辨識服務 API。",
+    "Join a group and configure the X and scan service APIs first.",
+    "먼저 그룹에 가입하고 X 및 인식 서비스 API를 설정하세요."
   ],
   "Checking X…": [
     "Xを確認中…",
@@ -8770,6 +8980,13 @@ export const translations = {
     "Sign in to open your personal gallery and shopping list.",
     "로그인하면 내 도감과 구매 목록을 볼 수 있습니다."
   ],
+  "Sign in with your site account": [
+    "サイトのアカウントでログイン",
+    "使用站点账号登录",
+    "使用網站帳號登入",
+    "Sign in with your site account",
+    "사이트 계정으로 로그인"
+  ],
   "Sign out": [
     "ログアウト",
     "退出登录",
@@ -9274,13 +9491,6 @@ export const translations = {
     "Cloud scan (optional)",
     "클라우드 인식 (선택)"
   ],
-  "Cloud send": [
-    "画像を送信して読み取る",
-    "确认上传并识别",
-    "確認上傳並辨識",
-    "Upload and scan",
-    "업로드 후 인식"
-  ],
   "Cloud image": [
     "送信するお品書き（1枚）",
     "选择要上传的品书（1 张）",
@@ -9421,20 +9631,6 @@ export const translations = {
     "The map places this booth in {hall}. Check the date, hall and booth.",
     "지도상 이 부스는 {hall}에 있습니다. 날짜, 전시관, 부스를 확인해 주세요."
   ],
-  "Review circle and menu": [
-    "サークルとお品書きの確認",
-    "核对社团和品书",
-    "核對社團和品書",
-    "Review circle and menu",
-    "서클과 품목표 확인"
-  ],
-  "Check fields": [
-    "参加日・ホール・スペースと品名・価格を必ず確認し、修正してから保存してください。",
-    "保存前请核对参展日、展馆、摊位、商品名和价格。",
-    "儲存前請核對參展日、展館、攤位、商品名稱與價格。",
-    "Check the date, hall, booth, item names and prices before saving.",
-    "저장 전에 날짜, 전시관, 부스, 상품명과 가격을 확인하세요."
-  ],
   "Choose menu image": [
     "お品書き画像を追加",
     "添加品书图片",
@@ -9456,33 +9652,12 @@ export const translations = {
     "Recognized text",
     "인식한 원문"
   ],
-  "Menu rows": [
-    "品名と価格（1行に1点）",
-    "商品名及价格（每行一件）",
-    "商品名稱與價格（每行一項）",
-    "Items and prices, one per line",
-    "상품명과 가격 (한 줄에 하나씩)"
-  ],
-  "Choose quantities later": [
-    "保存先はこのブラウザです。購入数は保存後に選べます。価格は元のお品書きと照らし合わせてください。",
-    "数据保存在当前浏览器里，保存后可以选择购买数量。请对照品书核实价格。",
-    "資料儲存在目前的瀏覽器中，儲存後可選擇購買數量。請對照品書確認價格。",
-    "Saved in this browser. Choose quantities after saving. Check prices against the menu.",
-    "이 브라우저에 저장됩니다. 저장 후 수량을 선택할 수 있습니다. 원본 가격을 확인하세요."
-  ],
   "Preparing reader": [
     "日本語の読み取りを準備中…",
     "正在准备日语识别…",
     "正在準備日文辨識…",
     "Preparing Japanese text recognition…",
     "일본어 인식 준비 중…"
-  ],
-  "Reading image": [
-    "画像を読み取っています…",
-    "正在识别图片…",
-    "正在辨識圖片…",
-    "Reading image…",
-    "이미지 인식 중…"
   ],
   "Scan count": [
     "{count}件の候補を読み取りました。",
@@ -9505,40 +9680,12 @@ export const translations = {
     "Conflicting details. Check the original.",
     "정보가 일치하지 않습니다. 원본을 확인하세요."
   ],
-  "Invalid menu image": [
-    "読み取れない画像があります。10MB以内の画像を選ぶか手入力してください。",
-    "图片无法识别，请选择不超过 10 MB 的图片或手动输入。",
-    "無法辨識圖片，請選擇不超過 10 MB 的圖片或手動輸入。",
-    "Choose an image up to 10 MB or enter details manually.",
-    "이미지를 읽지 못했습니다. 10MB 이하의 이미지를 선택하거나 직접 입력하세요."
-  ],
   "Reader failed": [
     "読み取れませんでした。画像を選ぶか手入力してください。",
     "识别失败，请重新选择图片或手动输入。",
     "辨識失敗，請重新選擇圖片或手動輸入。",
     "Could not read the image. Choose another or enter details manually.",
     "이미지를 읽지 못했습니다. 다른 이미지를 선택하거나 직접 입력하세요."
-  ],
-  "Enter circle": [
-    "サークル名を入力してください。",
-    "请输入社团名称。",
-    "請輸入社團名稱。",
-    "Enter a circle name.",
-    "서클 이름을 입력하세요."
-  ],
-  "Booth example": [
-    "スペース番号を「ア-14a」のように入力してください。不明なら空欄にできます。",
-    "请按「ア-14a」格式输入摊位号，不确定可留空。",
-    "請以「ア-14a」格式輸入攤位編號，不確定可留空。",
-    "Enter a booth such as ア-14a, or leave blank if unknown.",
-    "부스 번호는 ア-14a 형식으로 입력하세요. 모르면 비워 두세요."
-  ],
-  "Menu item limit": [
-    "一度に追加できる品目は60件までです。",
-    "一次最多添加 60 件商品。",
-    "一次最多新增 60 項商品。",
-    "Add up to 60 items at a time.",
-    "한 번에 최대 60개까지 추가할 수 있습니다."
   ],
   "Trial saved": [
     "{name} を保存しました。",
