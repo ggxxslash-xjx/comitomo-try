@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 127,
+    "date": "2026-12-22",
+    "notes": [
+      "Cover and menu lookups are manual. Repeat checks look for new posts. Event-day stock monitoring remains available."
+    ]
+  },
+  {
     "version": 126,
     "date": "2026-12-20",
     "notes": [
