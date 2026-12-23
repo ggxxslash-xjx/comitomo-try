@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 131,
+    "date": "2026-12-23",
+    "notes": [
+      "Choose meetup points on the venue map and use GPS to estimate your area."
+    ]
+  },
+  {
     "version": 130,
     "date": "2026-12-23",
     "notes": [

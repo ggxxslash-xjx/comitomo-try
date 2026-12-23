@@ -1,4 +1,74 @@
 export const translations = {
+  "Pick meetup point": [
+    "地図で待ち合わせ",
+    "地图选碰头点",
+    "地圖選碰面點",
+    "Pick meetup point",
+    "지도에서 약속 장소 선택"
+  ],
+  "Pick on map": [
+    "地図で指定",
+    "在地图上选点",
+    "在地圖上選點",
+    "Pick on map",
+    "지도에서 선택"
+  ],
+  "GPS location": [
+    "GPSで現在地を確認",
+    "GPS 定位",
+    "GPS 定位",
+    "GPS location",
+    "GPS 위치 확인"
+  ],
+  "GPS estimate · {zone}. Check the hall and floor.": [
+    "現在地の目安は{zone}です。ホールと階は現地で確認してください。",
+    "GPS 估计在{zone}附近，请核对展馆和楼层。",
+    "GPS 估計在{zone}附近，請核對展館及樓層。",
+    "GPS estimate · {zone}. Check the hall and floor.",
+    "GPS 추정 위치는 {zone} 근처입니다. 전시장과 층을 확인하세요."
+  ],
+  "GPS stays on this device. Only the pin you select is shared when you send.": [
+    "GPS情報は端末内のみ。送信すると、選んだ地点を招待相手に共有します。",
+    "GPS 位置只在本机处理。发送邀请时，仅向受邀人分享所选点位。",
+    "GPS 位置只在本機處理。送出邀請時，僅向受邀人分享所選位置。",
+    "GPS stays on this device. Only the pin you select is shared when you send.",
+    "GPS 정보는 기기에만 남습니다. 초대를 보내면 선택한 지점만 초대 대상에게 공유합니다."
+  ],
+  "Tap a booth or a spot near an entrance or exit.": [
+    "ホールを選び、スペースや出入口付近をタップしてください。",
+    "选择展馆，点选摊位或出入口附近的位置。",
+    "選擇展館，點選攤位或出入口附近的位置。",
+    "Tap a booth or a spot near an entrance or exit.",
+    "전시장을 선택한 뒤 부스나 출입구 근처를 눌러 주세요."
+  ],
+  "Hall access": [
+    "出入口",
+    "出入口",
+    "出入口",
+    "Hall access",
+    "출입구"
+  ],
+  "Near {place}": [
+    "{place} 付近",
+    "{place} 附近",
+    "{place} 附近",
+    "Near {place}",
+    "{place} 근처"
+  ],
+  "Sample group · Only on this device": [
+    "サンプルグループ内の操作はこの端末にのみ保存されます。",
+    "演示拼团，仅保存在本机。",
+    "示範拼團，僅儲存在本機。",
+    "Sample group · Only on this device",
+    "예시 그룹의 변경 내용은 이 기기에만 저장됩니다."
+  ],
+  "Choose meetup points on the venue map and use GPS to estimate your area.": [
+    "会場地図で待ち合わせ場所を指定し、GPSで現在地の目安を確認できます。",
+    "可在场馆地图上选碰头点，用 GPS 估计所在区域。",
+    "可在場館地圖上選碰面點，用 GPS 估計所在區域。",
+    "Choose meetup points on the venue map and use GPS to estimate your area.",
+    "행사장 지도에서 약속 장소를 정하고 GPS로 현재 구역을 확인할 수 있습니다."
+  ],
   "To buy total": [
     "購入予定額",
     "待买合计",
@@ -8594,6 +8664,13 @@ export const translations = {
     "會合時間（日本時間）",
     "Meetup time (Japan time)",
     "만남 시간 (일본 시간)"
+  ],
+  "Meeting notes (optional)": [
+    "目印・メモ（任意）",
+    "碰头备注（选填）",
+    "碰頭備註（選填）",
+    "Meeting notes (optional)",
+    "만남 메모 (선택)"
   ],
   "Meeting details (required for a custom point)": [
     "目印など（場所を指定する場合は必須）",
