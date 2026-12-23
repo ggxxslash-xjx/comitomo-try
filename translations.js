@@ -1,4 +1,11 @@
 export const translations = {
+  "Align group controls and keep meetup fields clear of the send button.": [
+    "グループ管理のボタンを整え、待ち合わせの入力欄が送信ボタンに隠れないようにしました。",
+    "对齐拼团管理按钮，修复会合时间与邀请对象重叠、发送按钮遮挡备注的问题。",
+    "對齊拼團管理按鈕，修正會合時間與邀請對象重疊、傳送按鈕遮住備註的問題。",
+    "Align group controls and keep meetup fields clear of the send button.",
+    "그룹 관리 버튼을 정렬하고 약속 입력란이 전송 버튼에 가려지지 않도록 수정했습니다."
+  ],
   "Pick meetup point": [
     "地図で待ち合わせ",
     "地图选碰头点",

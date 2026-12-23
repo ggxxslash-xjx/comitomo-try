@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 132,
+    "date": "2026-12-23",
+    "notes": [
+      "Align group controls and keep meetup fields clear of the send button."
+    ]
+  },
+  {
     "version": 131,
     "date": "2026-12-23",
     "notes": [
