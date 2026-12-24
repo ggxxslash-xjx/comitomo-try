@@ -1,4 +1,11 @@
 export const translations = {
+  "Keep the circle list on the selected date when switching views.": [
+    "画面を切り替えても、選択した日のサークルだけが一覧に表示されるようにしました。",
+    "切换页面后，社团清单只显示所选日期的社团。",
+    "切換頁面後，社團清單只顯示所選日期的社團。",
+    "Keep the circle list on the selected date when switching views.",
+    "화면을 전환해도 선택한 날짜의 서클만 목록에 표시됩니다."
+  ],
   "Find four C109 cosplay areas and their daily hours on the 3D map.": [
     "C109のコスプレエリア4か所の場所と利用時間を立体マップで確認できます。",
     "立体地图新增 C109 四个 Cosplay 区域的导航和每日时段。",

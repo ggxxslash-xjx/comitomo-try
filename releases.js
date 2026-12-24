@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 137,
+    "date": "2026-12-24",
+    "notes": [
+      "Keep the circle list on the selected date when switching views."
+    ]
+  },
+  {
     "version": 136,
     "date": "2026-12-24",
     "notes": [
