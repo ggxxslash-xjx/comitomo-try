@@ -1,4 +1,88 @@
 export const translations = {
+  "Find four C109 cosplay areas and their daily hours on the 3D map.": [
+    "C109のコスプレエリア4か所の場所と利用時間を立体マップで確認できます。",
+    "立体地图新增 C109 四个 Cosplay 区域的导航和每日时段。",
+    "立體地圖新增 C109 四個 Cosplay 區域的導覽和每日時段。",
+    "Find four C109 cosplay areas and their daily hours on the 3D map.",
+    "입체 지도에서 C109 코스프레 구역 네 곳의 위치와 날짜별 이용 시간을 확인하세요."
+  ],
+  "East 8 indoor & outdoor": [
+    "東8（屋内・屋外）",
+    "东8馆内外",
+    "東8館內外",
+    "East 8 indoor & outdoor",
+    "동8 실내·야외"
+  ],
+  "Outside East 7 · Antenna": [
+    "東7外アンテナサイト",
+    "东7馆外天线区",
+    "東7館外天線區",
+    "Outside East 7 · Antenna",
+    "동7 야외 안테나 사이트"
+  ],
+  "Conference Tower garden": [
+    "会議棟側の庭園",
+    "会议栋旁庭园",
+    "會議棟旁庭園",
+    "Conference Tower garden",
+    "회의동 옆 정원"
+  ],
+  "Antenna label": [
+    "アンテナ",
+    "天线区",
+    "天線區",
+    "Antenna",
+    "안테나"
+  ],
+  "Garden label": [
+    "庭園",
+    "庭园",
+    "庭園",
+    "Garden",
+    "정원"
+  ],
+  "Cosplay areas · schedule (JST)": [
+    "コスプレ利用予定時間（日本時間）",
+    "Cosplay 计划时段（日本时间）",
+    "Cosplay 預計時段（日本時間）",
+    "Cosplay areas · schedule (JST)",
+    "코스프레 예정 시간 (일본 시간)"
+  ],
+  "Official area map": [
+    "公式エリア図",
+    "官方区域图",
+    "官方區域圖",
+    "Official area map",
+    "공식 구역 지도"
+  ],
+  "Weather and crowds may change access. Follow staff.": [
+    "天候や混雑で変更あり。係員の案内に従ってください。",
+    "天气和人流可能影响开放，请听从现场指引。",
+    "天氣和人流可能影響開放，請聽從現場指引。",
+    "Weather and crowds may change access. Follow staff.",
+    "날씨와 혼잡도에 따라 달라질 수 있습니다. 현장 안내를 따라 주세요."
+  ],
+  "Choose your location to see the route.": [
+    "現在地を選ぶと経路を表示します。",
+    "请选择「我的位置」查看路线。",
+    "請選擇「我的位置」查看路線。",
+    "Choose your location to see the route.",
+    "현재 위치를 선택하면 경로가 표시됩니다."
+  ],
+  "Follow outdoor signs at East 7": [
+    "東7の屋外への出入口は現地のアンテナサイト案内を確認してください。",
+    "请按东7馆现场「アンテナサイト」指示确认室外出入口。",
+    "請依東7館現場「アンテナサイト」指示確認室外出入口。",
+    "Check signs for the outdoor Antenna Site entrance at East 7.",
+    "동7의 안테나 사이트 표지로 야외 출입구를 확인하세요."
+  ],
+  "Follow garden signs outside Conference Tower 1F": [
+    "会議棟1階外の「庭園」案内に従ってください。",
+    "请按会议栋 1 楼外的「庭園」指示通行。",
+    "請依會議棟 1 樓外的「庭園」指示通行。",
+    "Follow signs for the garden outside Conference Tower 1F.",
+    "회의동 1층 밖의 정원 표지를 따라 주세요."
+  ],
   "Plan visits to numbered C109 corporate booths.": [
     "C109の企業ブースを番号で登録し、地図と巡回ルートで確認できます。",
     "支持按编号添加 C109 企业摊位，在地图和路线中查看。",
@@ -489,13 +573,6 @@ export const translations = {
     "Search stops and items without changing the route or stop numbers.",
     "동선과 순번을 유지하면서 방문지와 상품을 검색할 수 있습니다."
   ],
-  "East 8 · cosplay area": [
-    "東8・コスプレエリア",
-    "东8馆 · Cosplay 区",
-    "東8館 · Cosplay 區",
-    "East 8 · cosplay area",
-    "동8 · 코스프레 구역"
-  ],
   "North restaurants / garden": [
     "北コンコース飲食店街・庭園側",
     "北通廊餐饮街・庭园侧",
@@ -917,11 +994,11 @@ export const translations = {
     "위치 확인 중지"
   ],
   "Hall & exit guide": [
-    "館移動・出口案内",
-    "跨馆与出口导览",
-    "跨館與出口導覽",
-    "Hall & exit guide",
-    "전시장 이동 및 출구 안내"
+    "館移動・出口・コスプレ案内",
+    "跨馆、出口与 Cosplay 导览",
+    "跨館、出口與 Cosplay 導覽",
+    "Halls, exits & cosplay",
+    "전시장 이동·출구·코스프레 안내"
   ],
   "East Galleria": [
     "東ガレリア",

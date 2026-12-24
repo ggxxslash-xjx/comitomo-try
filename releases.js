@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 136,
+    "date": "2026-12-24",
+    "notes": [
+      "Find four C109 cosplay areas and their daily hours on the 3D map."
+    ]
+  },
+  {
     "version": 135,
     "date": "2026-12-24",
     "notes": [
