@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 134,
+    "date": "2026-12-24",
+    "notes": [
+      "Recheck missing dates during bulk updates and flag possible prior-edition booths."
+    ]
+  },
+  {
     "version": 133,
     "date": "2026-12-24",
     "notes": [

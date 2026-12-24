@@ -1,4 +1,18 @@
 export const translations = {
+  "Recheck missing dates during bulk updates and flag possible prior-edition booths.": [
+    "一括更新で未確定の参加日を再確認し、前回と同じスペースに注意を表示します。",
+    "一键更新会复查缺失的参展日，并提醒核对疑似沿用上届的摊位。",
+    "一鍵更新會複查缺少的參展日，並提醒核對疑似沿用上屆的攤位。",
+    "Recheck missing dates during bulk updates and flag possible prior-edition booths.",
+    "일괄 업데이트 시 빠진 참가일을 다시 확인하고 지난 행사와 같은 부스에 안내를 표시합니다."
+  ],
+  "Same booth as last time. Verify the date and booth, then save to include it in your route.": [
+    "前回と同じスペースです。参加日と配置を確認して保存するとルートに入ります。",
+    "与上届摊位相同。请核对日期和摊位，保存后再纳入路线。",
+    "與上屆攤位相同。請核對日期和攤位，儲存後再納入路線。",
+    "Same booth as last time. Verify the date and booth, then save to include it in your route.",
+    "지난 행사와 같은 부스입니다. 날짜와 부스를 확인하고 저장하면 경로에 포함됩니다."
+  ],
   "Align group controls and keep meetup fields clear of the send button.": [
     "グループ管理のボタンを整え、待ち合わせの入力欄が送信ボタンに隠れないようにしました。",
     "对齐拼团管理按钮，修复会合时间与邀请对象重叠、发送按钮遮挡备注的问题。",
