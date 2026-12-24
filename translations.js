@@ -1,4 +1,60 @@
 export const translations = {
+  "Plan visits to numbered C109 corporate booths.": [
+    "C109の企業ブースを番号で登録し、地図と巡回ルートで確認できます。",
+    "支持按编号添加 C109 企业摊位，在地图和路线中查看。",
+    "支援依編號加入 C109 企業攤位，在地圖和路線中查看。",
+    "Plan visits to numbered C109 corporate booths.",
+    "C109 기업 부스를 번호로 등록하고 지도와 동선에서 확인하세요."
+  ],
+  "Choose a visit day for this corporate booth.": [
+    "企業ブースです。訪問する日を選んでください。",
+    "这是企业摊位，请选择计划前往的日期。",
+    "這是企業攤位，請選擇計畫前往的日期。",
+    "Choose a visit day for this corporate booth.",
+    "기업 부스입니다. 방문할 날짜를 선택하세요."
+  ],
+  "West Hall 3": [
+    "西3ホール · 企業 4F",
+    "西3馆 · 企业 4F",
+    "西3館 · 企業 4F",
+    "West Hall 3 · Corporate 4F",
+    "서3관 · 기업 4F"
+  ],
+  "West Hall 4": [
+    "西4ホール · 企業 4F",
+    "西4馆 · 企业 4F",
+    "西4館 · 企業 4F",
+    "West Hall 4 · Corporate 4F",
+    "서4관 · 기업 4F"
+  ],
+  "South Hall 3": [
+    "南3ホール · 企業 4F",
+    "南3馆 · 企业 4F",
+    "南3館 · 企業 4F",
+    "South Hall 3 · Corporate 4F",
+    "남3관 · 기업 4F"
+  ],
+  "South Hall 4": [
+    "南4ホール · 企業 4F",
+    "南4馆 · 企业 4F",
+    "南4館 · 企業 4F",
+    "South Hall 4 · Corporate 4F",
+    "남4관 · 기업 4F"
+  ],
+  "Highlight event days and simplify the day list and map.": [
+    "開催日は当日モードのボタンを強調し、一覧と地図を絞り込みます。",
+    "展会当天突出提示当日模式，精简当日清单和地图。",
+    "展會當天醒目提示當日模式，精簡當日清單和地圖。",
+    "Highlight event days and simplify the day list and map.",
+    "행사 당일에는 당일 모드 버튼을 강조하고 목록과 지도를 간소화합니다."
+  ],
+  "Event day visibility": [
+    "当日モードでは、自分もグループも商品を選んでいない場合、一覧と地図には「必ず買う」「購入希望」のみ表示します。準備モードで全件を確認できます。",
+    "当日模式下，自己和团友都没选商品的社团，清单和地图只保留「必买」和「想买」。切回准备模式可查看全部。",
+    "當日模式下，自己和團友都沒選商品的社團，清單和地圖只保留「必買」和「想買」。切回準備模式可查看全部。",
+    "In Event day mode, circles with no items selected by you or your group appear on the list and map only if marked Must buy or Requested. Switch to Preparation to see all circles.",
+    "당일 모드에서는 나와 그룹 모두 상품을 선택하지 않은 서클 중 ‘꼭 살 것’과 ‘구매 희망’만 목록과 지도에 표시합니다. 준비 모드에서 모두 볼 수 있습니다."
+  ],
   "Recheck missing dates during bulk updates and flag possible prior-edition booths.": [
     "一括更新で未確定の参加日を再確認し、前回と同じスペースに注意を表示します。",
     "一键更新会复查缺失的参展日，并提醒核对疑似沿用上届的摊位。",

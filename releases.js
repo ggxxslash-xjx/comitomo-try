@@ -1,5 +1,13 @@
 export const releases = [
   {
+    "version": 135,
+    "date": "2026-12-24",
+    "notes": [
+      "Highlight event days and simplify the day list and map.",
+      "Plan visits to numbered C109 corporate booths."
+    ]
+  },
+  {
     "version": 134,
     "date": "2026-12-24",
     "notes": [
