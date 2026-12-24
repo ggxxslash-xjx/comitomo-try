@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 133,
+    "date": "2026-12-24",
+    "notes": [
+      "Recognize event days in compact seasonal labels."
+    ]
+  },
+  {
     "version": 132,
     "date": "2026-12-23",
     "notes": [

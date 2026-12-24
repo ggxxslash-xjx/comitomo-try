@@ -6,6 +6,13 @@ export const translations = {
     "Align group controls and keep meetup fields clear of the send button.",
     "그룹 관리 버튼을 정렬하고 약속 입력란이 전송 버튼에 가려지지 않도록 수정했습니다."
   ],
+  "Recognize event days in compact seasonal labels.": [
+    "夏コミ・冬コミの省略表記から参加日を読み取れるようになりました。",
+    "支持从夏季、冬季展会的简写中识别参展日。",
+    "支援從夏季、冬季展會的簡寫中辨識參展日。",
+    "Recognize event days in compact seasonal labels.",
+    "여름·겨울 행사 약칭에서도 참가일을 인식합니다."
+  ],
   "Pick meetup point": [
     "地図で待ち合わせ",
     "地图选碰头点",
