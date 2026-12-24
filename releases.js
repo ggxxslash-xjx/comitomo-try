@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 138,
+    "date": "2026-12-24",
+    "notes": [
+      "Recognize more menu titles and recover missed sheets with a swipe."
+    ]
+  },
+  {
     "version": 137,
     "date": "2026-12-24",
     "notes": [

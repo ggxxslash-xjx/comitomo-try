@@ -1,4 +1,11 @@
 export const translations = {
+  "Recognize more menu titles and recover missed sheets with a swipe.": [
+    "お品書きの表記ゆれに対応しました。見つからなかった場合は、サークルを左にスワイプして再検索できます。",
+    "支持更多品书标题写法。向左滑动社团可重新查找漏掉的品书。",
+    "支援更多品書標題寫法。向左滑動社團可重新查找漏掉的品書。",
+    "Recognize more menu titles and recover missed sheets with a swipe.",
+    "더 다양한 메뉴판 제목을 인식합니다. 서클을 왼쪽으로 밀면 놓친 메뉴판을 다시 찾을 수 있습니다."
+  ],
   "Keep the circle list on the selected date when switching views.": [
     "画面を切り替えても、選択した日のサークルだけが一覧に表示されるようにしました。",
     "切换页面后，社团清单只显示所选日期的社团。",
