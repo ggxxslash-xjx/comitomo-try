@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 140,
+    "date": "2026-12-25",
+    "notes": [
+      "Separate ZIP export and import and warn before overwriting data."
+    ]
+  },
+  {
     "version": 139,
     "date": "2026-12-24",
     "notes": [

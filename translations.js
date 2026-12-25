@@ -9561,6 +9561,41 @@ export const translations = {
     "Back up your local lists, purchases, reminders, and images. Store the ZIP securely because it contains personal data.",
     "기기의 목록, 구매 기록, 알림과 이미지를 백업합니다. ZIP에는 개인 데이터가 있으니 안전한 곳에 보관하세요."
   ],
+  "Import ZIP": [
+    "ZIPをインポート",
+    "导入 ZIP",
+    "匯入 ZIP",
+    "Import ZIP",
+    "ZIP 가져오기"
+  ],
+  "Importing can overwrite existing data on this device.": [
+    "インポートすると、この端末の既存データが上書きされる場合があります。",
+    "导入会覆盖本机部分现有数据",
+    "匯入會覆蓋此裝置上的部分現有資料",
+    "Importing can overwrite existing data on this device.",
+    "가져오면 이 기기의 기존 데이터를 덮어쓸 수 있습니다."
+  ],
+  "Selected plans replace attendance, tickets and starting halls. Export a backup first.": [
+    "チェックした回の参加日・チケット・出発地は置き換わります。先にバックアップをエクスポートしてください。",
+    "勾选使用备份中的出行设置后，会替换对应届次的参加日、票种和起点。建议先导出备份。",
+    "勾選使用備份中的行程設定後，會取代該屆的參加日、票種和起點。建議先匯出備份。",
+    "Selected plans replace attendance, tickets and starting halls. Export a backup first.",
+    "선택한 행사의 참가일, 입장권, 출발지가 바뀝니다. 먼저 백업을 내보내세요."
+  ],
+  "I understand that importing may overwrite my data.": [
+    "データが上書きされる可能性を確認しました",
+    "我已了解导入可能覆盖现有数据",
+    "我已瞭解匯入可能覆蓋現有資料",
+    "I understand that importing may overwrite my data.",
+    "가져오면 기존 데이터를 덮어쓸 수 있음을 확인했습니다."
+  ],
+  "Separate ZIP export and import and warn before overwriting data.": [
+    "ZIPの書き出しと読み込みを分け、上書き前に確認を追加しました。",
+    "ZIP 导出和导入分开操作，导入前增加覆盖提醒和确认。",
+    "ZIP 匯出與匯入分開操作，匯入前增加覆蓋提醒與確認。",
+    "Separate ZIP export and import and warn before overwriting data.",
+    "ZIP 내보내기와 가져오기를 분리하고 덮어쓰기 전에 확인하도록 했습니다."
+  ],
   "Export ZIP": [
     "ZIPをエクスポート",
     "导出 ZIP",
