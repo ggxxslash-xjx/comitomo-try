@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 146,
+    "date": "2026-12-25",
+    "notes": [
+      "Match manual items to menu images without losing quantities or purchase records."
+    ]
+  },
+  {
     "version": 145,
     "date": "2026-12-25",
     "notes": [
