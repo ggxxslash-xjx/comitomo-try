@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 148,
+    "date": "2026-12-25",
+    "notes": [
+      "Collapsed item lists stay collapsed when you reopen the app on this device."
+    ]
+  },
+  {
     "version": 147,
     "date": "2026-12-25",
     "notes": [

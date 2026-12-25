@@ -1,4 +1,11 @@
 export const translations = {
+  "Collapsed item lists stay collapsed when you reopen the app on this device.": [
+    "サークルごとに商品の開閉状態をこの端末に保存します。",
+    "本机会记住每个社团的商品列表是展开还是收起。",
+    "本機會記住每個社團的商品清單是展開還是收起。",
+    "Collapsed item lists stay collapsed when you reopen the app on this device.",
+    "이 기기에서 서클별 상품 목록의 펼침·접힘 상태를 기억합니다."
+  ],
   "Shared covers and item crops sync automatically. New items stay private.": [
     "共有中のサークルカットと商品画像は自動で同期します。新しい商品は端末のみに保存します。",
     "已共享的社团封面和商品切图会自动同步。新增商品仅保存在本机。",
