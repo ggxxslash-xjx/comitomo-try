@@ -1,5 +1,14 @@
 export const releases = [
   {
+    "version": 141,
+    "date": "2026-12-25",
+    "notes": [
+      "Check covers and menus on X or CSV import and use a recent image when a cover is missing.",
+      "Favor members who still need the item when suggesting a buyer.",
+      "Sync group covers and item previews, keeping the first shared version when they differ."
+    ]
+  },
+  {
     "version": 140,
     "date": "2026-12-25",
     "notes": [

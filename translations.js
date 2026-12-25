@@ -1665,6 +1665,48 @@ export const translations = {
     "Buyer {name}",
     "구매 담당 {name}"
   ],
+  "Favor members who still need the item when suggesting a buyer.": [
+    "購入担当の候補は、その商品をまだ必要としている人を優先します。",
+    "优先推荐仍需购买该商品的成员代买。",
+    "優先推薦仍需購買該商品的成員代買。",
+    "Favor members who still need the item when suggesting a buyer.",
+    "아직 해당 상품이 필요한 멤버를 구매 담당으로 우선 추천합니다."
+  ],
+  "Group members can see the shared circle cover and selected item images. Notes and full menus stay private.": [
+    "共有サークルのカットと選択した商品の画像がグループに表示されます。メモとお品書き原本は共有しません。",
+    "拼团成员能看到社团封面和勾选商品的图片。备注和整张品书原图不共享。",
+    "拼團成員能看到社團封面和勾選商品的圖片。備註和整張品書原圖不共享。",
+    "Group members can see the shared circle cover and selected item images. Notes and full menus stay private.",
+    "공유 서클 표지와 선택한 상품 이미지만 그룹에 표시됩니다. 메모와 품목표 원본은 공유하지 않습니다."
+  ],
+  "Shared covers and item previews are saved for the group.": [
+    "共有したカットと商品画像のプレビューはグループ用にサーバーに保存します。",
+    "已共享的封面和商品预览图会保存到拼团服务器。",
+    "已共享的封面和商品預覽圖會儲存到拼團伺服器。",
+    "Shared covers and item previews are saved for the group.",
+    "공유 표지와 상품 미리보기를 그룹 서버에 저장합니다."
+  ],
+  "Item image": [
+    "商品画像",
+    "商品图片",
+    "商品圖片",
+    "Item image",
+    "상품 이미지"
+  ],
+  "Paste a public image post by the creator. The group sees that public image.": [
+    "作家の公開画像投稿を貼り付けてください。グループに画像を共有します。",
+    "粘贴作者的公开图片帖，拼团成员可查看该图。",
+    "貼上作者的公開圖片貼文，拼團成員可查看該圖。",
+    "Paste a public image post by the creator. The group sees that public image.",
+    "작가의 공개 이미지 게시물을 붙여넣어 그룹과 공유하세요."
+  ],
+  "Sync group covers and item previews, keeping the first shared version when they differ.": [
+    "共有カットと商品画像を同期し、重複時は先に共有した画像を優先します。",
+    "拼团自动同步封面和商品预览图，冲突时优先采用最先共享的版本。",
+    "拼團自動同步封面和商品預覽圖，衝突時優先採用最先共享的版本。",
+    "Sync group covers and item previews, keeping the first shared version when they differ.",
+    "그룹 표지와 상품 미리보기를 동기화하고 먼저 공유된 버전을 우선합니다."
+  ],
   "Suggested buyer {name}": [
     "購入担当候補 {name}",
     "建议代买人 {name}",
@@ -1734,13 +1776,6 @@ export const translations = {
     "共享已選商品",
     "Share selected items",
     "선택한 상품 공유"
-  ],
-  "Only checked items and remaining quantities are shared. Notes and local images stay private.": [
-    "チェックした商品と未購入の数量だけを共有します。メモと端末の画像は共有しません。",
-    "只共享下方勾选的商品及待购数量。备注和本机图片不共享。",
-    "只共享下方勾選的商品與待購數量。備註與本機圖片不會共享。",
-    "Only checked items and remaining quantities are shared. Notes and local images stay private.",
-    "체크한 상품과 남은 구매 수량만 공유합니다. 메모와 기기 이미지는 공유하지 않습니다."
   ],
   "No shared requests yet. Select items and share your requests from the circle list.": [
     "購入希望の共有はまだありません。サークル一覧から商品を選んで共有してください。",
@@ -3239,6 +3274,41 @@ export const translations = {
     "主宰名（筆名）",
     "Lead creator (pen name)",
     "대표 작가(필명)"
+  ],
+  "Update covers & menus": [
+    "カット・お品書きを一括更新",
+    "一键更新封面和品书",
+    "一鍵更新封面和品書",
+    "Update covers & menus",
+    "표지·품목표 일괄 업데이트"
+  ],
+  "Check all circles occasionally with “Update covers & menus”, or swipe left on a circle to update just that one.": [
+    "ときどき「カット・お品書きを一括更新」で全件を確認できます。個別の更新はサークルを左にスワイプ。",
+    "不时点「一键更新封面和品书」检查全部社团，或向左滑动社团条目，单独更新该社团。",
+    "不時點「一鍵更新封面和品書」檢查全部社團，或向左滑動社團條目，單獨更新該社團。",
+    "Check all circles occasionally with “Update covers & menus”, or swipe left on a circle to update just that one.",
+    "가끔 ‘표지·품목표 일괄 업데이트’로 전체를 확인하거나 서클을 왼쪽으로 밀어 개별 업데이트하세요."
+  ],
+  "After import, X will be checked once for covers and menus for all circles in this edition. This uses your quota.": [
+    "取り込み後、今回の全サークルのカットとお品書きをXで一度確認します。利用枠を消費します。",
+    "导入后将立即从 X 查询本届全部社团的封面和品书，会消耗查询额度。",
+    "匯入後將立即從 X 查詢本屆全部社團的封面和品書，會消耗查詢額度。",
+    "After import, X will be checked once for covers and menus for all circles in this edition. This uses your quota.",
+    "가져온 뒤 이번 행사의 모든 서클 표지와 품목표를 X에서 한 번 확인하며 조회 한도가 차감됩니다."
+  ],
+  "After saving, X will be checked once for this circle’s cover and menu.": [
+    "保存後、このサークルのカットとお品書きをXで一度確認します。",
+    "保存后将立即从 X 查询此社团的封面和品书。",
+    "儲存後將立即從 X 查詢此社團的封面和品書。",
+    "After saving, X will be checked once for this circle’s cover and menu.",
+    "저장 후 이 서클의 표지와 품목표를 X에서 한 번 확인합니다."
+  ],
+  "Check covers and menus on X or CSV import and use a recent image when a cover is missing.": [
+    "X・CSVからの追加時にカットとお品書きを確認し、カットがない場合は最近の画像を仮表示します。",
+    "从 X 或 CSV 导入时查询封面和品书，缺少封面时暂用近期图片。",
+    "從 X 或 CSV 匯入時查詢封面和品書，缺少封面時暫用近期圖片。",
+    "Check covers and menus on X or CSV import and use a recent image when a cover is missing.",
+    "X나 CSV에서 가져올 때 표지와 품목표를 확인하고 표지가 없으면 최근 이미지를 임시로 표시합니다."
   ],
   "Fill missing covers & menus": [
     "カット・お品書きを一括取得",
@@ -8258,13 +8328,6 @@ export const translations = {
     "匯入公開 X 封面",
     "Import a public X cover",
     "공개 X 표지 가져오기"
-  ],
-  "Paste a public image post by the creator. The group sees that public image. A cover uploaded from your device stays private.": [
-    "作家の公開画像付きX投稿を貼り付けてください。グループには公開画像が表示され、端末から添付した画像は自分だけが見られます。",
-    "粘贴画师公开的 X 图片帖。群友会看到这张公开图片；本机上传的封面仍仅自己可见。",
-    "請貼上畫師公開發布的 X 圖片貼文。團員可以看到這張公開圖片，從本機上傳的封面則只有自己看得到。",
-    "Paste a public image post by the creator. The group sees that public image. A cover uploaded from your device stays private.",
-    "작가가 올린 공개 X 이미지 게시물을 붙여 넣으세요. 그룹에는 해당 공개 이미지가 표시되며 기기에서 첨부한 표지는 나만 볼 수 있습니다."
   ],
   "Review item before sharing": [
     "共有する商品情報を確認",
