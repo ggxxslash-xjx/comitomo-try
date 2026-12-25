@@ -1,4 +1,46 @@
 export const translations = {
+  "Passage notices": [
+    "通行情報",
+    "通行公告",
+    "通行公告",
+    "Passage notices",
+    "통행 안내"
+  ],
+  "Swipe update": [
+    "スワイプ更新",
+    "左滑更新",
+    "左滑更新",
+    "Swipe update",
+    "스와이프 업데이트"
+  ],
+  "Temporary recent photo": [
+    "仮画像・最近の投稿",
+    "暂用近期配图",
+    "暫用近期配圖",
+    "Temporary recent photo",
+    "최근 게시물 임시 이미지"
+  ],
+  "Temporary profile photo": [
+    "仮画像・プロフィール",
+    "暂用头像",
+    "暫用頭像",
+    "Temporary profile photo",
+    "임시 프로필 사진"
+  ],
+  "X checks new entries and missing details in this CSV. This uses your quota.": [
+    "CSV内の新規サークルと不足情報をXで確認します。利用枠を消費します。",
+    "只查询此 CSV 中新增或资料不全的社团，会消耗 X 额度。",
+    "只查詢此 CSV 中新增或資料不全的社團，會消耗 X 額度。",
+    "X checks new entries and missing details in this CSV. This uses your quota.",
+    "이 CSV의 신규 서클과 누락 정보만 X에서 확인하며 이용 한도가 차감됩니다."
+  ],
+  "Reduce repeat X reads and fill missing covers with recent images or profile photos.": [
+    "Xの重複取得を減らし、カットがない場合は最近の画像やアイコンを仮表示します。",
+    "减少重复查询，缺封面时暂用近期图片或头像。",
+    "減少重複查詢，缺封面時暫用近期圖片或頭像。",
+    "Reduce repeat X reads and fill missing covers with recent images or profile photos.",
+    "X 중복 조회를 줄이고 컷이 없을 때 최근 이미지나 프로필 사진을 임시로 표시합니다."
+  ],
   "Import separate booths for multiple days from compact profile names.": [
     "名前欄でホールが省略されていても、複数日分のスペースを日付ごとに取り込めます。",
     "昵称里省略展馆的多日摊位，也能按日期分别导入。",

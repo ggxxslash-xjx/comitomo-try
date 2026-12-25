@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 142,
+    "date": "2026-12-25",
+    "notes": [
+      "Reduce repeat X reads and fill missing covers with recent images or profile photos."
+    ]
+  },
+  {
     "version": 141,
     "date": "2026-12-25",
     "notes": [
