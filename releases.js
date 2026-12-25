@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 143,
+    "date": "2026-12-25",
+    "notes": [
+      "Improve temporary profile photos and group collapsible menu items under each circle."
+    ]
+  },
+  {
     "version": 142,
     "date": "2026-12-25",
     "notes": [

@@ -1,4 +1,11 @@
 export const translations = {
+  "Improve temporary profile photos and group collapsible menu items under each circle.": [
+    "仮のアイコンを高画質化し、サークルごとにお品書きの商品を折りたためるようにしました。",
+    "提升临时头像清晰度，品书项按社团分组，可单独收起或展开。",
+    "提升暫用頭像清晰度，品書項按社團分組，可單獨收合或展開。",
+    "Improve temporary profile photos and group collapsible menu items under each circle.",
+    "임시 프로필 사진 화질을 개선하고 서클별로 상품 목록을 접고 펼칠 수 있게 했습니다."
+  ],
   "Passage notices": [
     "通行情報",
     "通行公告",
@@ -4723,6 +4730,13 @@ export const translations = {
     "選商品",
     "Pick items",
     "상품 선택"
+  ],
+  "Show items": [
+    "頒布物を表示",
+    "展开商品",
+    "展開商品",
+    "Show items",
+    "상품 펼치기"
   ],
   "Hide items": [
     "頒布物を閉じる",
