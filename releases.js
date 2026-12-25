@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 144,
+    "date": "2026-12-25",
+    "notes": [
+      "Bulk updates also check saved low-resolution profile photos across all days."
+    ]
+  },
+  {
     "version": 143,
     "date": "2026-12-25",
     "notes": [

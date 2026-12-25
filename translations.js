@@ -1,4 +1,11 @@
 export const translations = {
+  "Bulk updates also check saved low-resolution profile photos across all days.": [
+    "一括更新で全日程の保存済みアイコンも確認し、低解像度のものを高画質版に差し替えます。",
+    "一键更新时也会检查本届所有日期的低清头像，有高清版就自动替换。",
+    "一鍵更新時也會檢查本屆所有日期的低畫質頭像，有高畫質版本就自動替換。",
+    "Bulk updates also check saved low-resolution profile photos across all days.",
+    "일괄 업데이트 시 모든 참가일에 저장된 저해상도 프로필 사진도 확인하고 고화질 사진이 있으면 교체합니다."
+  ],
   "Improve temporary profile photos and group collapsible menu items under each circle.": [
     "仮のアイコンを高画質化し、サークルごとにお品書きの商品を折りたためるようにしました。",
     "提升临时头像清晰度，品书项按社团分组，可单独收起或展开。",
