@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 139,
+    "date": "2026-12-24",
+    "notes": [
+      "Import separate booths for multiple days from compact profile names."
+    ]
+  },
+  {
     "version": 138,
     "date": "2026-12-24",
     "notes": [

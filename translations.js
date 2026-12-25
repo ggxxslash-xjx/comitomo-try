@@ -1,4 +1,11 @@
 export const translations = {
+  "Import separate booths for multiple days from compact profile names.": [
+    "名前欄でホールが省略されていても、複数日分のスペースを日付ごとに取り込めます。",
+    "昵称里省略展馆的多日摊位，也能按日期分别导入。",
+    "暱稱裡省略展館的多日攤位，也能按日期分別匯入。",
+    "Import separate booths for multiple days from compact profile names.",
+    "프로필 이름에서 전시관이 생략되어도 여러 날의 부스를 날짜별로 가져올 수 있습니다."
+  ],
   "Recognize more menu titles and recover missed sheets with a swipe.": [
     "お品書きの表記ゆれに対応しました。見つからなかった場合は、サークルを左にスワイプして再検索できます。",
     "支持更多品书标题写法。向左滑动社团可重新查找漏掉的品书。",
