@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 147,
+    "date": "2026-12-25",
+    "notes": [
+      "Shared covers and item crops sync automatically. New items stay private."
+    ]
+  },
+  {
     "version": 146,
     "date": "2026-12-25",
     "notes": [

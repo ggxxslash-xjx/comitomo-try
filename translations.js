@@ -1,4 +1,11 @@
 export const translations = {
+  "Shared covers and item crops sync automatically. New items stay private.": [
+    "共有中のサークルカットと商品画像は自動で同期します。新しい商品は端末のみに保存します。",
+    "已共享的社团封面和商品切图会自动同步。新增商品仅保存在本机。",
+    "已共享的社團封面和商品切圖會自動同步。新增商品僅儲存在本機。",
+    "Shared covers and item crops sync automatically. New items stay private.",
+    "공유 중인 서클 표지와 상품 이미지는 자동으로 동기화됩니다. 새 상품은 이 기기에만 저장됩니다."
+  ],
   "Auto-crop manual items": [
     "手入力した商品を自動切り抜き",
     "手录商品转自动切图",
