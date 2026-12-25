@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 145,
+    "date": "2026-12-25",
+    "notes": [
+      "The bulk cover and menu update now appears first in circle management."
+    ]
+  },
+  {
     "version": 144,
     "date": "2026-12-25",
     "notes": [

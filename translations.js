@@ -1,4 +1,18 @@
 export const translations = {
+  "Find menus on X and auto-crop items.": [
+    "Xから頒布物を自動認識・切り抜き",
+    "从 X 找品书，自动识别并切图",
+    "從 X 找品書，自動辨識並裁圖",
+    "Find menus on X and auto-crop items.",
+    "X에서 상품을 자동 인식하고 잘라내요."
+  ],
+  "The bulk cover and menu update now appears first in circle management.": [
+    "サークル管理の先頭にカット・お品書きの一括更新ボタンを配置しました。",
+    "把「一键更新封面和品书」放在社团管理的首位，方便直接使用。",
+    "將「一鍵更新封面和品書」移至社團管理的第一個位置，方便直接使用。",
+    "The bulk cover and menu update now appears first in circle management.",
+    "서클 관리에서 표지·품목표 일괄 업데이트 버튼이 맨 앞에 표시됩니다."
+  ],
   "Bulk updates also check saved low-resolution profile photos across all days.": [
     "一括更新で全日程の保存済みアイコンも確認し、低解像度のものを高画質版に差し替えます。",
     "一键更新时也会检查本届所有日期的低清头像，有高清版就自动替换。",
