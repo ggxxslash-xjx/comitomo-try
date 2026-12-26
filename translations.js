@@ -1,4 +1,11 @@
 export const translations = {
+  "Recognize dates and booths when a dash follows the hall number.": [
+    "ホール番号の後にハイフンがある場合も参加日とスペースを読み取れます。",
+    "馆号后带短横线时也能识别参展日和摊位。",
+    "館號後帶短橫線時也能辨識參展日和攤位。",
+    "Recognize dates and booths when a dash follows the hall number.",
+    "홀 번호 뒤에 하이픈이 있어도 참가일과 부스를 인식합니다."
+  ],
   "Separate multi-day booths and menus by date and restore collapsed item lists.": [
     "複数日参加のサークルは日ごとにスペースと商品を分け、商品一覧の折りたたみ状態を復元します。",
     "多日参展的社团按日期分开记录摊位和品书项，重新打开时恢复商品折叠状态。",

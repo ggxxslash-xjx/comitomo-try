@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 151,
+    "date": "2026-12-27",
+    "notes": [
+      "Recognize dates and booths when a dash follows the hall number."
+    ]
+  },
+  {
     "version": 150,
     "date": "2026-12-26",
     "notes": [
