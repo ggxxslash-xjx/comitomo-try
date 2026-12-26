@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 150,
+    "date": "2026-12-26",
+    "notes": [
+      "Separate multi-day booths and menus by date and restore collapsed item lists."
+    ]
+  },
+  {
     "version": 149,
     "date": "2026-12-26",
     "notes": [

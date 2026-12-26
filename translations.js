@@ -1,4 +1,11 @@
 export const translations = {
+  "Separate multi-day booths and menus by date and restore collapsed item lists.": [
+    "複数日参加のサークルは日ごとにスペースと商品を分け、商品一覧の折りたたみ状態を復元します。",
+    "多日参展的社团按日期分开记录摊位和品书项，重新打开时恢复商品折叠状态。",
+    "多日參展的社團按日期分開記錄攤位和品書項，重新開啟時恢復商品摺疊狀態。",
+    "Separate multi-day booths and menus by date and restore collapsed item lists.",
+    "여러 날 참가하는 서클은 날짜별로 부스와 상품을 구분하고 상품 목록의 접힘 상태를 복원합니다."
+  ],
   "Collapsed item lists stay collapsed when you reopen the app on this device.": [
     "サークルごとに商品の開閉状態をこの端末に保存します。",
     "本机会记住每个社团的商品列表是展开还是收起。",
