@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 149,
+    "date": "2026-12-26",
+    "notes": [
+      "Review new items, prices and crops before applying a revised menu."
+    ]
+  },
+  {
     "version": 148,
     "date": "2026-12-25",
     "notes": [

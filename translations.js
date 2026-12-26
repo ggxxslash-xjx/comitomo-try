@@ -13,6 +13,62 @@ export const translations = {
     "Shared covers and item crops sync automatically. New items stay private.",
     "공유 중인 서클 표지와 상품 이미지는 자동으로 동기화됩니다. 새 상품은 이 기기에만 저장됩니다."
   ],
+  "Review new items, prices and crops before applying a revised menu.": [
+    "お品書きの更新時に追加商品・価格・切り抜きを確認できます。",
+    "作者发布新版品书后，可先核对新增商品、价格和切图再更新。",
+    "作者發布新版品書後，可先核對新增商品、價格和裁圖再更新。",
+    "Review new items, prices and crops before applying a revised menu.",
+    "새 품서의 추가 상품, 가격, 이미지를 확인한 후 적용할 수 있습니다."
+  ],
+  "Review updated menu": [
+    "新しいお品書きを確認",
+    "核对新版品书",
+    "核對新版品書",
+    "Review updated menu",
+    "새 품서 확인"
+  ],
+  "Unclear match · kept unchanged": [
+    "一致を確認できないため変更なし",
+    "匹配不明确，保留原样",
+    "無法確認配對，保留原樣",
+    "Unclear match · kept unchanged",
+    "일치 여부 불명 · 변경 없음"
+  ],
+  "Replace crop": [
+    "切り抜きを差し替える",
+    "替换切图",
+    "替換裁圖",
+    "Replace crop",
+    "이미지 교체"
+  ],
+  "Use new price": [
+    "新価格を反映",
+    "采用新价格",
+    "採用新價格",
+    "Use new price",
+    "새 가격 적용"
+  ],
+  "Not on this menu · kept unchanged": [
+    "今回見つからなかった商品（変更なし）",
+    "本次未识别到，保留原样",
+    "本次未辨識到，保留原樣",
+    "Not on this menu · kept unchanged",
+    "이번에 찾지 못한 상품 · 변경 없음"
+  ],
+  "Replace the menu pages and apply only checked changes. Quantities, notes and purchases stay intact.": [
+    "お品書きの原本を差し替え、チェックした変更だけを反映します。数量・メモ・購入記録は残ります。",
+    "确认后替换品书原图，只更新勾选的项目。保留数量、备注和购买记录。",
+    "確認後替換品書原圖，只更新勾選的項目。保留數量、備註和購買紀錄。",
+    "Replace the menu pages and apply only checked changes. Quantities, notes and purchases stay intact.",
+    "품서 원본을 교체하고 선택한 변경만 반영합니다. 수량, 메모, 구매 기록은 유지됩니다."
+  ],
+  "Apply updated menu": [
+    "新しいお品書きを反映",
+    "采用新版品书",
+    "採用新版品書",
+    "Apply updated menu",
+    "새 품서 적용"
+  ],
   "Auto-crop manual items": [
     "手入力した商品を自動切り抜き",
     "手录商品转自动切图",
