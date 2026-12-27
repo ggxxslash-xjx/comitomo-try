@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 152,
+    "date": "2026-12-27",
+    "notes": [
+      "Track cover and menu updates directly on the update button."
+    ]
+  },
+  {
     "version": 151,
     "date": "2026-12-27",
     "notes": [

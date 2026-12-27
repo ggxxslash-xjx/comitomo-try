@@ -1846,12 +1846,14 @@ function artworkUpdateButton() {
   if (offlineOnly() || !local.circles.some(c=>!isDemoCircle(c))) {
     return button(tr(batchTitle),'batch-open',{icon:'refresh'});
   }
-  return '<button type="button" class="batch-update" data-action="batch-open" aria-busy="'+!!artworkBatch+'" aria-labelledby="batch-title" aria-describedby="batch-hint">'+
-    '<span class="batch-symbol">'+icon('refresh')+'</span><span><strong id="batch-title">'+esc(tr(batchTitle))+'</strong>'+
-    '<span id="batch-hint">'+esc(tr('Find menus on X and auto-crop items.'))+'</span></span>'+icon('chevron')+'</button>';
+  return '<button type="button" class="batch-update" data-action="batch-open" aria-busy="false" aria-labelledby="batch-title" aria-describedby="batch-hint">'+
+    '<span class="batch-symbol">'+icon('refresh')+'</span><span class="batch-copy">'+
+    '<span class="batch-heading"><strong id="batch-title">'+esc(tr(batchTitle))+'</strong><b class="batch-percent" aria-hidden="true"></b></span>'+
+    '<span id="batch-hint" aria-live="polite"><span class="batch-count"></span><span class="batch-current"></span></span>'+
+    '<progress aria-hidden="true" max="1" value="0"></progress></span>'+icon('chevron')+'</button>';
 }
 function editionCircleTools() {
-  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+scanButton()+convertButton()+button(tr('View this event’s images'),'gallery-inventory')+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+importButtons()+'</div><p class="artwork-progress" role="status" data-artwork-progress>'+esc(mediaStatus())+'</p>'+'</section>';
+  return '<section class="card edition-circle-tools"><h2>'+esc(EVENT)+' · '+tr('Manage circles across all days')+'</h2>'+button(tr('{count} circles this edition',{count:local.circles.length}),'list-edition',{class:'edition-count',id:'management'})+'<div class="actions">'+scanButton()+convertButton()+button(tr('View this event’s images'),'gallery-inventory')+button(tr('Import favorites'),'import',{icon:'upload'})+button(tr('Add manually'),'circle-new',{icon:'plus'})+importButtons()+'<p class="artwork-progress" role="status" data-artwork-progress></p></div></section>';
 }
 function circlesView(board) {
   const overview=ui.mode==='prep'?purchaseOverview():'';
@@ -2569,6 +2571,7 @@ function render() {
       current.replaceChildren(...replacement.childNodes);
     } else current.replaceWith(replacement);
   });
+  if (ui.tab==='circles') updateBatchIndicator();
   if (routeQuery && root.querySelector('#route-query')) filterRoute(routeQuery);
   const nextViewport=root.querySelector('.venue-viewport');
   if (nextViewport && viewport!==nextViewport && oldScroll && viewport.dataset.hall===nextViewport.dataset.hall) {
@@ -3069,6 +3072,8 @@ function repairArtworkMatches(planner) {
   return changed;
 }
 let artworkBatch, artworkReady;
+// Only keep a short summary, never the batch's rows or images.
+const batchSummaries=new WeakMap();
 const artworkInterval=24*3600000;
 const artworkConnectionNotice='The artwork connection was interrupted. Saved images are safe. Tap the bulk search button to resume.';
 function artworkConnectionError() {
@@ -3138,7 +3143,7 @@ function tidyCircleNames(circle) {
   return changed;
 }
 async function manualArtwork(job) {
-  if (offlineOnly()) return;
+  if (offlineOnly() || (!job && artworkBatch)) return;
   const scope=local, profile=viewer?.id;
   const selected=c=>!isDemoCircle(c) && (!job || job.ids.has(c.id)) && (!liveEdition() || trialService.real(c));
   if (!job && profile && !backupRestoring) {
@@ -3167,7 +3172,7 @@ async function manualArtwork(job) {
     .map(c=>queueAvatar(c)));
   if (candidates.length) {
     const run=()=>runArtworkBatch(candidates,{byName:true,background:true,checkLatest:true,
-      avatarUpdates:repairAvatars(),fromImport:job?(job.csv?'csv':'added'):false});
+      bulk:!job,avatarUpdates:repairAvatars(),fromImport:job?(job.csv?'csv':'added'):false});
     if (navigator.locks) await navigator.locks.request('comitomo-media:'+localKey,{ifAvailable:true},lock=>{
       if (!lock && job && artworkBatch && viewer?.id===profile && local===scope) checkImported(job.ids,job.csv);
       if (lock && viewer?.id===profile && local===scope && JSON.stringify(read(localKey)?.local || local)===JSON.stringify(local)) return run();
@@ -3240,11 +3245,28 @@ function circleUpdateChoices(circle,result) {
   return changes;
 }
 function updateBatchIndicator() {
-  root.querySelector('.batch-update')?.setAttribute('aria-busy',String(!!artworkBatch));
+  const button=root.querySelector('.batch-update');
+  const inline=root.querySelector('[data-artwork-progress]');
+  const run=artworkBatch?.scope===local?artworkBatch:null;
+  if (inline) inline.textContent=button && run?'':mediaStatus();
+  if (!button) return;
+  const summary=batchSummaries.get(local);
+  const state=run?'running':summary?.state || 'idle';
+  const total=run?.total ?? summary?.total ?? 0;
+  const done=run?.checked ?? summary?.done ?? 0;
+  button.dataset.state=state;
+  button.setAttribute('aria-busy',String(!!run));
+  button.setAttribute('aria-disabled',String(!!run));
+  const meter=button.querySelector('progress');
+  meter.max=total || 1;
+  meter.value=done;
+  button.querySelector('.batch-percent').textContent=total?Math.floor(100*done/total)+'%':'';
+  button.querySelector('.batch-count').textContent=total?tr('Checked {done}/{total} circles',{done,total}):tr('Find menus on X and auto-crop items.');
+  button.querySelector('.batch-current').textContent=run?.current ||
+    (state==='paused'?tr('Update paused'):state==='done'?tr('Finished checking'):'');
 }
 function batchStatus(run) {
-  const inline=root.querySelector('[data-artwork-progress]');
-  if (inline) inline.textContent=mediaStatus();
+  updateBatchIndicator();
   if (currentModal.batch!==run || !dialog.open) return;
   const status=dialog.querySelector('[data-batch-status]');
   status.textContent=run.retryMenu && !run.rows.length?tr('Checking the saved X post and requesting item analysis…'):tr('Checked {done}/{total} circles',{done:run.rows.length,total:run.total})+
@@ -3256,10 +3278,11 @@ function batchStatus(run) {
     status.nextElementSibling.append(row);
   }
 }
-async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnly=false,background=false,checkLatest=false,retryMenu=false,refreshCircle=false,fromImport=false,avatarUpdates,convert=false,albums=new Map()}) {
+async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnly=false,background=false,checkLatest=false,retryMenu=false,refreshCircle=false,fromImport=false,bulk=false,avatarUpdates,convert=false,albums=new Map()}) {
   if (artworkBatch || background && !checkLatest) return;
   if (liveEdition() && !recoverOnly && candidates.some(c=>!trialService.real(c))) return flash(tr('Fictional only'));
-  const run={reviews:[],retryMenu,startedAt:(artworkConnectionPause() && local.mediaInterruptedSince) || Date.now(),checkLatest,total:candidates.length,rows:[],current:'',stopped:false,cost:0};
+  const run={scope:local,checked:0,reviews:[],retryMenu,startedAt:(artworkConnectionPause() && local.mediaInterruptedSince) || Date.now(),checkLatest,total:candidates.length,rows:[],current:'',stopped:false,cost:0};
+  batchSummaries.delete(local);
   artworkBatch=run;
   updateBatchIndicator();
   const scope=local, profile=viewer.id;
@@ -3317,7 +3340,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
       const reused=albums.get(circle);
       if (!reused && background && searchPaused() && !knownArtwork(circle) && !pendingPhoto(circle) && !pendingCrops(circle)) continue;
       run.current=circle.name; batchStatus(run);
-      let note='';
+      let note='',failed=false;
       let lookupAccount=handle(circle.x);
       const lookupName=circle.name, lookupArtist=lookupAccount?'':lookupPenName(circle);
       const current=()=>active() && local.circles.includes(circle) && handle(circle.x)===lookupAccount &&
@@ -3509,6 +3532,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
               persist();
             }
             if (result.searchError) {
+              failed=true;
               note=[note,localizedError(result.searchError),resetTimeText(result.retryAt)].filter(Boolean).join(' · ');
               if (background) pauseArtwork(result.searchError,result.retryAt);
               else run.stopped=true;
@@ -3524,6 +3548,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
         const label=!remaining.cover && !remaining.menu?'Complete':remaining.cover && remaining.menu?'Cover and menu still missing':remaining.cover?'Cover still missing':'Menu still missing';
         note=[refresh && note?'':tr(label),note,downloadFailed?tr('Some images could not be saved. Open Cover & menu to retry when online.'):''].filter(Boolean).join(' · ');
       } catch (error) {
+        failed=true;
         note=[error.message,resetTimeText(error.data?.retryAt)].filter(Boolean).join(' · ');
         if (!current()) break;
         if (error.artworkConnection) {
@@ -3546,6 +3571,8 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
           run.stopped=true;
         }
       }
+      if (!failed) run.checked++;
+      run.current='';
       run.rows.push({name:reused?circle.name+' · '+dateLabel(circle.day):circle.name,note});
       batchStatus(run);
     }
@@ -3553,6 +3580,15 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
     if (avatarUpdates) await avatarUpdates;
     if (artworkBatch===run) {
       artworkBatch=null;
+      if (bulk && scope===local && viewer?.id===profile) {
+        const summary={done:run.checked,total:run.total,state:run.checked===run.total?'done':'paused'};
+        batchSummaries.set(scope,summary);
+        if (summary.state==='done') setTimeout(()=>{
+          if (batchSummaries.get(scope)!==summary) return;
+          batchSummaries.delete(scope);
+          if (local===scope) updateBatchIndicator();
+        },8000);
+      }
       updateBatchIndicator();
       if (pendingImport) setTimeout(drainImports,0);
     }
