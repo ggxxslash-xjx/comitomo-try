@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 160,
+    "date": "2026-12-27",
+    "notes": [
+      "Keep circle covers when confirming a menu and recover missing covers on refresh."
+    ]
+  },
+  {
     "version": 159,
     "date": "2026-12-27",
     "notes": [

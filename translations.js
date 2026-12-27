@@ -1,4 +1,11 @@
 export const translations = {
+  "Keep circle covers when confirming a menu and recover missing covers on refresh.": [
+    "お品書きと一緒にサークルカットを保存し、見つからないときは高画質のプロフィール画像を使います。",
+    "确认品书时一并保存社团封面，未找到封面时优先使用高清头像。",
+    "確認品書時一併儲存社團封面，未找到封面時優先使用高畫質頭像。",
+    "Save the circle cover with the menu and use a high-resolution profile photo if no cover is available.",
+    "메뉴와 함께 서클 컷을 저장하고, 없으면 고화질 프로필 사진을 사용합니다."
+  ],
   "Use matching event announcements and booth details to verify menus and show disputed pages directly.": [
     "告知と出展情報を照合し、確認が必要なページをすぐに表示します。",
     "结合品书公告和作者参展信息核对届次，直接展示需要核对的页面。",
