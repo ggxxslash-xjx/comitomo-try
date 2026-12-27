@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 169,
+    "date": "2026-12-28",
+    "notes": [
+      "Keep group assignments and balances up to date when attendance or purchases change."
+    ]
+  },
+  {
     "version": 168,
     "date": "2026-12-28",
     "notes": [
