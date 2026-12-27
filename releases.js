@@ -1,5 +1,14 @@
 export const releases = [
   {
+    "version": 161,
+    "date": "2026-12-27",
+    "notes": [
+      "Add group items to your own list with +1.",
+      "See prices and confirmed buyers on the offline sheet.",
+      "Only attending members with a ticket set for the day are suggested as buyers."
+    ]
+  },
+  {
     "version": 160,
     "date": "2026-12-27",
     "notes": [
