@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 154,
+    "date": "2026-12-27",
+    "notes": [
+      "Sync the group once when you first open it after an update."
+    ]
+  },
+  {
     "version": 153,
     "date": "2026-12-27",
     "notes": [

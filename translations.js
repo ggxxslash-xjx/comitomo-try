@@ -1,4 +1,11 @@
 export const translations = {
+  "Sync the group once when you first open it after an update.": [
+    "アップデート後、初めてグループを開いたときに一度だけ自動で同期します。",
+    "版本更新后首次进入拼团页时，自动同步一次。",
+    "版本更新後首次進入拼團頁時，自動同步一次。",
+    "Sync the group once when you first open it after an update.",
+    "업데이트 후 그룹을 처음 열면 한 번 자동으로 동기화합니다."
+  ],
   "Circle name unconfirmed": [
     "サークル名未確認",
     "社团名待确认",
