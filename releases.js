@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 167,
+    "date": "2026-12-28",
+    "notes": [
+      "Choose how many to buy for each member and prefill the allocation when recording purchases."
+    ]
+  },
+  {
     "version": 166,
     "date": "2026-12-28",
     "notes": [
