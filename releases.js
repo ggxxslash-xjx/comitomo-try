@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 153,
+    "date": "2026-12-27",
+    "notes": [
+      "Fill missing names and show creators in shared circles."
+    ]
+  },
+  {
     "version": 152,
     "date": "2026-12-27",
     "notes": [
