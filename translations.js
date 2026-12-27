@@ -1,4 +1,11 @@
 export const translations = {
+  "Back up large lists and image collections and print the offline sheet.": [
+    "大きなリストや多数の画像を含むバックアップと、オフラインシートの印刷に対応しました。",
+    "取消 ZIP 备份的大小和文件数限制，修复离线一页纸打印空白的问题。",
+    "取消 ZIP 備份的大小和檔案數量限制，修正離線一頁紙列印空白的問題。",
+    "Back up large lists and image collections and print the offline sheet.",
+    "대용량 목록과 이미지 백업을 지원하고 오프라인 시트가 빈 페이지로 인쇄되는 문제를 수정했습니다."
+  ],
   "Sync the group once when you first open it after an update.": [
     "アップデート後、初めてグループを開いたときに一度だけ自動で同期します。",
     "版本更新后首次进入拼团页时，自动同步一次。",
@@ -9855,26 +9862,12 @@ export const translations = {
     "The ZIP format is invalid or the file is damaged.",
     "ZIP 형식이 잘못되었거나 파일이 손상되었습니다."
   ],
-  "The ZIP exceeds 100 MB or contains too many files.": [
-    "ZIPバックアップが100 MBを超えているか、ファイル数が多すぎます。",
-    "ZIP 备份超过 100 MB 或文件过多。",
-    "ZIP 備份超過 100 MB 或檔案過多。",
-    "The ZIP exceeds 100 MB or contains too many files.",
-    "ZIP 백업이 100MB를 초과하거나 파일이 너무 많습니다."
-  ],
   "Choose a valid コミとも backup.": [
     "有効なコミともバックアップを選んでください。",
     "这不是有效的コミとも备份。",
     "請選擇有效的コミとも備份。",
     "Choose a valid コミとも backup.",
     "올바른 コミとも 백업을 선택하세요."
-  ],
-  "The lists in this backup exceed 5 MB.": [
-    "バックアップ内のリストが5 MBを超えています。",
-    "备份中的清单超过 5 MB。",
-    "備份中的清單超過 5 MB。",
-    "The lists in this backup exceed 5 MB.",
-    "백업의 목록이 5MB를 초과합니다."
   ],
   "Could not read the images on this device.": [
     "端末に保存した画像を読み込めません。",

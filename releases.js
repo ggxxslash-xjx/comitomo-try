@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 155,
+    "date": "2026-12-27",
+    "notes": [
+      "Back up large lists and image collections and print the offline sheet."
+    ]
+  },
+  {
     "version": 154,
     "date": "2026-12-27",
     "notes": [
