@@ -1,4 +1,18 @@
 export const translations = {
+  "Use matching event announcements and booth details to verify menus and show disputed pages directly.": [
+    "告知と出展情報を照合し、確認が必要なページをすぐに表示します。",
+    "结合品书公告和作者参展信息核对届次，直接展示需要核对的页面。",
+    "結合品書公告和作者參展資訊核對屆次，直接顯示需要核對的頁面。",
+    "Use matching event announcements and booth details to verify menus and show disputed pages directly.",
+    "공지와 참가 정보를 대조하고 확인이 필요한 페이지를 바로 표시합니다."
+  ],
+  "Check this page": [
+    "要確認",
+    "请核对此页",
+    "請核對此頁",
+    "Check this page",
+    "확인 필요"
+  ],
   "Check menu dates by page and review conflicting images after swiping.": [
     "ページごとに開催日を確認し、左スワイプ後に判定が分かれた画像を確認できます。",
     "逐页核对品书日期，左滑更新遇到冲突时可查看原图再导入。",

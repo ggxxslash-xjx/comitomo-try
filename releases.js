@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 159,
+    "date": "2026-12-27",
+    "notes": [
+      "Use matching event announcements and booth details to verify menus and show disputed pages directly."
+    ]
+  },
+  {
     "version": 158,
     "date": "2026-12-27",
     "notes": [
