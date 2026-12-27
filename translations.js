@@ -1,4 +1,25 @@
 export const translations = {
+  "Check finished. {count} failed.": [
+    "確認完了。{count}件失敗しました。",
+    "本轮已结束，{count} 个社团检查失败。",
+    "本輪已結束，{count} 個社團檢查失敗。",
+    "Check finished. {count} failed.",
+    "확인 완료. {count}건 실패했습니다."
+  ],
+  "Retry failed only": [
+    "失敗分のみ再試行",
+    "仅重试失败项",
+    "只重試失敗項目",
+    "Retry failed only",
+    "실패한 항목만 다시 시도"
+  ],
+  "Finish bulk updates even when individual circles fail and retry those circles separately.": [
+    "一部のサークルで確認に失敗しても一括更新を完了し、失敗分だけ再試行できます。",
+    "个别社团检查失败不再卡住整批更新，可单独重试失败项。",
+    "個別社團檢查失敗不再卡住整批更新，可單獨重試失敗項目。",
+    "Finish bulk updates even when individual circles fail and retry those circles separately.",
+    "일부 서클 확인에 실패해도 일괄 업데이트를 마치고 실패한 항목만 다시 시도할 수 있습니다."
+  ],
   "Resume update": [
     "更新を再開",
     "继续更新",

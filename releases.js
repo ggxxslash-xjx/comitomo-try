@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 163,
+    "date": "2026-12-27",
+    "notes": [
+      "Finish bulk updates even when individual circles fail and retry those circles separately."
+    ]
+  },
+  {
     "version": 162,
     "date": "2026-12-27",
     "notes": [
