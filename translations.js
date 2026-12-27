@@ -1,4 +1,11 @@
 export const translations = {
+  "Check multi-page menu headings separately from older releases.": [
+    "複数ページのお品書きで、開催回と既刊の初出を区別します。",
+    "多页品书按各页标题核对届次，区分本届品书和旧刊首发信息。",
+    "多頁品書按各頁標題核對屆次，區分本屆品書和舊刊首發資訊。",
+    "Check multi-page menu headings separately from older releases.",
+    "여러 장의 품목표에서 행사 회차와 구간의 초판 발매 시기를 구분합니다."
+  ],
   "Choose which favorite colors to import from CSV.": [
     "CSVから取り込むお気に入りの色を選べるようになりました。",
     "CSV 导入支持按收藏颜色筛选，只导入勾选的颜色。",
@@ -4037,6 +4044,13 @@ export const translations = {
     "建議優先接單",
     "Priority task for you",
     "우선 구매 추천"
+  ],
+  "Could not confirm the event on the menu images. Nothing was imported. Check the original post.": [
+    "お品書き画像の開催回を確認できなかったため、取り込んでいません。元の投稿をご確認ください。",
+    "无法确认品书图片是否属于本届，未导入。请核对原帖。",
+    "無法確認品書圖片是否屬於本屆，未匯入。請核對原貼文。",
+    "Could not confirm the event on the menu images. Nothing was imported. Check the original post.",
+    "품목표 이미지의 행사 회차를 확인할 수 없어 가져오지 않았습니다. 원본 게시물을 확인하세요."
   ],
   "This X post names a different edition.": [
     "このX投稿には別の開催回が記載されています。",

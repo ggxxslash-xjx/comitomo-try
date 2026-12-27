@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 157,
+    "date": "2026-12-27",
+    "notes": [
+      "Check multi-page menu headings separately from older releases."
+    ]
+  },
+  {
     "version": 156,
     "date": "2026-12-27",
     "notes": [
