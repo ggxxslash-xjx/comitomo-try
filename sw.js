@@ -1,7 +1,7 @@
 const basePath = new URL(self.registration.scope).pathname;
 const prefix = basePath === '/' ? 'comike-shell-v' : 'comitomo:' + basePath + ':shell-v';
-const releaseHash = 'e6a42b015747ebd948f8597a1cde0ec853277e139dbe650107d4d0ceb562a561';
-const releaseVersion = 164;
+const releaseHash = 'd9bf75c1dcbd08c78b6c2cc982daa23cb9d2f35a272f43e17e9118d693fd4abd';
+const releaseVersion = 165;
 self.addEventListener('message',event=>{
   if (event.data?.type==='comitomo-version') {
     event.source?.postMessage({type:'comitomo-version',version:releaseVersion});
@@ -9,7 +9,7 @@ self.addEventListener('message',event=>{
 });
 const cacheName = prefix + (releaseHash || 'dev');
 const artworkCache = 'comike-c108-art';
-const shell = ['/', '/style.css', '/app.js', '/passages.js', '/passage-map.js', '/screen-fit.js', '/releases.js', '/outings.js', '/demo-group.js', "/parse.js","/fixture/menu.png","/fixture/moon.png","/fixture/set.png","/fixture/train.png","/fixture/sky.png","/fixture/winter.png", '/day-plans.js', '/day-export.js', '/locale.js', '/translations.js', '/core.js', '/deployment.js', '/support.js', '/events.js', '/c108-samples.js', '/c108-data.js', '/c108-east.svg', '/c108-east7.svg', '/c108-west.svg', '/c108-south.svg', '/venue.js', '/venue-ids.js', '/venue-view.js', '/artwork.js', '/backup.js', '/zip.js', '/profile-storage.js', '/c109-data.js', '/c109-corporate.js', '/c109-east.svg', '/c109-east7.svg', '/c109-west.svg', '/c109-south.svg', '/hinata-64.png', '/hinata-180.png', '/hinata-192.png', '/hinata-512.png', '/app.webmanifest', '/demo-covers.webp', '/demo-prints.webp', '/demo-postcards.webp'].map(path => basePath + path.slice(1));
+const shell = ['/', '/style.css', '/app.js', '/group-chat.js', '/passages.js', '/passage-map.js', '/screen-fit.js', '/releases.js', '/outings.js', '/demo-group.js', "/parse.js","/fixture/menu.png","/fixture/moon.png","/fixture/set.png","/fixture/train.png","/fixture/sky.png","/fixture/winter.png", '/day-plans.js', '/day-export.js', '/locale.js', '/translations.js', '/core.js', '/deployment.js', '/support.js', '/events.js', '/c108-samples.js', '/c108-data.js', '/c108-east.svg', '/c108-east7.svg', '/c108-west.svg', '/c108-south.svg', '/venue.js', '/venue-ids.js', '/venue-view.js', '/artwork.js', '/backup.js', '/zip.js', '/profile-storage.js', '/c109-data.js', '/c109-corporate.js', '/c109-east.svg', '/c109-east7.svg', '/c109-west.svg', '/c109-south.svg', '/hinata-64.png', '/hinata-180.png', '/hinata-192.png', '/hinata-512.png', '/app.webmanifest', '/demo-covers.webp', '/demo-prints.webp', '/demo-postcards.webp'].map(path => basePath + path.slice(1));
 self.addEventListener('install',event=>{
   event.waitUntil(installShell());
 });

@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 165,
+    "date": "2026-12-28",
+    "notes": [
+      "See group updates, share notes and chat about each circle in event-day mode."
+    ]
+  },
+  {
     "version": 164,
     "date": "2026-12-28",
     "notes": [
