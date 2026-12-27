@@ -1,4 +1,60 @@
 export const translations = {
+  "Resume update": [
+    "更新を再開",
+    "继续更新",
+    "繼續更新",
+    "Resume update",
+    "업데이트 이어하기"
+  ],
+  "{count} left": [
+    "残り {count} 件",
+    "剩余 {count} 个",
+    "剩餘 {count} 個",
+    "{count} left",
+    "{count}개 남음"
+  ],
+  "Tap to check only unfinished circles.": [
+    "未完了のサークルだけを再確認します。",
+    "点击继续，只查未完成的社团。",
+    "點擊繼續，只查未完成的社團。",
+    "Tap to check only unfinished circles.",
+    "탭하여 미완료 서클만 확인합니다."
+  ],
+  "Some circles could not be checked.": [
+    "確認できなかったサークルがあります。",
+    "部分社团检查失败。",
+    "部分社團檢查失敗。",
+    "Some circles could not be checked.",
+    "일부 서클을 확인하지 못했습니다."
+  ],
+  "Recheck all": [
+    "すべて再確認",
+    "重新检查全部",
+    "重新檢查全部",
+    "Recheck all",
+    "전체 다시 확인"
+  ],
+  "Check all circles again, including completed ones?": [
+    "完了したサークルも再確認しますか？",
+    "要重新检查全部社团，包括已完成的吗？",
+    "要重新檢查全部社團，包括已完成的嗎？",
+    "Check all circles again, including completed ones?",
+    "완료된 서클도 다시 확인할까요?"
+  ],
+  "An update is running in another tab.": [
+    "別のタブで更新中です。",
+    "另一个标签页正在更新。",
+    "另一個分頁正在更新。",
+    "An update is running in another tab.",
+    "다른 탭에서 업데이트 중입니다."
+  ],
+  "Resume cover and menu updates for unfinished circles, even after reopening.": [
+    "表紙とお品書きの更新を、未完了のサークルから再開できます。",
+    "封面和品书更新会保存进度，重新打开后可继续检查未完成的社团。",
+    "封面和品書更新會儲存進度，重新開啟後可繼續檢查未完成的社團。",
+    "Resume cover and menu updates for unfinished circles, even after reopening.",
+    "다시 열어도 미완료 서클의 표지와 메뉴 업데이트를 이어갈 수 있습니다."
+  ],
   "Only attending members with a ticket set for the day are suggested as buyers.": [
     "購入担当の自動提案は、当日に参加し、チケット種別を設定したメンバーが対象です。",
     "只为当天出席且已设置票种的成员自动分配代买路线。",

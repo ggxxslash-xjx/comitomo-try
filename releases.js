@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 162,
+    "date": "2026-12-27",
+    "notes": [
+      "Resume cover and menu updates for unfinished circles, even after reopening."
+    ]
+  },
+  {
     "version": 161,
     "date": "2026-12-27",
     "notes": [
