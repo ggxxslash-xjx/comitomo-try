@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 166,
+    "date": "2026-12-28",
+    "notes": [
+      "Spot unassigned items and pending handovers in group assignments."
+    ]
+  },
+  {
     "version": 165,
     "date": "2026-12-28",
     "notes": [
