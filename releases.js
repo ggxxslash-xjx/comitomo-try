@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 164,
+    "date": "2026-12-28",
+    "notes": [
+      "Check the event badge and booth on menus with conflicting dates."
+    ]
+  },
+  {
     "version": 163,
     "date": "2026-12-27",
     "notes": [

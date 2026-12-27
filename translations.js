@@ -1,4 +1,11 @@
 export const translations = {
+  "Check the event badge and booth on menus with conflicting dates.": [
+    "日付が食い違うお品書きは、開催回とスペース番号を照合します。",
+    "品书日期有冲突时，核对届次标识和摊位号。",
+    "品書日期有衝突時，核對屆次標示和攤位號。",
+    "Check the event badge and booth on menus with conflicting dates.",
+    "날짜가 다른 품목표는 행사 회차와 부스 번호를 대조합니다."
+  ],
   "Check finished. {count} failed.": [
     "確認完了。{count}件失敗しました。",
     "本轮已结束，{count} 个社团检查失败。",
