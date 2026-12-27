@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 158,
+    "date": "2026-12-27",
+    "notes": [
+      "Check menu dates by page and review conflicting images after swiping."
+    ]
+  },
+  {
     "version": 157,
     "date": "2026-12-27",
     "notes": [
