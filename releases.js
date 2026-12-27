@@ -1,5 +1,13 @@
 export const releases = [
   {
+    "version": 168,
+    "date": "2026-12-28",
+    "notes": [
+      "Choose only the quantities still available for each group member.",
+      "Confirm before skipping a stop."
+    ]
+  },
+  {
     "version": 167,
     "date": "2026-12-28",
     "notes": [
