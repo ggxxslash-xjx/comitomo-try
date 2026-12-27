@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 156,
+    "date": "2026-12-27",
+    "notes": [
+      "Choose which favorite colors to import from CSV."
+    ]
+  },
+  {
     "version": 155,
     "date": "2026-12-27",
     "notes": [

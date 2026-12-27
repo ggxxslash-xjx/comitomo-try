@@ -1,4 +1,39 @@
 export const translations = {
+  "Choose which favorite colors to import from CSV.": [
+    "CSVから取り込むお気に入りの色を選べるようになりました。",
+    "CSV 导入支持按收藏颜色筛选，只导入勾选的颜色。",
+    "CSV 匯入支援依收藏顏色篩選，只匯入勾選的顏色。",
+    "Choose which favorite colors to import from CSV.",
+    "CSV에서 가져올 즐겨찾기 색상을 선택할 수 있습니다."
+  ],
+  "Colors to import": [
+    "取り込む色",
+    "要导入的颜色",
+    "要匯入的顏色",
+    "Colors to import",
+    "가져올 색상"
+  ],
+  "Only checked colors will be imported. Choosing a priority also checks that color.": [
+    "チェックした色だけを取り込みます。優先度を選ぶと、その色にもチェックが入ります。",
+    "只导入勾选的颜色。设置光顾标签时会同时勾选该颜色。",
+    "只匯入勾選的顏色。設定造訪優先度時會一併勾選該顏色。",
+    "Only checked colors will be imported. Choosing a priority also checks that color.",
+    "체크한 색상만 가져옵니다. 우선순위를 선택하면 해당 색상도 체크됩니다."
+  ],
+  "Select all colors": [
+    "すべての色を選択",
+    "全选颜色",
+    "全選顏色",
+    "Select all colors",
+    "모든 색상 선택"
+  ],
+  "No color": [
+    "色なし",
+    "未标色",
+    "未標色",
+    "No color",
+    "색상 없음"
+  ],
   "Back up large lists and image collections and print the offline sheet.": [
     "大きなリストや多数の画像を含むバックアップと、オフラインシートの印刷に対応しました。",
     "取消 ZIP 备份的大小和文件数限制，修复离线一页纸打印空白的问题。",
@@ -3960,20 +3995,6 @@ export const translations = {
     "沿用現有標籤",
     "Keep existing priority",
     "기존 우선순위 유지"
-  ],
-  "Map favorite colors to priorities": [
-    "お気に入り色と優先度の対応",
-    "收藏颜色对应的光顾标签",
-    "收藏顏色對應的造訪優先度",
-    "Map favorite colors to priorities",
-    "즐겨찾기 색상별 우선순위"
-  ],
-  "Choose a priority for each favorite color.": [
-    "お気に入りの色ごとに優先度を選んでください。",
-    "为每种收藏颜色选择优先级。",
-    "為每種收藏顏色選擇優先順序。",
-    "Choose a priority for each favorite color.",
-    "즐겨찾기 색상별로 우선순위를 선택하세요."
   ],
   "Override local priorities": [
     "端末の優先度を上書きする",
