@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 175,
+    "date": "2026-12-29",
+    "notes": [
+      "Shared menus now respect sale dates and day-specific items in the original post."
+    ]
+  },
+  {
     "version": 174,
     "date": "2026-12-28",
     "notes": [

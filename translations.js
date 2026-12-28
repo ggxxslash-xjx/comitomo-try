@@ -1,4 +1,18 @@
 export const translations = {
+  "Shared menus now respect sale dates and day-specific items in the original post.": [
+    "複数日の共通お品書きで、投稿本文の頒布日と日別限定品を反映します。",
+    "多日共用品书按原帖标明的日期和限定商品分天导入。",
+    "多日共用品書按原文標明的日期和限定商品分日匯入。",
+    "Shared menus now respect sale dates and day-specific items in the original post.",
+    "여러 날 공통으로 쓰는 메뉴에서 원문에 표시된 판매일과 날짜별 한정 상품을 구분합니다."
+  ],
+  "The profile lists a different booth. Check your saved booth.": [
+    "プロフィールのスペースと異なります。保存済みの番号をご確認ください。",
+    "账号资料中的摊位号不同，请核对已保存的摊位。",
+    "帳號資料中的攤位號不同，請核對已儲存的攤位。",
+    "The profile lists a different booth. Check your saved booth.",
+    "프로필의 부스 번호가 다릅니다. 저장한 부스 번호를 확인하세요."
+  ],
   "New members get a random nickname. You can change it when creating or joining a group.": [
     "初めて使う方にはランダムなニックネームが付きます。グループの作成時や参加時に変更できます。",
     "新用户会获得随机昵称，创建或加入拼团时可以修改。",
