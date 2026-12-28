@@ -1,4 +1,25 @@
 export const translations = {
+  "See why a circle check failed and clear the warning after a successful swipe update.": [
+    "サークルごとに失敗の理由を表示し、左スワイプで更新できたら警告を消します。",
+    "按社团显示检查失败的原因，左滑更新成功后清除旧提示。",
+    "按社團顯示檢查失敗的原因，左滑更新成功後清除舊提示。",
+    "See why a circle check failed and clear the warning after a successful swipe update.",
+    "서클별 실패 이유를 표시하고 왼쪽으로 밀어 업데이트에 성공하면 경고를 지웁니다."
+  ],
+  "No details saved. Swipe left on this circle to check it again.": [
+    "前回の詳細はありません。このサークルを左にスワイプすると再確認できます。",
+    "上次未记录原因，可左滑该社团单独检查。",
+    "上次未記錄原因，可左滑該社團單獨檢查。",
+    "No details saved. Swipe left on this circle to check it again.",
+    "이전 기록에 상세 내용이 없습니다. 이 서클을 왼쪽으로 밀어 다시 확인하세요."
+  ],
+  "Check the account and post link in circle details, then retry.": [
+    "サークル詳細でアカウントと投稿のリンクを確認し、もう一度お試しください。",
+    "请核对社团账号和原帖链接后重试。",
+    "請核對社團帳號和原貼文連結後重試。",
+    "Check the account and post link in circle details, then retry.",
+    "서클 정보에서 계정과 게시물 링크를 확인하고 다시 시도하세요."
+  ],
   "Confirm before skipping a stop.": [
     "巡回先をスキップする前に確認します。",
     "跳过此站前会先确认社团名称。",

@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 170,
+    "date": "2026-12-28",
+    "notes": [
+      "See why a circle check failed and clear the warning after a successful swipe update."
+    ]
+  },
+  {
     "version": 169,
     "date": "2026-12-28",
     "notes": [
