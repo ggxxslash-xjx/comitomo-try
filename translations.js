@@ -1,4 +1,18 @@
 export const translations = {
+  "Buyer suggestions no longer move your items off your route. Partial claims move only the accepted copies.": [
+    "購入担当の候補が表示されても自分の巡回リストに残ります。引き受けた分だけ担当者のリストに移ります。",
+    "代买建议不再移走自己的待买商品。部分领取时，只转移已领取的份数。",
+    "代買建議不再移走自己的待買商品。部分領取時，只轉移已領取的份數。",
+    "Buyer suggestions no longer move your items off your route. Partial claims move only the accepted copies.",
+    "담당자 추천만으로 내 동선에서 상품이 사라지지 않습니다. 맡은 수량만 담당자의 동선으로 이동합니다."
+  ],
+  "Unclaimed copies stay on your route.": [
+    "未分担の自分の分は巡回リストに残ります。",
+    "未被领取的自购份数保留在你的路线中。",
+    "未被領取的自購份數保留在你的路線中。",
+    "Unclaimed copies stay on your route.",
+    "다른 사람이 맡지 않은 내 수량은 내 동선에 남습니다."
+  ],
   "Open item photos on your route, see stops per hall and return to the full map. Group previews are available offline after sync. Dots mark chats and booth notes with content.": [
     "巡回リストの画像拡大、ホール別の件数表示、全体表示への復帰に対応。同期したグループ画像はオフラインでも表示でき、投稿や訪問メモがあるボタンには目印が付きます。",
     "当日清单可点开商品图，地图按馆显示站数，返回时恢复全图。拼团预览图同步后可离线查看，有消息或到摊事项的按钮会显示标记。",

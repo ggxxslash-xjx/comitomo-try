@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 173,
+    "date": "2026-12-28",
+    "notes": [
+      "Buyer suggestions no longer move your items off your route. Partial claims move only the accepted copies."
+    ]
+  },
+  {
     "version": 172,
     "date": "2026-12-28",
     "notes": [
