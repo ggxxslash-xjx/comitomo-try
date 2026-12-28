@@ -1,4 +1,46 @@
 export const translations = {
+  "Review flagged menu pages separately from failed updates, even after reopening the page.": [
+    "更新エラーと確認待ちのお品書きを分け、再読み込み後も画像を確認できます。",
+    "待核对品书与更新失败分开显示，重新打开页面后仍可核对。",
+    "待核對品書與更新失敗分開顯示，重新開啟頁面後仍可核對。",
+    "Review flagged menu pages separately from failed updates, even after reopening the page.",
+    "확인할 품목표와 업데이트 실패를 구분하고 새로고침 후에도 검토할 수 있습니다."
+  ],
+  "Menu found · Awaiting review": [
+    "お品書きあり・要確認",
+    "已找到品书 · 待核对",
+    "已找到品書 · 待核對",
+    "Menu found · Awaiting review",
+    "품목표 발견 · 확인 필요"
+  ],
+  "Check the event title": [
+    "開催回を確認",
+    "请核对届次标识",
+    "請核對屆次標識",
+    "Check the event title",
+    "행사 회차 확인"
+  ],
+  "Check the printed date": [
+    "開催日を確認",
+    "请核对印刷日期",
+    "請核對印刷日期",
+    "Check the printed date",
+    "표기된 날짜 확인"
+  ],
+  "Check the booth on the image": [
+    "画像のスペース番号を確認",
+    "请核对图中摊位",
+    "請核對圖中攤位",
+    "Check the booth on the image",
+    "이미지의 부스 번호 확인"
+  ],
+  "Check for another event on this page": [
+    "別のイベントが含まれていないか確認",
+    "请核对此页是否含其他活动",
+    "請核對此頁是否含其他活動",
+    "Check for another event on this page",
+    "다른 행사가 포함되어 있는지 확인"
+  ],
   "See why a circle check failed and clear the warning after a successful swipe update.": [
     "サークルごとに失敗の理由を表示し、左スワイプで更新できたら警告を消します。",
     "按社团显示检查失败的原因，左滑更新成功后清除旧提示。",

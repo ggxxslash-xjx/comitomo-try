@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 171,
+    "date": "2026-12-28",
+    "notes": [
+      "Review flagged menu pages separately from failed updates, even after reopening the page."
+    ]
+  },
+  {
     "version": 170,
     "date": "2026-12-28",
     "notes": [
