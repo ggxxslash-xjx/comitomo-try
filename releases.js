@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 176,
+    "date": "2026-12-29",
+    "notes": [
+      "A matching date, weekday and booth in the profile can resolve a misprinted day number on a menu."
+    ]
+  },
+  {
     "version": 175,
     "date": "2026-12-29",
     "notes": [

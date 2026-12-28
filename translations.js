@@ -1,4 +1,11 @@
 export const translations = {
+  "A matching date, weekday and booth in the profile can resolve a misprinted day number on a menu.": [
+    "日付と曜日が表示名の参加日・スペースと一致すれば、何日目かに誤記があってもお品書きを取り込めます。",
+    "品书日期和星期与昵称中的参展日、摊位一致时，即使写错第几天也能导入切图。",
+    "品書日期和星期與暱稱中的參展日、攤位一致時，即使寫錯第幾天也能匯入切圖。",
+    "A matching date, weekday and booth in the profile can resolve a misprinted day number on a menu.",
+    "날짜와 요일이 표시 이름의 참가일 및 부스와 일치하면 행사 일차에 오타가 있어도 메뉴를 가져옵니다."
+  ],
   "Shared menus now respect sale dates and day-specific items in the original post.": [
     "複数日の共通お品書きで、投稿本文の頒布日と日別限定品を反映します。",
     "多日共用品书按原帖标明的日期和限定商品分天导入。",
