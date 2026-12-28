@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 172,
+    "date": "2026-12-28",
+    "notes": [
+      "Open item photos on your route, see stops per hall and return to the full map. Group previews are available offline after sync. Dots mark chats and booth notes with content."
+    ]
+  },
+  {
     "version": 171,
     "date": "2026-12-28",
     "notes": [
