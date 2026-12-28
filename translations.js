@@ -1,4 +1,11 @@
 export const translations = {
+  "New members get a random nickname. You can change it when creating or joining a group.": [
+    "初めて使う方にはランダムなニックネームが付きます。グループの作成時や参加時に変更できます。",
+    "新用户会获得随机昵称，创建或加入拼团时可以修改。",
+    "新使用者會獲得隨機暱稱，建立或加入拼團時可以修改。",
+    "New members get a random nickname. You can change it when creating or joining a group.",
+    "처음 사용하면 임의의 닉네임이 부여됩니다. 그룹을 만들거나 참여할 때 변경할 수 있습니다."
+  ],
   "Buyer suggestions no longer move your items off your route. Partial claims move only the accepted copies.": [
     "購入担当の候補が表示されても自分の巡回リストに残ります。引き受けた分だけ担当者のリストに移ります。",
     "代买建议不再移走自己的待买商品。部分领取时，只转移已领取的份数。",

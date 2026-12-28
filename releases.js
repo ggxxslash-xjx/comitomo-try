@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 174,
+    "date": "2026-12-28",
+    "notes": [
+      "New members get a random nickname. You can change it when creating or joining a group."
+    ]
+  },
+  {
     "version": 173,
     "date": "2026-12-28",
     "notes": [
