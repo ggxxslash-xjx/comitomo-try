@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 179,
+    "date": "2026-12-29",
+    "notes": [
+      "Group members can mark a whole booth or individual items sold out and restore them."
+    ]
+  },
+  {
     "version": 178,
     "date": "2026-12-29",
     "notes": [
