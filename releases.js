@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 189,
+    "date": "2026-12-30",
+    "notes": [
+      "Check mismatched accounts before updating and read circle names on separate lines."
+    ]
+  },
+  {
     "version": 188,
     "date": "2026-12-29",
     "notes": [
