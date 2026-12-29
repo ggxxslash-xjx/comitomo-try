@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 186,
+    "date": "2026-12-29",
+    "notes": [
+      "See daily group rankings by net purchases for others in settlement."
+    ]
+  },
+  {
     "version": 185,
     "date": "2026-12-29",
     "notes": [
