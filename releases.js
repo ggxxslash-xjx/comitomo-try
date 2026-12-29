@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 177,
+    "date": "2026-12-29",
+    "notes": [
+      "Group nicknames stay in sync when another device updates attendance."
+    ]
+  },
+  {
     "version": 176,
     "date": "2026-12-29",
     "notes": [

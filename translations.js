@@ -1,4 +1,25 @@
 export const translations = {
+  "Nickname changed on another device. Using the group nickname.": [
+    "別の端末で変更されたグループのニックネームを反映しました。",
+    "其他设备已改名，已采用拼团最新昵称。",
+    "其他裝置已改名，已採用拼團最新暱稱。",
+    "Nickname changed on another device. Using the group nickname.",
+    "다른 기기에서 변경된 그룹 닉네임을 적용했습니다."
+  ],
+  "Group nicknames stay in sync when another device updates attendance.": [
+    "別の端末で出席情報を変更しても、グループのニックネームが古い名前に戻らなくなりました。",
+    "拼团昵称跨设备同步，修改出席信息时不再写回旧名。",
+    "拼團暱稱跨裝置同步，修改出席資訊時不再寫回舊名。",
+    "Group nicknames stay in sync when another device updates attendance.",
+    "다른 기기에서 참석 정보를 변경해도 그룹 닉네임이 이전 이름으로 돌아가지 않습니다."
+  ],
+  "Use previous nickname": [
+    "以前のニックネームを使う",
+    "使用之前的昵称",
+    "使用之前的暱稱",
+    "Use previous nickname",
+    "이전 닉네임 사용"
+  ],
   "A matching date, weekday and booth in the profile can resolve a misprinted day number on a menu.": [
     "日付と曜日が表示名の参加日・スペースと一致すれば、何日目かに誤記があってもお品書きを取り込めます。",
     "品书日期和星期与昵称中的参展日、摊位一致时，即使写错第几天也能导入切图。",
