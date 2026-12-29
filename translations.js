@@ -1,4 +1,81 @@
 export const translations = {
+  "Saved menus open offline. Request handovers by member and quantity.": [
+    "保存済みのお品書きをオフラインですぐ開けます。引き継ぎはメンバーと点数を指定できます。",
+    "离线也能直接打开已保存的品书。拼团分工逐行显示，可按成员和份数申请接手。",
+    "離線也能直接開啟已儲存的品書。拼團分工逐行顯示，可按成員和份數申請接手。",
+    "Saved menus open offline. Request handovers by member and quantity.",
+    "저장한 메뉴는 오프라인에서도 바로 열립니다. 멤버와 수량을 지정해 인수를 요청할 수 있습니다."
+  ],
+  "Self purchase": [
+    "本人が購入",
+    "自己买",
+    "自己買",
+    "Self purchase",
+    "직접 구매"
+  ],
+  "Requested transfer": [
+    "引き継ぎ申請内容",
+    "申请交接",
+    "申請交接",
+    "Requested transfer",
+    "인수 요청 내역"
+  ],
+  "Current buyer": [
+    "現在の購入担当",
+    "当前代买人",
+    "目前代買人",
+    "Current buyer",
+    "현재 구매 담당자"
+  ],
+  "Choose whose copies to take over. The current buyer keeps them until approval.": [
+    "誰の分を何点引き継ぐか選びます。承認までは現在の担当のままです。",
+    "选择要接手谁的几份。对方同意前，仍由原代买人负责。",
+    "選擇要接手誰的幾份。對方同意前，仍由原代買人負責。",
+    "Choose whose copies to take over. The current buyer keeps them until approval.",
+    "누구의 물건을 몇 개 맡을지 선택하세요. 승인 전까지는 기존 담당자가 맡습니다."
+  ],
+  "Only the copies shown above will move. Past purchases and costs stay unchanged.": [
+    "上記の分だけ引き継ぎます。購入済みの記録と金額は変わりません。",
+    "仅交接上面列出的份数，已购记录和金额不变。",
+    "僅交接上面列出的份數，已購紀錄和金額不變。",
+    "Only the copies shown above will move. Past purchases and costs stay unchanged.",
+    "위 수량만 인계하며 기존 구매 기록과 금액은 유지됩니다."
+  ],
+  "Handover approved.": [
+    "引き継ぎを承認しました。",
+    "已同意交接。",
+    "已同意交接。",
+    "Handover approved.",
+    "인계를 승인했습니다."
+  ],
+  "Member · Assigned": [
+    "メンバー・担当数",
+    "成员 · 对方负责",
+    "成員 · 對方負責",
+    "Member · Assigned",
+    "멤버 · 담당 수량"
+  ],
+  "Taking over × {count}": [
+    "引き継ぎ × {count}",
+    "我接手 × {count}",
+    "我接手 × {count}",
+    "Taking over × {count}",
+    "인수 × {count}"
+  ],
+  "Take over": [
+    "引き継ぐ数",
+    "我接手几份",
+    "我接手幾份",
+    "Take over",
+    "인수 수량"
+  ],
+  "Take all": [
+    "すべて引き継ぐ",
+    "全部接手",
+    "全部接手",
+    "Take all",
+    "모두 인수"
+  ],
   "Nickname changed on another device. Using the group nickname.": [
     "別の端末で変更されたグループのニックネームを反映しました。",
     "其他设备已改名，已采用拼团最新昵称。",

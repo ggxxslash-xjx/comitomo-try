@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 178,
+    "date": "2026-12-29",
+    "notes": [
+      "Saved menus open offline. Request handovers by member and quantity."
+    ]
+  },
+  {
     "version": 177,
     "date": "2026-12-29",
     "notes": [
