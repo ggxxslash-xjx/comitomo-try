@@ -13,7 +13,7 @@ import {groupImages,circleInitial,dailyXMessages,clearXCreditAlert,hasCreditPaus
 import {eventClock} from './day-plans.js';
 import {aislePoint,aisleLifetime,activeAisles,floorDistance,floorView,locateBooth} from './venue.js';
 import {venuePanel,pinPosition,pinLabel,estimateDistrict,districtMessage} from './venue-view.js';
-import {accountLabel,menuPages,xPhotoSize,HALLS,corporateHalls,corporateHall,id,yen,integer,price,norm,titleKey,cleanName,xDisplayName,compatiblePlacement,placementSource,handle,postUrl,hallName,boothName,parseCatalog,decodeCatalog,localItems,putProducts,buildBoard,makeRoute,ledger,settlement,person,plannedPurchases,productKey,stockState,purchaseTotals,sameCircle,sharedProduct,pendingRequests,shareRequests,splitPrivateReceipt,observedStock,stockLimit,routeRisk,purchaseTaskKey,sharedReceipts,circlePriorities,circlePriority,priorityRank,ticketTypes,entryTickets,entryTicket,activeEntryTickets,sameCircleIdentity,inheritedEdition,inheritCircles,mergeCatalogCircles} from './core.js';
+import {accountLabel,menuPages,xPhotoSize,HALLS,corporateHalls,corporateHall,visitEnded,id,yen,integer,price,norm,titleKey,cleanName,xDisplayName,compatiblePlacement,placementSource,handle,postUrl,hallName,boothName,parseCatalog,decodeCatalog,localItems,putProducts,buildBoard,makeRoute,ledger,settlement,person,plannedPurchases,productKey,stockState,purchaseTotals,sameCircle,sharedProduct,pendingRequests,shareRequests,splitPrivateReceipt,observedStock,stockLimit,routeRisk,purchaseTaskKey,sharedReceipts,circlePriorities,circlePriority,priorityRank,ticketTypes,entryTickets,entryTicket,activeEntryTickets,sameCircleIdentity,inheritedEdition,inheritCircles,mergeCatalogCircles} from './core.js';
 import {createOutings,outingNoticeText} from './outings.js';
 import {backupGroup,hasEntryPlan,backupArtworkKeys,exportBackup,importBackup,mergeBackup} from './backup.js';
 import {downloadFile} from './day-export.js';
@@ -596,7 +596,9 @@ async function localWatch(force){
  if(!scope||watchBusy||backupRestoring||!navigator.onLine)return
  const active=()=>local===scope&&!backupRestoring&&(force||ui.monitor&&ui.mode==='day'&&document.visibilityState==='visible')
  if(!active()||!force&&trialQuota.day===japanDay()&&trialQuota.left===0)return
- const circles=scope.circles.filter(c=>trialService.real(c)&&c.day===ui.day&&handle(c.x))
+ const selected=scope.circles.filter(c=>trialService.real(c)&&c.day===ui.day&&handle(c.x))
+ const circles=selected.filter(c=>!visitEnded(c,EVENT))
+ if(selected.length&&!circles.length){if(force)flash(tr('Stock checks have ended for these booths.'));return}
  if(!circles.length){if(force)flash(tr('Live empty'));return}
  watchBusy=true
  try{
@@ -609,6 +611,7 @@ async function localWatch(force){
      const previous=c.liveStock?.account===account&&c.liveStock.day===day?c.liveStock:{}
      await trialService.pace()
      if(!active()||!scope.circles.includes(c)||account!==handle(c.x)||day!==ui.day||day!==c.day)break
+     if(visitEnded(c,EVENT))continue
      const data=await liveRequest('watch',{account,day,items,initial:force,cursor:previous.cursor})
      if(!active()||!scope.circles.includes(c)||account!==handle(c.x)||c.day!==day)break
      watchNext.set(c.id,Date.now()+120000)
@@ -3762,15 +3765,16 @@ function pendingBatchReview(circle) {
   const draft=reviewDraft(circle,check.draft,source);
   if (draft) return {circle,source,draft};
 }
+const batchEligible=c=>!isDemoCircle(c) && (!liveEdition() || trialService.real(c)) && !visitEnded(c,EVENT);
 function failedBatchCircles() {
   const failed=new Set(Array.isArray(local.mediaFailedIds)?local.mediaFailedIds:[]);
-  return local.circles.filter(c=>failed.has(c.id) && !isDemoCircle(c) && (!liveEdition() || trialService.real(c)));
+  return local.circles.filter(c=>failed.has(c.id) && batchEligible(c));
 }
 function unfinishedBatch() {
   const saved=local.mediaBatch;
   if (!Array.isArray(saved?.ids) || !Number.isSafeInteger(saved.total)) return;
   const ids=new Set(saved.ids);
-  const circles=local.circles.filter(c=>ids.has(c.id) && !isDemoCircle(c) && (!liveEdition() || trialService.real(c)));
+  const circles=local.circles.filter(c=>ids.has(c.id) && batchEligible(c));
   if (!circles.length) return;
   const total=Math.max(saved.total-ids.size+circles.length,circles.length);
   return {circles,total,done:total-circles.length,state:'paused',failed:saved.failed};
@@ -3794,7 +3798,7 @@ function clearArtworkConnectionPause() {
   delete local.mediaInterruptedLatest;
   persist();
 }
-const manualMediaNote='Check all circles occasionally with “Update covers & menus”, or swipe left on a circle to update just that one.';
+const manualMediaNote='Bulk updates skip ended visits. Swipe left to update a single circle.';
 const canCheckImports=()=>!offlineOnly() && viewer?.paid!==false && providerAvailable('x');
 let pendingImport;
 function checkImported(ids,csv=false) {
@@ -3847,7 +3851,11 @@ function tidyCircleNames(circle) {
 async function manualArtwork(job,restart=false,retryFailed=false) {
   if (offlineOnly() || (!job && artworkBatch)) return;
   const scope=local, profile=viewer?.id;
-  const selected=c=>!isDemoCircle(c) && (!job || job.ids.has(c.id)) && (!liveEdition() || trialService.real(c));
+  const selected=job?c=>!isDemoCircle(c) && job.ids.has(c.id) && (!liveEdition() || trialService.real(c)):batchEligible;
+  if (!job && !local.circles.some(selected) && local.circles.some(c=>!isDemoCircle(c) && visitEnded(c,EVENT))) {
+    updateBatchIndicator();
+    return flash(tr('All listed visits have ended. Swipe left to update a single circle.'));
+  }
   if (!job && profile && !backupRestoring) {
     let changed=false,shared=false;
     for (const c of local.circles) {
@@ -4108,6 +4116,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
     if (!account || handle(album?.account)!==account || !circle.day || album.placementConflict || album.searchError ||
         !album.placements?.some(e=>e.placement.day===circle.day && compatiblePlacement(circle,e.placement) && placementSource(e.source,account))) return;
     for (const entry of extraDays(album,account,circle.day)) {
+      if (bulk && visitEnded(entry.placement,EVENT)) continue;
       const day=entry.placement.day;
       const matches=local.circles.filter(c=>c.day===day && sameCircleIdentity(c,circle));
       if (matches.length>1 || (!matches.length && circle.excludedDays?.includes(day))) continue;
@@ -4124,7 +4133,9 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
   if (checkLatest || !(local.mediaRetryAt>Date.now())) clearArtworkConnectionPause();
   let retryCredits=checkLatest;
   const searchPaused=()=>local.mediaRetryAt>Date.now() && !(retryCredits && hasCreditPause(local));
-  async function queryOnce(path,query,current) {
+  const closedVisit=Symbol();
+  async function queryOnce(circle,query,current) {
+    const path='personal/artwork';
     const key=path+JSON.stringify(query);
     if (background && (searchPaused() || viewer.paid===false || !providerAvailable('x'))) return;
     if (!replies.has(key)) {
@@ -4132,6 +4143,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
       try {
         if (liveEdition()) await trialService.pace();
         if (!current() || !active()) return;
+        if (bulk && visitEnded(circle,EVENT)) throw closedVisit;
         result=await request(path,{...query,manual:true},{using:''});
       } catch (error) {
         // A lost response may already have been billed. Only resume on another click.
@@ -4146,7 +4158,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
   try {
     for (const circle of queue) {
       if (!active()) break;
-      if (!local.circles.includes(circle)) { remaining.delete(circle.id); run.total--; continue; }
+      if (!local.circles.includes(circle) || (bulk && visitEnded(circle,EVENT))) { remaining.delete(circle.id); run.total--; continue; }
       visited.add(circle);
       const reused=albums.get(circle);
       if (!reused && background && searchPaused() && !knownArtwork(circle) && !pendingPhoto(circle) && !pendingCrops(circle)) continue;
@@ -4212,7 +4224,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
             const fallback=!account && !retryMenu && lookupArtist;
             const onlyArtist=fallback && !refresh && pendingPenLookup(circle) && circle.mediaNextAt>Date.now();
             if (reused) checkpoint=undefined;
-            album=reused || (onlyArtist?{unresolved:true}:await queryOnce('personal/artwork',query,current));
+            album=reused || (onlyArtist?{unresolved:true}:await queryOnce(circle,query,current));
             result=artworkForDay(album,circle.day);
             // A common menu can establish the sale date independently of a profile's booth.
             if (account && account===handle(result?.account) && circle.day && result.menuDay===circle.day &&
@@ -4226,7 +4238,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
             if (!current()) break;
             if (fallback && result && (result.unresolved || differentPlacement(circle,result) || result.artist && titleKey(lookupArtist)!==titleKey(result.artist)) && !result.searchError) {
               const {circleName,...artistQuery}=query;
-              album=await queryOnce('personal/artwork',{...artistQuery,artistName:lookupArtist},current);
+              album=await queryOnce(circle,{...artistQuery,artistName:lookupArtist},current);
               result=artworkForDay(album,circle.day);
               if (!current()) break;
               if (result && (result.unresolved || conflictingArtistMatch(circle,result))) {
@@ -4237,7 +4249,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
             // handle until the user accepts the independently verified alternative.
             if (!reused && refreshCircle && account && result && !result.searchError && !circle.shared &&
                 circle.day && circle.booth && circle.name && !circle.name.startsWith('@') && differentPlacement(circle,result)) {
-              const other=artworkForDay(await queryOnce('personal/artwork',{event:EVENT,circleName:circle.name,
+              const other=artworkForDay(await queryOnce(circle,{event:EVENT,circleName:circle.name,
                 menu:true,profile:true,refresh:true,refreshCircle:true},current),circle.day);
               if (!current()) break;
               if (verifiedCorrection(circle,other)) run.correction=other;
@@ -4254,7 +4266,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
             if (result?.alternate && postUrl(result.source) && !differentPlacement(circle,result)) {
               if (!convert && (refresh || checkLatest) && !needsCrops(circle) && known===result.source) { result.unchanged=true; result.analysisPending=false; }
               else try {
-                const analysis=await queryOnce('personal/artwork',{account:result.account,event:EVENT,menu:true,refresh:true,retryMenu:true,source:result.source},current);
+                const analysis=await queryOnce(circle,{account:result.account,event:EVENT,menu:true,refresh:true,retryMenu:true,source:result.source},current);
                 const selected=artworkForDay(analysis,circle.day);
                 if (selected?.source===result.source && handle(selected.account)===account && !differentPlacement(circle,selected)) {
                   result={...result,items:dailyItems(selected.items,circle.day),analysisPending:selected.analysisPending,analysisIssue:selected.analysisIssue};
@@ -4397,6 +4409,7 @@ async function runArtworkBatch(candidates,{byName=false,refresh=false,recoverOnl
         const label=!remaining.cover && !remaining.menu?'Complete':remaining.cover && remaining.menu?'Cover and menu still missing':remaining.cover?'Cover still missing':'Menu still missing';
         note=[refresh && note?'':tr(label),note,downloadFailed?tr('Some images could not be saved. Open Cover & menu to retry when online.'):''].filter(Boolean).join(' · ');
       } catch (error) {
+        if (error===closedVisit) { remaining.delete(circle.id); run.total--; continue; }
         failed=true;
         note=[error.message,resetTimeText(error.data?.retryAt)].filter(Boolean).join(' · ');
         if (!current()) break;
@@ -5754,7 +5767,8 @@ async function runWatch(force=false) {
   if (!force && (!ui.monitor || ui.mode!=='day' || document.visibilityState!=='visible')) return;
   const stillShared = new Set(local.circles.filter(c=>c.shared).map(c=>c.id));
   const selected = (snapshot?.members || []).flatMap(m=>m.circles.filter(c=>m.id!==me() || stillShared.has(c.id))).filter(c=>c.day===ui.day && c.x);
-  const candidates = [...new Map(selected.map(c=>[c.id,c])).values()];
+  const candidates = [...new Map(selected.filter(c=>!visitEnded(c,EVENT)).map(c=>[c.id,c])).values()];
+  if (selected.length && !candidates.length) { if (force) flash(tr('Stock checks have ended for these booths.')); return; }
   if (!candidates.length) { if(force) flash(tr('There are no shared circles with an X account for this day.')); return; }
   watchBusy=true;
   let errorCount=0, hadRun=false;
@@ -5765,6 +5779,7 @@ async function runWatch(force=false) {
     for (const c of queue) {
       if (active!==token || (!force && (ui.mode!=='day'||!ui.monitor))) break;
       try {
+        if (c.day!==ui.day || visitEnded(c,EVENT)) continue;
         const data=await request('watch',{circleId:c.id,initial:force});
         if (backupRestoring || active!==token) break;
         snapshot={...snapshot,watches:{...snapshot.watches,[c.id]:data.events}};

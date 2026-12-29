@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 187,
+    "date": "2026-12-29",
+    "notes": [
+      "Bulk updates and stock checks now skip closed booths and keep later visits."
+    ]
+  },
+  {
     "version": 186,
     "date": "2026-12-29",
     "notes": [

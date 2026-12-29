@@ -4605,12 +4605,33 @@ export const translations = {
     "Update covers & menus",
     "표지·품목표 일괄 업데이트"
   ],
-  "Check all circles occasionally with “Update covers & menus”, or swipe left on a circle to update just that one.": [
-    "ときどき「カット・お品書きを一括更新」で全件を確認できます。個別の更新はサークルを左にスワイプ。",
-    "不时点「一键更新封面和品书」检查全部社团，或向左滑动社团条目，单独更新该社团。",
-    "不時點「一鍵更新封面和品書」檢查全部社團，或向左滑動社團條目，單獨更新該社團。",
-    "Check all circles occasionally with “Update covers & menus”, or swipe left on a circle to update just that one.",
-    "가끔 ‘표지·품목표 일괄 업데이트’로 전체를 확인하거나 서클을 왼쪽으로 밀어 개별 업데이트하세요."
+  "Bulk updates and stock checks now skip closed booths and keep later visits.": [
+    "一括更新と在庫確認では、頒布が終わった日の分を除き、翌日以降の出展を引き続き確認します。",
+    "一键更新和现场跟踪会跳过已闭场的摊位，跨天社团继续跟进后续场次。",
+    "一鍵更新和現場追蹤會略過已閉場的攤位，跨日社團繼續追蹤後續場次。",
+    "Bulk updates and stock checks now skip closed booths and keep later visits.",
+    "일괄 업데이트 및 재고 확인 시 영업이 끝난 부스는 건너뛰고 이후 참가 일정은 계속 확인합니다."
+  ],
+  "Bulk updates skip ended visits. Swipe left to update a single circle.": [
+    "一括更新では終了した日を除きます。個別に更新するには左にスワイプ。",
+    "一键更新会跳过已闭场的摊位。向左滑动社团条目可单独更新。",
+    "一鍵更新會略過已閉場的攤位。向左滑動社團項目可單獨更新。",
+    "Bulk updates skip ended visits. Swipe left to update a single circle.",
+    "일괄 업데이트에서 종료된 일정은 제외됩니다. 개별 업데이트는 왼쪽으로 밀어 주세요."
+  ],
+  "All listed visits have ended. Swipe left to update a single circle.": [
+    "リスト内の出展はすべて終了しました。個別更新は左にスワイプ。",
+    "清单中的摊位都已闭场。需要单独更新时，请左滑社团条目。",
+    "清單中的攤位都已閉場。需要單獨更新時，請左滑社團項目。",
+    "All listed visits have ended. Swipe left to update a single circle.",
+    "목록의 모든 부스가 종료되었습니다. 왼쪽으로 밀어 개별 업데이트할 수 있습니다."
+  ],
+  "Stock checks have ended for these booths.": [
+    "該当ブースの在庫確認は終了しました。",
+    "这些摊位已闭场，现场跟踪已停止。",
+    "這些攤位已閉場，現場追蹤已停止。",
+    "Stock checks have ended for these booths.",
+    "해당 부스의 재고 확인이 종료되었습니다."
   ],
   "After import, X will be checked once for covers and menus for all circles in this edition. This uses your quota.": [
     "取り込み後、今回の全サークルのカットとお品書きをXで一度確認します。利用枠を消費します。",
