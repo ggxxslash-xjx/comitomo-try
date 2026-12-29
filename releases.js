@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 182,
+    "date": "2026-12-29",
+    "notes": [
+      "Take over purchases directly, find unassigned booths on the map and sort by booth. Improved stock alerts and multi-day circle details."
+    ]
+  },
+  {
     "version": 181,
     "date": "2026-12-29",
     "notes": [
