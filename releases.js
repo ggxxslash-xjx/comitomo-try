@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 181,
+    "date": "2026-12-29",
+    "notes": [
+      "Event route opens at the selected day. Mark sold-out items at each stop."
+    ]
+  },
+  {
     "version": 180,
     "date": "2026-12-29",
     "notes": [
