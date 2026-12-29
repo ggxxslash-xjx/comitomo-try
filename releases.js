@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 188,
+    "date": "2026-12-29",
+    "notes": [
+      "Record partial sets and individual items at their actual prices when buying for others."
+    ]
+  },
+  {
     "version": 187,
     "date": "2026-12-29",
     "notes": [

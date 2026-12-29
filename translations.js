@@ -1,4 +1,11 @@
 export const translations = {
+  "Record partial sets and individual items at their actual prices when buying for others.": [
+    "代理購入で一部セットや単品の内容と実際の単価を記録し、精算に反映できます。",
+    "代买时可标记非全套，备注实际买到的物品，按实付单价结算。",
+    "代買時可標記非全套，備註實際買到的物品，按實付單價結算。",
+    "Record partial sets and individual items at their actual prices when buying for others.",
+    "대리 구매 시 일부 세트나 낱개로 산 품목과 실제 단가를 기록해 정산할 수 있습니다."
+  ],
   "See daily group rankings by net purchases for others in settlement.": [
     "精算に、その日の代理購入の差額で並ぶ助っ人ランキングを追加しました。",
     "当日结算新增好人榜，按当天帮人买的金额减去别人帮买的金额排名。",
@@ -8391,6 +8398,55 @@ export const translations = {
     "已買數量",
     "Quantity bought",
     "구매한 수량"
+  ],
+  "Partial set": [
+    "セットの一部のみ",
+    "非全套",
+    "非全套",
+    "Partial set",
+    "세트 일부만 구매"
+  ],
+  "Record a partial set": [
+    "セットの一部を記録",
+    "登记非全套",
+    "登記非全套",
+    "Record a partial set",
+    "세트 일부 구매 기록"
+  ],
+  "Items purchased": [
+    "購入内容のメモ",
+    "实购物品备注",
+    "實購物品備註",
+    "Items purchased",
+    "실제 구매 내역 메모"
+  ],
+  "Items purchased (visible to the group)": [
+    "購入内容のメモ（グループに共有）",
+    "实购物品备注（拼团可见）",
+    "實購物品備註（拼團可見）",
+    "Items purchased (visible to the group)",
+    "실제 구매 내역 메모 (그룹에 공개)"
+  ],
+  "For example, just the new book": [
+    "例：新刊のみ",
+    "例如只买到新刊",
+    "例如只買到新刊",
+    "For example, just the new book",
+    "예시 신간만 구매"
+  ],
+  "Enter the actual unit price for the partial set.": [
+    "一部のみ購入した場合は実際の単価を入力してください。",
+    "非全套请填写实际支付的单价。",
+    "非全套請填寫實際支付的單價。",
+    "Enter the actual unit price for the partial set.",
+    "세트 일부만 구매한 경우 실제 단가를 입력하세요."
+  ],
+  "Price and contents apply only to newly added units.": [
+    "単価と購入内容は今回の追加分にのみ適用されます。",
+    "本次单价和备注只用于新增份数。",
+    "本次單價和備註只用於新增份數。",
+    "Price and contents apply only to newly added units.",
+    "단가와 구매 내역은 새로 추가된 수량에만 적용됩니다."
   ],
   "Actual unit price (JPY)": [
     "実際の単価（円）",
