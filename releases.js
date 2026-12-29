@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 183,
+    "date": "2026-12-29",
+    "notes": [
+      "Optionally remove unpurchased items and put a circle on hold when skipping. Unclaimed booth counts follow the selected hall."
+    ]
+  },
+  {
     "version": 182,
     "date": "2026-12-29",
     "notes": [
