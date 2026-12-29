@@ -1,7 +1,7 @@
 const basePath = new URL(self.registration.scope).pathname;
 const prefix = basePath === '/' ? 'comike-shell-v' : 'comitomo:' + basePath + ':shell-v';
-const releaseHash = '9cc04923bd430ecf9af6e42130103263d3315974cdd07f141dccd65497374c7b';
-const releaseVersion = 179;
+const releaseHash = '38c1d259ead6a26559a15b928a8fa490614ec436baa20c06260e4f4536d81161';
+const releaseVersion = 180;
 self.addEventListener('message',event=>{
   if (event.data?.type==='comitomo-version') {
     event.source?.postMessage({type:'comitomo-version',version:releaseVersion});
@@ -65,6 +65,7 @@ self.addEventListener('notificationclick',event=>{
   const data=event.notification.data || {};
   const day=data.supportDay ?? data.taskDay ?? data.meetingDay ?? data.stockDay;
   const type=data.supportDay?'cash':data.taskDay?'task':data.meetingDay?'meeting':'stock';
+  const taskAt=type==='task' && Number.isSafeInteger(data.taskAt)?data.taskAt:0;
   const edition=data.event==='C108'?'C108':'C109';
   if (!data.provider && ![1,2,3].includes(day)) return;
   event.notification.close();
@@ -74,10 +75,10 @@ self.addEventListener('notificationclick',event=>{
       return url.origin===self.location.origin && url.pathname.startsWith(basePath) && (url.searchParams.get('event')||'C109')===edition;
     });
     if (client) {
-      if (!data.provider) client.postMessage({type,day,event:edition});
+      if (!data.provider) client.postMessage({type,day,event:edition,...(taskAt?{taskAt}:{})});
       return client.focus();
     }
     if (data.provider) return self.clients.openWindow(basePath+'?event='+edition);
-    return self.clients.openWindow(basePath+'?event='+edition+'#'+(type==='cash'?'support':type)+'='+day);
+    return self.clients.openWindow(basePath+'?event='+edition+'#'+(type==='cash'?'support':type)+'='+day+(taskAt?'&at='+taskAt:''));
   }));
 });

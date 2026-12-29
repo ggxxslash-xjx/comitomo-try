@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 180,
+    "date": "2026-12-29",
+    "notes": [
+      "Open handover notifications to jump to the requested item."
+    ]
+  },
+  {
     "version": 179,
     "date": "2026-12-29",
     "notes": [

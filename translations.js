@@ -1,4 +1,25 @@
 export const translations = {
+  "Open handover notifications to jump to the requested item.": [
+    "引き継ぎ申請の通知から対象商品に直接移動できます。",
+    "点接手申请通知，直接跳到对应日期和商品。",
+    "點選接手申請通知，直接跳到對應日期和商品。",
+    "Open handover notifications to jump to the requested item.",
+    "인수 신청 알림에서 해당 상품으로 바로 이동할 수 있습니다."
+  ],
+  "{name} wants to take over": [
+    "{name}さんから引き継ぎ申請",
+    "{name} 申请接手",
+    "{name} 申請接手",
+    "{name} wants to take over",
+    "{name}님의 인수 신청"
+  ],
+  "Awaiting approval from {name}": [
+    "{name}さんの承認待ち",
+    "等待 {name} 确认",
+    "等待 {name} 確認",
+    "Awaiting approval from {name}",
+    "{name}님의 승인 대기 중"
+  ],
   "Group members can mark a whole booth or individual items sold out and restore them.": [
     "グループの誰でも、スペース全体や商品ごとに完売を登録・解除できます。",
     "拼团成员都可以标记整摊或单品切货，也可以恢复有货。",
