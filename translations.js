@@ -1,4 +1,11 @@
 export const translations = {
+  "Prefill your own quantity when recording a purchase without a group claim.": [
+    "自分で買う商品の購入記録に、自分の希望数を自動入力します。",
+    "自行购买时，确认购买会自动填入自己的待买数量。",
+    "自行購買時，確認購買會自動填入自己的待買數量。",
+    "Prefill your own quantity when recording a purchase without a group claim.",
+    "대리 구매를 맡지 않은 경우 구매 기록에 본인 수량을 자동으로 입력합니다."
+  ],
   "Skipping only removes your own pending items at that stop. Unselected menu items are kept.": [
     "スキップ時に削除するのは、その場で自分が買う予定の自分の分だけです。未選択の商品は残ります。",
     "跳过时只删除本站由自己购买的个人待买品项，保留未勾选的品书项。",

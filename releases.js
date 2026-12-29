@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 185,
+    "date": "2026-12-29",
+    "notes": [
+      "Prefill your own quantity when recording a purchase without a group claim."
+    ]
+  },
+  {
     "version": 184,
     "date": "2026-12-29",
     "notes": [
