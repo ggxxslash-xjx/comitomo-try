@@ -1,5 +1,13 @@
 export const releases = [
   {
+    "version": 184,
+    "date": "2026-12-29",
+    "notes": [
+      "View the shopping list in booth order without changing the route or map numbers.",
+      "Skipping only removes your own pending items at that stop. Unselected menu items are kept."
+    ]
+  },
+  {
     "version": 183,
     "date": "2026-12-29",
     "notes": [

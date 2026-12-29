@@ -1,4 +1,46 @@
 export const translations = {
+  "Skipping only removes your own pending items at that stop. Unselected menu items are kept.": [
+    "スキップ時に削除するのは、その場で自分が買う予定の自分の分だけです。未選択の商品は残ります。",
+    "跳过时只删除本站由自己购买的个人待买品项，保留未勾选的品书项。",
+    "跳過時只刪除本站由自己購買的個人待買品項，保留未勾選的品書項。",
+    "Skipping only removes your own pending items at that stop. Unselected menu items are kept.",
+    "건너뛸 때 이곳에서 직접 구매할 본인 품목만 삭제하고 선택하지 않은 품목은 보존합니다."
+  ],
+  "List order": [
+    "リストの表示順",
+    "清单显示顺序",
+    "清單顯示順序",
+    "List order",
+    "목록 표시 순서"
+  ],
+  "By route": [
+    "巡回順",
+    "按路线",
+    "按路線",
+    "By route",
+    "동선순"
+  ],
+  "By booth": [
+    "配置順",
+    "按配置",
+    "按配置",
+    "By booth",
+    "부스순"
+  ],
+  "Sorted by hall and booth. Numbers still follow the map route.": [
+    "配置順でも番号はマップの巡回順です。",
+    "按馆和摊位号排列，地图编号不变。",
+    "按館和攤位號排列，地圖編號不變。",
+    "Sorted by hall and booth. Numbers still follow the map route.",
+    "전시장과 부스 번호순으로 표시합니다. 번호는 지도의 방문 순서와 같습니다."
+  ],
+  "View the shopping list in booth order without changing the route or map numbers.": [
+    "巡回ルートとマップの番号を変えずに、買い物リストを配置順で表示できます。",
+    "当日待买清单可按场馆和摊位号排序，路线和地图编号保持不变。",
+    "當日待買清單可按場館和攤位號排序，路線和地圖編號保持不變。",
+    "View the shopping list in booth order without changing the route or map numbers.",
+    "동선과 지도 번호를 유지하면서 구매 목록을 부스순으로 볼 수 있습니다."
+  ],
   "Optionally remove unpurchased items and put a circle on hold when skipping. Unclaimed booth counts follow the selected hall.": [
     "スキップ時に未購入商品を削除して保留にできます。未担当サークル数は選んだホールごとに表示します。",
     "跳过此站时可删除未买品项并将社团改为「姑且放着」。地图按所选展馆统计待领取社团。",
