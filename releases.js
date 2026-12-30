@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 192,
+    "date": "2026-12-30",
+    "notes": [
+      "Show cash help by handoff date in daily and event settlement."
+    ]
+  },
+  {
     "version": 191,
     "date": "2026-12-30",
     "notes": [
