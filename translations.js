@@ -1,4 +1,67 @@
 export const translations = {
+  "Check the centre stairs": [
+    "中央階段の通行方向を確認してください。",
+    "请现场确认中央楼梯的通行方向。",
+    "請現場確認中央樓梯的通行方向。",
+    "Check the permitted direction on the centre stairs.",
+    "중앙 계단 통행 방향을 확인하세요."
+  ],
+  "Show directional hall routes on the 3D map.": [
+    "立体マップに館ごとの移動方向と出入口を反映。",
+    "在原有立体图上标出跨馆方向和出入口。",
+    "在原有立體圖上標出跨館方向和出入口。",
+    "Show directional hall routes on the 3D map.",
+    "기존 입체 지도에 전시장 간 이동 방향과 출입구를 표시합니다."
+  ],
+  "East 3-D / outer gates": [
+    "東3-D・屋外出口",
+    "东3-D／外侧出口",
+    "東3-D／外側出口",
+    "East 3-D / outer gates",
+    "동3-D / 외부 출구"
+  ],
+  "Outside West 1": [
+    "西1の屋外通路",
+    "西1 室外通道",
+    "西1 室外通道",
+    "Outside West 1",
+    "서1 외부 통로"
+  ],
+  "South 2 outdoor walkway": [
+    "南2の屋外渡り廊下",
+    "南2 室外连廊",
+    "南2 室外連廊",
+    "South 2 outdoor walkway",
+    "남2 외부 연결 통로"
+  ],
+  "East gate label": [
+    "東3-D",
+    "东3-D",
+    "東3-D",
+    "E3-D",
+    "동3-D"
+  ],
+  "Outside label": [
+    "屋外",
+    "室外",
+    "室外",
+    "Outside",
+    "실외"
+  ],
+  "Show outside route": [
+    "屋外経路を表示",
+    "改走室外",
+    "改走室外",
+    "Show outside route",
+    "실외 경로 보기"
+  ],
+  "Show indoor route": [
+    "屋内経路を表示",
+    "改走室内通廊",
+    "改走室內通廊",
+    "Show indoor route",
+    "실내 경로 보기"
+  ],
   "C109 hall flows with gate names, outdoor routes and escalator directions.": [
     "C109の館間マップに出入口、屋外経路、エスカレーターの方向を追加。",
     "跨馆导览新增 C109 动线图，标出出入口、室外路线和扶梯方向。",
@@ -6,40 +69,12 @@ export const translations = {
     "C109 hall flows with gate names, outdoor routes and escalator directions.",
     "C109 이동 지도에 출입구, 실외 경로 및 에스컬레이터 방향을 추가했습니다."
   ],
-  "Floor map": [
-    "フロアマップ",
-    "分层地图",
-    "分層地圖",
-    "Floor map",
-    "층별 지도"
-  ],
-  "Hall flows": [
-    "12/29 動線図",
-    "12/29 动线图",
-    "12/29 動線圖",
-    "Dec 29 routes",
-    "12/29 동선도"
-  ],
   "Day one observations only": [
     "12/29の非公式記録。2日目以降は変更の可能性あり。現地の案内を優先。",
     "12/29 非官方记录，第二天起可能有变。请以现场指引为准。",
     "12/29 非官方紀錄，第二天起可能有變。請以現場指引為準。",
     "Unofficial Dec 29 observations. Routes may change from day two. Follow on-site instructions.",
     "12/29 비공식 기록입니다. 둘째 날부터 달라질 수 있으니 현장 안내를 따르세요."
-  ],
-  "Choose a number to highlight a route": [
-    "番号をタップして経路を表示",
-    "点编号查看走法，再点一次看全图",
-    "點編號查看走法，再點一次看全圖",
-    "Tap a number to highlight a route. Tap again for all routes.",
-    "번호를 누르면 경로가 강조됩니다"
-  ],
-  "Flow affected by restriction": [
-    "規制・回避区間あり。現地で確認してください。",
-    "涉及受限或避让路段，已隐藏路线。请现场确认。",
-    "涉及受限或避開路段，已隱藏路線。請現場確認。",
-    "Hidden due to a restriction or avoided section. Check on site.",
-    "통제 또는 회피 구간으로 경로를 숨겼습니다. 현장에서 확인하세요."
   ],
   "East 7 to East 1–3": [
     "東7 → 東1・2・3",
@@ -63,53 +98,32 @@ export const translations = {
     "동1–3 → 동7·8"
   ],
   "Outside via East 3-D and East 8-A": [
-    "東3-Dまたは図の上側から外へ。東8-Aから東8へ入り東7へ。",
-    "从东3-D 或图中上侧出入口到室外，经东8-A 进入东8，再去东7。",
-    "從東3-D 或圖中上側出入口到室外，經東8-A 進入東8，再去東7。",
-    "Go outside via East 3-D or the gates above the halls. Enter East 8 via 8-A and continue to East 7.",
-    "동3-D 또는 그림 위쪽 출구로 나가 동8-A로 들어가 동8을 거쳐 동7로 이동."
-  ],
-  "East to West / South": [
-    "東 → 西・南",
-    "东 → 西、南",
-    "東 → 西、南",
-    "East to West / South",
-    "동 → 서·남"
+    "東3-Dまたは外側の出入口から外へ。東8-Aから東8へ入り東7へ。",
+    "从东3-D 或外侧出入口到室外，经东8-A 进入东8，再去东7。",
+    "從東3-D 或外側出入口到室外，經東8-A 進入東8，再去東7。",
+    "Go outside via East 3-D or the outer gates. Enter East 8 via 8-A and continue to East 7.",
+    "동3-D 또는 바깥 출구로 나가 동8-A로 들어가 동8을 거쳐 동7로 이동."
   ],
   "Keep right on the second-floor bridge": [
-    "ガレリアから2階の連絡通路を右側通行でアトリウムへ。南へは⑤。",
-    "从东通廊上二楼，靠右走连廊到西馆中庭。去南馆接 ⑤。",
-    "從東通廊上二樓，靠右走連廊到西館中庭。去南館接 ⑤。",
-    "From the Galleria keep right on the 2F bridge to the West Atrium. For South see ⑤.",
-    "갤러리아에서 2층 연결 통로 우측으로 서관 아트리움까지 이동. 남관은 ⑤ 참조."
-  ],
-  "West to East": [
-    "西 → 東",
-    "西 → 东",
-    "西 → 東",
-    "West to East",
-    "서 → 동"
+    "ガレリアから2階の連絡通路を右側通行でアトリウムへ。南へは西2経由。",
+    "从东通廊上二楼，靠右走连廊到西馆中庭。去南馆再经西2。",
+    "從東通廊上二樓，靠右走連廊到西館中庭。去南館再經西2。",
+    "From the Galleria keep right on the 2F bridge to the West Atrium. Continue via West 2 for South.",
+    "갤러리아에서 2층 연결 통로 우측으로 서관 아트리움까지 이동. 남관은 서2 경유."
   ],
   "West 1 outside to East 1": [
-    "西1の外へ出て、屋外の道から図の東1上側へ。",
-    "从西1 出馆，沿室外道路到图中东1 上侧入口。",
-    "從西1 出館，沿室外道路到圖中東1 上側入口。",
-    "Leave West 1 and take the outdoor path to the gate above East 1 on the diagram.",
-    "서1 밖으로 나가 실외 길을 따라 그림의 동1 위쪽 출입구로 이동."
-  ],
-  "West to South": [
-    "西 → 南",
-    "西 → 南",
-    "西 → 南",
-    "West to South",
-    "서 → 남"
+    "西1の外へ出て、屋外の道から東1の外側入口へ。",
+    "从西1 出馆，沿室外道路到东1 外侧入口。",
+    "從西1 出館，沿室外道路到東1 外側入口。",
+    "Leave West 1 and take the outdoor path to the outer gate of East 1.",
+    "서1 밖으로 나가 실외 길을 따라 동1 바깥 출입구로 이동."
   ],
   "West 2 outside or central aisle": [
-    "西2の右から外回り。破線の中央通路は14時頃通行可、時間帯で規制あり。",
-    "按指示从西2 右侧绕室外。虚线为中央通道，约 14:00 曾可通行，分时管制。",
-    "按指示從西2 右側繞室外。虛線為中央通道，約 14:00 曾可通行，分時管制。",
-    "Go outside on the right of West 2. The dashed central aisle was passable around 14:00 but may be restricted.",
-    "서2 오른쪽 외곽으로 이동. 점선 중앙 통로는 14시경 통행 가능했으나 시간대별로 통제될 수 있습니다."
+    "西2の右から外回り。中央通路は14時頃通行可、時間帯で規制あり。",
+    "按指示从西2 右侧绕室外。中央通道约 14:00 曾可通行，分时管制。",
+    "按指示從西2 右側繞室外。中央通道約 14:00 曾可通行，分時管制。",
+    "Go outside on the right of West 2. The central aisle was passable around 14:00 but may be restricted.",
+    "서2 오른쪽 외곽으로 이동. 중앙 통로는 14시경 통행 가능했으나 시간대별로 통제될 수 있습니다."
   ],
   "Temporary East exit": [
     "東の臨時出口",
@@ -132,26 +146,12 @@ export const translations = {
     "The indoor Galleria also led to East 7/8. Check the permitted direction.",
     "갤러리아 실내 경로로도 동7·8에 갈 수 있었습니다. 현장 통행 방향을 확인하세요."
   ],
-  "South escalators": [
-    "南の昇降",
-    "南馆扶梯",
-    "南館手扶梯",
-    "South escalators",
-    "남관 에스컬레이터"
-  ],
   "South 2 up and South 1 down": [
     "南2側は2F→4F上り専用、南1側は4F→2F下り専用。位置は目安。",
     "南2 侧只上行（2F → 4F），南1 侧只下行（4F → 2F）。位置为示意。",
     "南2 側只上行（2F → 4F），南1 側只下行（4F → 2F）。位置為示意。",
     "South 2 up only (2F to 4F). South 1 down only (4F to 2F). Approximate locations.",
     "남2 쪽은 2F→4F 상행 전용, 남1 쪽은 4F→2F 하행 전용. 위치는 대략적입니다."
-  ],
-  "West escalator": [
-    "西の昇降",
-    "西馆扶梯",
-    "西館手扶梯",
-    "West escalator",
-    "서관 에스컬레이터"
   ],
   "West escalator sighting": [
     "西の4階行きは15:45頃利用できた。企業・屋上方面は案内を確認。",
@@ -160,26 +160,12 @@ export const translations = {
     "The West escalator to 4F was usable around 15:45. Check signs for corporate booths and the roof.",
     "15:45경 서관 4층행 이용 기록. 기업 부스와 옥상 방면은 현장 안내를 확인하세요."
   ],
-  "South to East": [
-    "南 → 東",
-    "南 → 东",
-    "南 → 東",
-    "South to East",
-    "남 → 동"
-  ],
   "South 2 via the outdoor bridge": [
     "南2の横から2階へ。屋外の渡り廊下からガレリアへ。",
     "从南2 旁上二楼，走室外连廊到东通廊。",
     "從南2 旁上二樓，走室外連廊到東通廊。",
     "Go up to 2F beside South 2 and take the outdoor walkway to the Galleria.",
     "남2 옆에서 2층으로 올라가 실외 연결 통로를 통해 갤러리아로 이동."
-  ],
-  "Indoor to East 7/8": [
-    "屋内 → 東7・8",
-    "室内 → 东7、8",
-    "室內 → 東7、8",
-    "Indoor to E7/8",
-    "실내 → 동7·8"
   ],
   "Check mismatched accounts before updating and read circle names on separate lines.": [
     "更新前にアカウントの違いを確認でき、別の行のサークル名も読み取れます。",

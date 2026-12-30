@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 191,
+    "date": "2026-12-30",
+    "notes": [
+      "Show directional hall routes on the 3D map."
+    ]
+  },
+  {
     "version": 190,
     "date": "2026-12-30",
     "notes": [
