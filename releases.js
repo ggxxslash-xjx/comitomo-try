@@ -1,5 +1,12 @@
 export const releases = [
   {
+    "version": 190,
+    "date": "2026-12-30",
+    "notes": [
+      "C109 hall flows with gate names, outdoor routes and escalator directions."
+    ]
+  },
+  {
     "version": 189,
     "date": "2026-12-30",
     "notes": [
